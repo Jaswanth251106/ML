@@ -1,0 +1,1415 @@
+{
+ "cap_multiplier_per_open_window": 2.5,
+ "checkpoint": "C:\\Users\\Jaswanth\\AppData\\Local\\Temp\\claude\\s\\387548536952\\scratchpad\\snap\\groundwater.sqlite",
+ "end": "2026-10-31",
+ "generated_utc": "2026-12-03T14:59:17.150864+00:00",
+ "items": [
+  {
+   "authorization_id": "M3-D-NAT-01-ANDAMAN-NICOBAR",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-01-ANDAMAN-NICOBAR",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 500,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "0433433f97ffb2f79d65d93bc9d342dc6af65b2afc940bfdb544e2650f731f14",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Andaman & Nicobar"
+      ]
+     },
+     "scope_id": "55a9222826df08a42d4b9a42f1834cda82c7e9e9d72b2dfe42f684b7ada9dd74"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 500,
+   "scope_id": "55a9222826df08a42d4b9a42f1834cda82c7e9e9d72b2dfe42f684b7ada9dd74",
+   "state": "Andaman & Nicobar",
+   "triples": 2,
+   "windows": 164,
+   "windows_already_finished": 0,
+   "windows_open": 164
+  },
+  {
+   "authorization_id": "M3-D-NAT-02-ANDHRA-PRADESH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-02-ANDHRA-PRADESH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 6000,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "4188c1d1a3257082b840b2f51114bfd51d25fac9008a6900a2f4aa26743bc6c7",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Andhra Pradesh"
+      ]
+     },
+     "scope_id": "8965ea23c083aede8cb3e08def1d3c30699e6062efe5c980f246e42d2edffa45"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 6000,
+   "scope_id": "8965ea23c083aede8cb3e08def1d3c30699e6062efe5c980f246e42d2edffa45",
+   "state": "Andhra Pradesh",
+   "triples": 29,
+   "windows": 2378,
+   "windows_already_finished": 0,
+   "windows_open": 2378
+  },
+  {
+   "authorization_id": "M3-D-NAT-03-ARUNACHAL-PRADESH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-03-ARUNACHAL-PRADESH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "c98f8bdba69f09e1e8b181727b8c9b53d7cf9ee7433da4f86f5950977d2788e8",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Arunachal Pradesh"
+      ]
+     },
+     "scope_id": "764cbd84b47841f27a407a624417fe66b13809310e21d056eb85ed2f09be2f64"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 900,
+   "scope_id": "764cbd84b47841f27a407a624417fe66b13809310e21d056eb85ed2f09be2f64",
+   "state": "Arunachal Pradesh",
+   "triples": 4,
+   "windows": 328,
+   "windows_already_finished": 0,
+   "windows_open": 328
+  },
+  {
+   "authorization_id": "M3-D-NAT-04-ASSAM",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-04-ASSAM",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 5800,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "d19076a998a995e36d3c6031d7df0b442e16a5854dbd99bf2232c1bf0d0c64f7",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Assam"
+      ]
+     },
+     "scope_id": "bb9e68003548dff975da54c173f60886f093b06b37d6a749314dffa22b0c2453"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 5800,
+   "scope_id": "bb9e68003548dff975da54c173f60886f093b06b37d6a749314dffa22b0c2453",
+   "state": "Assam",
+   "triples": 28,
+   "windows": 2296,
+   "windows_already_finished": 0,
+   "windows_open": 2296
+  },
+  {
+   "authorization_id": "M3-D-NAT-05-BIHAR",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-05-BIHAR",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 16200,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "6d648fff213bfc686033e0ddabaefc64efe78a873bb95fa2440e9427f6d15edb",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Bihar"
+      ]
+     },
+     "scope_id": "4ae55062a4e9fb1a4da77d3134dd5c054140b54c88da8b14f78c54d466f00aa3"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 16200,
+   "scope_id": "4ae55062a4e9fb1a4da77d3134dd5c054140b54c88da8b14f78c54d466f00aa3",
+   "state": "Bihar",
+   "triples": 79,
+   "windows": 6478,
+   "windows_already_finished": 2,
+   "windows_open": 6476
+  },
+  {
+   "authorization_id": "M3-D-NAT-06-CHANDIGARH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-06-CHANDIGARH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 500,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "825bbcdc76d793351e61dbfabe0f4429906f6b268bbb4c649d5ca16387a391a9",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Chandigarh"
+      ]
+     },
+     "scope_id": "5d4bf3a7403c9be908f93ff83f85d7a8b3d1225089be254838acb9ae932bdb7f"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 500,
+   "scope_id": "5d4bf3a7403c9be908f93ff83f85d7a8b3d1225089be254838acb9ae932bdb7f",
+   "state": "Chandigarh",
+   "triples": 2,
+   "windows": 164,
+   "windows_already_finished": 0,
+   "windows_open": 164
+  },
+  {
+   "authorization_id": "M3-D-NAT-07-CHHATTISGARH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-07-CHHATTISGARH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 12800,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "f49813569ea31238caaed2840e52cfb75f15599c37143d11854211679e07a695",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Chhattisgarh"
+      ]
+     },
+     "scope_id": "369e14c7bed681de0e02c2188a04d45e3266098fccdd667726ebb111f7b6c74f"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 12800,
+   "scope_id": "369e14c7bed681de0e02c2188a04d45e3266098fccdd667726ebb111f7b6c74f",
+   "state": "Chhattisgarh",
+   "triples": 62,
+   "windows": 5084,
+   "windows_already_finished": 0,
+   "windows_open": 5084
+  },
+  {
+   "authorization_id": "M3-D-NAT-08-DADRA-NAGAR-HAVELI",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-08-DADRA-NAGAR-HAVELI",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 300,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "930342a043ba0678ed6c0d7ce35779d13e42e687e185aa6b5021e9571ecbf6c6",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Dadra & Nagar Haveli"
+      ]
+     },
+     "scope_id": "6c1a423f124f6aa7fdf5d4e333bb66b413df32ce635f920b0370d93be9fb2e18"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 300,
+   "scope_id": "6c1a423f124f6aa7fdf5d4e333bb66b413df32ce635f920b0370d93be9fb2e18",
+   "state": "Dadra & Nagar Haveli",
+   "triples": 1,
+   "windows": 82,
+   "windows_already_finished": 0,
+   "windows_open": 82
+  },
+  {
+   "authorization_id": "M3-D-NAT-09-DELHI",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-09-DELHI",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 3100,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "f9acc53b50d79897c3661b44a1e5e54cedcee9c5cbdb8bd7b6efe89c663d125e",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Delhi"
+      ]
+     },
+     "scope_id": "f2497960b62250f3877b87e10e95b6ca63a1f0415f5f9763fe2012ef6251fee0"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 3100,
+   "scope_id": "f2497960b62250f3877b87e10e95b6ca63a1f0415f5f9763fe2012ef6251fee0",
+   "state": "Delhi",
+   "triples": 15,
+   "windows": 1230,
+   "windows_already_finished": 2,
+   "windows_open": 1228
+  },
+  {
+   "authorization_id": "M3-D-NAT-10-GOA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-10-GOA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "5d6ce6d8cb113ade6927f4d2d2208a4410334b480c46f585c630ab3db2041a49",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Goa"
+      ]
+     },
+     "scope_id": "c2c837b487ae5740a3f7ec3cd8002e5de354f745f169a938e350e2dbafdd25ed"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 900,
+   "scope_id": "c2c837b487ae5740a3f7ec3cd8002e5de354f745f169a938e350e2dbafdd25ed",
+   "state": "Goa",
+   "triples": 4,
+   "windows": 328,
+   "windows_already_finished": 0,
+   "windows_open": 328
+  },
+  {
+   "authorization_id": "M3-D-NAT-11-GUJARAT",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-11-GUJARAT",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 6400,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "52cfee77197449b4ec22093775f6b4f654a8b838de6328ed9b596261b92115ae",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "exclude_agencies": [
+       "Gujarat SW GW"
+      ],
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Gujarat"
+      ]
+     },
+     "scope_id": "88951005ffc04ae299d7c95daae68833d1692bd15422337d6654957d85cda919"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 6400,
+   "scope_id": "88951005ffc04ae299d7c95daae68833d1692bd15422337d6654957d85cda919",
+   "state": "Gujarat",
+   "triples": 31,
+   "windows": 2542,
+   "windows_already_finished": 1,
+   "windows_open": 2541
+  },
+  {
+   "authorization_id": "M3-D-NAT-12-HARYANA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-12-HARYANA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 15800,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "684a84dbb92f6619ac9b062ced0af72c203482de50b817c00a1656c03b245285",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Haryana"
+      ]
+     },
+     "scope_id": "c1beb44d8abcb0b336d056a34ccf59cb7a7ebd6d59caaf3ca61ae14ee299e6b6"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 15800,
+   "scope_id": "c1beb44d8abcb0b336d056a34ccf59cb7a7ebd6d59caaf3ca61ae14ee299e6b6",
+   "state": "Haryana",
+   "triples": 77,
+   "windows": 6314,
+   "windows_already_finished": 0,
+   "windows_open": 6314
+  },
+  {
+   "authorization_id": "M3-D-NAT-13-HIMACHAL-PRADESH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-13-HIMACHAL-PRADESH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 2900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "01d6966ef3dbe77f4909e02b4d6abbe1b75780ccf4defd818c831946efb86deb",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Himachal Pradesh"
+      ]
+     },
+     "scope_id": "7765c8cb7e21a4ddbf55891699429fcbb6cefd6b973abf3c597233139c36e942"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 2900,
+   "scope_id": "7765c8cb7e21a4ddbf55891699429fcbb6cefd6b973abf3c597233139c36e942",
+   "state": "Himachal Pradesh",
+   "triples": 14,
+   "windows": 1148,
+   "windows_already_finished": 0,
+   "windows_open": 1148
+  },
+  {
+   "authorization_id": "M3-D-NAT-14-JAMMU-KASHMIR",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-14-JAMMU-KASHMIR",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 3300,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "786f30be43e87f60b26113df363e25cf49b10d99a44befc12c81e9ead8a2a260",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Jammu & Kashmir"
+      ]
+     },
+     "scope_id": "919de95b916b4a507f8b93b1980f1b548bfc68b2ea82be654e7b0d19c895e246"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 3300,
+   "scope_id": "919de95b916b4a507f8b93b1980f1b548bfc68b2ea82be654e7b0d19c895e246",
+   "state": "Jammu & Kashmir",
+   "triples": 16,
+   "windows": 1312,
+   "windows_already_finished": 0,
+   "windows_open": 1312
+  },
+  {
+   "authorization_id": "M3-D-NAT-15-JHARKHAND",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-15-JHARKHAND",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 7400,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "f1740d1658e62c8909f0a4cddb398097e2ed6d0580322ab3012b111d0049ecea",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Jharkhand"
+      ]
+     },
+     "scope_id": "f4fca7e60f996cf1e4115c05dc1e600cc76d3345d451c2076ba2a45c8df6a305"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 7400,
+   "scope_id": "f4fca7e60f996cf1e4115c05dc1e600cc76d3345d451c2076ba2a45c8df6a305",
+   "state": "Jharkhand",
+   "triples": 36,
+   "windows": 2952,
+   "windows_already_finished": 0,
+   "windows_open": 2952
+  },
+  {
+   "authorization_id": "M3-D-NAT-16-KARNATAKA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-16-KARNATAKA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 13200,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "588bd57c0ef439b8705dc3bcd012cdd0866e939190f1731aa6b8566d2c0cb129",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Karnataka"
+      ]
+     },
+     "scope_id": "432121c0af317524153655578de25a5d9bf386deab982e34dfaf7f5759ec798e"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 13200,
+   "scope_id": "432121c0af317524153655578de25a5d9bf386deab982e34dfaf7f5759ec798e",
+   "state": "Karnataka",
+   "triples": 64,
+   "windows": 5248,
+   "windows_already_finished": 0,
+   "windows_open": 5248
+  },
+  {
+   "authorization_id": "M3-D-NAT-17-KERALA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-17-KERALA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 6000,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "fe2df377fd30161f97dad4acebc3a5affeda1de2a2c423690bd46bfcc8ba567e",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Kerala"
+      ]
+     },
+     "scope_id": "086d5a6441bfc1710e3d2f6ce0f545a413326f776cc1c6c0880ab8408036cd19"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 6000,
+   "scope_id": "086d5a6441bfc1710e3d2f6ce0f545a413326f776cc1c6c0880ab8408036cd19",
+   "state": "Kerala",
+   "triples": 29,
+   "windows": 2378,
+   "windows_already_finished": 0,
+   "windows_open": 2378
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 21200,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "75014136f5d48c8dc615f67689e19e4f8a2ff53e5517ba3b0e43a0362d78f2df",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Madhya Pradesh"
+      ]
+     },
+     "scope_id": "e66998e335ecad9d1fd24ca7823bc40479713f572b568a0e8199fe16fe9a4b24"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 21200,
+   "scope_id": "e66998e335ecad9d1fd24ca7823bc40479713f572b568a0e8199fe16fe9a4b24",
+   "state": "Madhya Pradesh",
+   "triples": 105,
+   "windows": 8610,
+   "windows_already_finished": 147,
+   "windows_open": 8463
+  },
+  {
+   "authorization_id": "M3-D-NAT-19-MAHARASHTRA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-19-MAHARASHTRA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 13800,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "ea5474ce35e1ea3e7d3100ec2e3e76544cc5480bcc3c4d09a280b0336bff493c",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Maharashtra"
+      ]
+     },
+     "scope_id": "f604f121a5b6c2acd5bd2edf170e408e752f4ac4fbdee4e6b94fb539df1f85cb"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 13800,
+   "scope_id": "f604f121a5b6c2acd5bd2edf170e408e752f4ac4fbdee4e6b94fb539df1f85cb",
+   "state": "Maharashtra",
+   "triples": 67,
+   "windows": 5494,
+   "windows_already_finished": 0,
+   "windows_open": 5494
+  },
+  {
+   "authorization_id": "M3-D-NAT-20-MANIPUR",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-20-MANIPUR",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 1300,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "d25d3b349608aab208d58f72c93117fa905c6b2b20eceb82ad2e8a34d8bb1e65",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Manipur"
+      ]
+     },
+     "scope_id": "90ce4eb3982fda26400afd4b642ba900aa598c8592520aa37ac6bbae6f32bae1"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 1300,
+   "scope_id": "90ce4eb3982fda26400afd4b642ba900aa598c8592520aa37ac6bbae6f32bae1",
+   "state": "Manipur",
+   "triples": 6,
+   "windows": 492,
+   "windows_already_finished": 0,
+   "windows_open": 492
+  },
+  {
+   "authorization_id": "M3-D-NAT-21-MEGHALAYA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-21-MEGHALAYA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 2900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "db4b39e22c59d5ce39f791d5d05a50256a4a845092342cf0b88bf054090b8e94",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Meghalaya"
+      ]
+     },
+     "scope_id": "b51e197b573636c39f8df9ef8708f970d627036ebcde18263d1441a5d20d2d8f"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 2900,
+   "scope_id": "b51e197b573636c39f8df9ef8708f970d627036ebcde18263d1441a5d20d2d8f",
+   "state": "Meghalaya",
+   "triples": 14,
+   "windows": 1148,
+   "windows_already_finished": 0,
+   "windows_open": 1148
+  },
+  {
+   "authorization_id": "M3-D-NAT-22-NAGALAND",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-22-NAGALAND",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 2900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "441855e310c25d00a97d0fd5523e73d3d8390c510400bce61359a7e57f449472",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Nagaland"
+      ]
+     },
+     "scope_id": "95a6fa47043dcabd781c9b5d8276d8d6428b0f5d8a73744d7f408841b00eb0f7"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 2900,
+   "scope_id": "95a6fa47043dcabd781c9b5d8276d8d6428b0f5d8a73744d7f408841b00eb0f7",
+   "state": "Nagaland",
+   "triples": 14,
+   "windows": 1148,
+   "windows_already_finished": 0,
+   "windows_open": 1148
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-23-ODISHA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 13000,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "2a37194ca782fc265aaaaa79849116ea73848624a516978b2d878e75d2681d4c",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Odisha"
+      ]
+     },
+     "scope_id": "7e576b47647a1669e5e475f1aa4ab39ff973544509185fe416757f483c1d5160"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 13000,
+   "scope_id": "7e576b47647a1669e5e475f1aa4ab39ff973544509185fe416757f483c1d5160",
+   "state": "Odisha",
+   "triples": 65,
+   "windows": 5330,
+   "windows_already_finished": 158,
+   "windows_open": 5172
+  },
+  {
+   "authorization_id": "M3-D-NAT-24-PUDUCHERRY",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-24-PUDUCHERRY",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "2b70ea110882f962288cfedd670282e58ae46f3bc115af1e61371373bc51908b",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Puducherry"
+      ]
+     },
+     "scope_id": "a8531539ed09b6f11df0281f9fa6616aedaa4cfd96f2b015652515822259b3c9"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 900,
+   "scope_id": "a8531539ed09b6f11df0281f9fa6616aedaa4cfd96f2b015652515822259b3c9",
+   "state": "Puducherry",
+   "triples": 4,
+   "windows": 328,
+   "windows_already_finished": 0,
+   "windows_open": 328
+  },
+  {
+   "authorization_id": "M3-D-NAT-25-PUNJAB",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-25-PUNJAB",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 11500,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "5c409661c49e03fea7d9309f3c33577e1e52b6ff91ba15a1d2d42c0fb46f9df6",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Punjab"
+      ]
+     },
+     "scope_id": "74ff53d7a9e6847861ff5b2072458393e52d2fbe6498d8bcb6f354fdaebb957e"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 11500,
+   "scope_id": "74ff53d7a9e6847861ff5b2072458393e52d2fbe6498d8bcb6f354fdaebb957e",
+   "state": "Punjab",
+   "triples": 56,
+   "windows": 4592,
+   "windows_already_finished": 0,
+   "windows_open": 4592
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-26-RAJASTHAN",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 20100,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "1bf27d87ed432ec4772edb5b2a0a03acf71296844ea4708160cb98d601013cad",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Rajasthan"
+      ]
+     },
+     "scope_id": "564b900179c107bebfb93bafe18172279e09058b6f5d9cfb020d7649119fd3eb"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 20100,
+   "scope_id": "564b900179c107bebfb93bafe18172279e09058b6f5d9cfb020d7649119fd3eb",
+   "state": "Rajasthan",
+   "triples": 98,
+   "windows": 8036,
+   "windows_already_finished": 0,
+   "windows_open": 8036
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 13800,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "f9126607f96006352d7197ddf3bb05a56aa9dd6cfff3ddcfb46ec5ec504f584d",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Tamil Nadu"
+      ]
+     },
+     "scope_id": "c9044ac21397a992d4163fd1570e95d88bcef79457d2a2eb23dc99ff0d6dbc86"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 13800,
+   "scope_id": "c9044ac21397a992d4163fd1570e95d88bcef79457d2a2eb23dc99ff0d6dbc86",
+   "state": "Tamil Nadu",
+   "triples": 67,
+   "windows": 5494,
+   "windows_already_finished": 6,
+   "windows_open": 5488
+  },
+  {
+   "authorization_id": "M3-D-NAT-28-TELANGANA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-28-TELANGANA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 13400,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "465aa239943784ed39d42887281f2facfbddc958c296267affb5602e0a34a143",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Telangana"
+      ]
+     },
+     "scope_id": "4da7382f7b79433b1d277b74de2dba57f1f79a992c9ff3d317eba6534203826e"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 13400,
+   "scope_id": "4da7382f7b79433b1d277b74de2dba57f1f79a992c9ff3d317eba6534203826e",
+   "state": "Telangana",
+   "triples": 65,
+   "windows": 5330,
+   "windows_already_finished": 0,
+   "windows_open": 5330
+  },
+  {
+   "authorization_id": "M3-D-NAT-29-TRIPURA",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-29-TRIPURA",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 1900,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "367d7ae9ece51454c7f68dc97107d5dc6832a18c210fe0c2259dddc8eeddbeda",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Tripura"
+      ]
+     },
+     "scope_id": "ce727fea1cce65435d1546a364fdebf7ea342f13070eb823109f63827c896647"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 1900,
+   "scope_id": "ce727fea1cce65435d1546a364fdebf7ea342f13070eb823109f63827c896647",
+   "state": "Tripura",
+   "triples": 9,
+   "windows": 738,
+   "windows_already_finished": 0,
+   "windows_open": 738
+  },
+  {
+   "authorization_id": "M3-D-NAT-30-UTTAR-PRADESH",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-30-UTTAR-PRADESH",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 30200,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "061cdead6f9f0159ceb307717ca747f32ff37bc75d7bebbd562f6570c4738bcc",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Uttar Pradesh"
+      ]
+     },
+     "scope_id": "0ab987dc3a9a7c7d2281e0d6237e99c7d6578c7d21c41b5fd6f675d5c799b760"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 30200,
+   "scope_id": "0ab987dc3a9a7c7d2281e0d6237e99c7d6578c7d21c41b5fd6f675d5c799b760",
+   "state": "Uttar Pradesh",
+   "triples": 147,
+   "windows": 12054,
+   "windows_already_finished": 0,
+   "windows_open": 12054
+  },
+  {
+   "authorization_id": "M3-D-NAT-31-UTTARAKHAND",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-31-UTTARAKHAND",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 2100,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "273714967eae9b8b796000c4a0b789eb6a7afcc3b4e6057b9271a44599a2f3d8",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "Uttarakhand"
+      ]
+     },
+     "scope_id": "c6edce797e7a0ee58b2fc1c0cf032947321055e93c75a05f2a16c845306dfdff"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 2100,
+   "scope_id": "c6edce797e7a0ee58b2fc1c0cf032947321055e93c75a05f2a16c845306dfdff",
+   "state": "Uttarakhand",
+   "triples": 10,
+   "windows": 820,
+   "windows_already_finished": 0,
+   "windows_open": 820
+  },
+  {
+   "authorization_id": "M3-D-NAT-32-WEST-BENGAL",
+   "date_range": [
+    "2020-01-01",
+    "2026-10-31"
+   ],
+   "draft_record": {
+    "authorization_id": "M3-D-NAT-32-WEST-BENGAL",
+    "authorized_by": "",
+    "authorized_date": "",
+    "checkpoint": "data/checkpoints/groundwater.sqlite",
+    "endpoints": [
+     "data"
+    ],
+    "max_requests": 11300,
+    "per_run_limit": 200,
+    "phase": "D",
+    "record_sha256": "5529256cd5e90967fd755f1e7d8e51967cec3fb889caf4608d09acda222e2718",
+    "scope": {
+     "manifest": {
+      "district_ids": [],
+      "end": "2026-10-31",
+      "probe_months": null,
+      "revisit_round": "R00",
+      "source": "REGISTRY",
+      "start": "2020-01-01",
+      "states": [
+       "West Bengal"
+      ]
+     },
+     "scope_id": "8ff734024877287009d5ccef3f9383ee54761041f4aa6f586a80057a672bd3b5"
+    },
+    "status": "DRAFT"
+   },
+   "per_run_limit": 200,
+   "proposed_cap": 11300,
+   "scope_id": "8ff734024877287009d5ccef3f9383ee54761041f4aa6f586a80057a672bd3b5",
+   "state": "West Bengal",
+   "triples": 55,
+   "windows": 4510,
+   "windows_already_finished": 0,
+   "windows_open": 4510
+  }
+ ],
+ "measured_cost": {
+  "finished_parent_windows": 347,
+  "max_requests_one_window": 9,
+  "requests": 611,
+  "requests_per_window": 1.761
+ },
+ "per_run_limit": 200,
+ "preflight_assumptions": {
+  "basis": "ASSUMED upper bound per response (measured data page max ~541 KB)",
+  "bytes_per_response": 1048576,
+  "reserve_gib": 5,
+  "sidecar_bytes": 4096
+ },
+ "preflight_reference_proposed": "PREFLIGHT-M3D-NAT-20261203-01",
+ "purpose": "DRAFT PACKAGE ONLY - not an authorization. Activation is the user's act (nationwide_package.py activate after explicit approval of this file's sha256).",
+ "quarantined_agencies": [
+  "Gujarat SW GW"
+ ],
+ "source_rate": {
+  "config_requests_per_second": 0.5,
+  "observed_seconds_per_request": 2.1
+ },
+ "totals": {
+  "authorizations": 32,
+  "combined_cap": 262300,
+  "windows": 104550,
+  "windows_open": 104234
+ }
+}

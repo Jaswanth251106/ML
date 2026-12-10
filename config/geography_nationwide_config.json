@@ -1,0 +1,52 @@
+{
+ "schema": "aquaviz.geography.nationwide.v1",
+ "purpose": "Nationwide extension of M7: official LGD identifiers and NIC Bharat Maps boundaries for the 32 states/UTs outside the four M7 states, and the assessment-unit identity/geometry registry of the nationwide labels. M7 files, checkpoint and raw responses are read only. Independent of every environmental collector.",
+ "authorization": "Operator approval 2026-12-04 (session prompt: 'Approve all'): LGD block/subdistrict lists + Bharat Maps 2017 block and current district polygons, about 930 requests.",
+ "m7_states": ["Madhya Pradesh", "Odisha", "Rajasthan", "Tamil Nadu"],
+ "unit_type_sources": {"2020": "CGWB-NAT-2020", "2022": "CGWB-NAT-2022", "2023": "PNM1141", "2024": "CGWB-NAT-2024", "2025": "CGWB-NAT-2025"},
+ "scope": {
+  "_comment": "Recorded before acquisition. One owner (this pipeline, PID lock). Hosts lgdirectory.gov.in and mapservice.gov.in are not used by any environmental collector; M7 finished its own (four-state) scope on 2026-12-04.",
+  "lgd": "stateList (1); districtList for states without a stored district list (Chhattisgarh); per district of the 32 states: blockList if the state is a BLOCK/DISTRICT/VALLEY/ISLAND/UT state in any assessment year 2020-2025, subdistrictList if it is a TALUK/MANDAL/TEHSIL/REGION state",
+  "bharatmaps": "BM_BLOCK_2017 (state where-clause) for the states that are BLOCK states in any assessment year; BM_DISTRICT_CURRENT for all 32 states; 25 features per request; one distinct-values query per layer to read the layer's own state spellings"
+ },
+ "network": {
+  "user_agent": "Mozilla/5.0 (compatible; AquaViz-geography-reference/1.0)",
+  "min_interval_seconds": 3.0,
+  "timeout_seconds": 180,
+  "attempts": 3,
+  "allowed_hosts": ["lgdirectory.gov.in", "mapservice.gov.in", "letsencrypt.org"],
+  "tls_chain_completion": {
+   "_comment": "As in config/geography_four_state_config.json (M7): completes the mapservice.gov.in chain with the Let's Encrypt cross-signed Root YR; verification stays on.",
+   "url": "https://letsencrypt.org/certs/gen-y/root-yr-by-x1.pem",
+   "expected_sha256_der": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+   "applies_to_hosts": ["mapservice.gov.in"]
+  }
+ },
+ "lgd": {
+  "base": "https://lgdirectory.gov.in/webservices/lgdws/",
+  "endpoints": {"states": "stateList", "districts": "districtList", "subdistricts": "subdistrictList", "blocks": "blockList"}
+ },
+ "boundary_layers": {
+  "BM_BLOCK_2017": {"service": "https://mapservice.gov.in/mapserviceserv176/rest/services/Panchayat/AdminGPHierarchy/MapServer", "layer": 2, "state_field": "state", "level": "BLOCK",
+                    "version_note": "layer description: block boundaries as per LGD 2017, from SOI topomap administrative boundaries and verified village boundaries"},
+  "BM_DISTRICT_CURRENT": {"service": "https://mapservice.gov.in/gismapservice/rest/services/BharatMapService/Admin_Boundary_District/MapServer", "layer": 1, "state_field": "stname", "level": "DISTRICT",
+                          "version_note": "Bharat Maps district layer; per-feature vintage in field year_stat"}
+ },
+ "layer_state_aliases": {"_note": "Exact layer state values (upper-cased) that the label state matcher does not recognise, read from the layers' distinct_states.json (2026-12-04)",
+                         "DADRA,NAGAR HAVELI,DAMAN & DIU": "The Dadra And Nagar Haveli And Daman And Diu"},
+ "ids_per_request": 25,
+ "m7_inputs": {
+  "raw_dir": "data/raw/geography",
+  "lgd_blocks_csv": "data/processed/geography/crosswalks/lgd_blocks.csv",
+  "mapping_readiness": "data/processed/geography/mapping_readiness/assessment_unit_mapping_readiness.csv",
+  "nationwide_lgd_districts_dir": "data/raw/official_groundwater_assessments/nationwide/lgd_reference/districts"
+ },
+ "storage": {
+  "raw_dir": "data/raw/geography/nationwide",
+  "processed_dir": "data/processed/geography/nationwide",
+  "audit_dir": "data/audit/geography_nationwide",
+  "checkpoint": "data/checkpoints/geographic_references_nationwide.sqlite",
+  "log_dir": "logs/geography_nationwide"
+ },
+ "resources": {"min_free_disk_gib": 10, "min_available_ram_mib": 1200}
+}

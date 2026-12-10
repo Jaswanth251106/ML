@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "config_version": "gw-1.0.0",
+  "dataset_id": "india_wris_groundwater_level",
+  "dataset_code": "GWATERLVL",
+  "source": {
+    "name": "India-WRIS",
+    "base_url": "https://indiawris.gov.in",
+    "allowed_hosts": ["indiawris.gov.in"],
+    "data_endpoint": "/Dataset/Ground Water Level",
+    "data_method": "POST",
+    "parameters_in": "query",
+    "openapi_endpoint": "/v3/api-docs",
+    "master_endpoints": {
+      "states": "/masterState/StateList",
+      "districts": "/masterDistrict/getDistrictbyState",
+      "agencies": "/masterAgency/AgencyListInAnyCase"
+    },
+    "credentials": "none required; never store credentials in this file"
+  },
+  "collection": {
+    "start_date": "2020-01-01",
+    "end_date": "today",
+    "window_months": 1,
+    "min_window_days": 1,
+    "page_size": 1000,
+    "max_page_size": 1000,
+    "max_pages_per_window": 20,
+    "download_flag": false,
+    "empty_confirm_attempts": 2,
+    "casefold_pair_dedup": true,
+    "state_filters": [],
+    "district_filters": [],
+    "agency_filters": [],
+    "late_arrival_revisit_days": 90
+  },
+  "network": {
+    "request_timeout_sec": 60,
+    "max_retries": 3,
+    "retry_limit_per_window": 4,
+    "backoff_base_sec": 2.0,
+    "backoff_max_sec": 90.0,
+    "max_inline_retry_wait_sec": 120.0,
+    "jitter_ratio": 0.25,
+    "requests_per_second": 0.5,
+    "circuit_breaker_threshold": 6,
+    "circuit_breaker_cooldown_sec": 120.0,
+    "user_agent": "AquaViz-Model3-groundwater-collector/0.1",
+    "uncertain_attempt_cooldown_sec": 900
+  },
+  "profiles": {
+    "sample": {
+      "purpose": "M2 bounded live validation. Separate checkpoint and archive; never reused for M3 collection.",
+      "request_budget": 30,
+      "checkpoint_path": "data/checkpoints/groundwater_m2_sample.sqlite",
+      "raw_dir": "data/raw/groundwater/m2_sample",
+      "processed_dir": "data/processed/groundwater/m2_sample",
+      "audit_dir": "data/audit/m2/sample_run",
+      "requires_m3_authorization": false
+    },
+    "collection": {
+      "purpose": "M3 nationwide collection. Refused unless M3 is authorized in config/project.json and --authorize-m3 is given.",
+      "request_budget": null,
+      "checkpoint_path": "data/checkpoints/groundwater.sqlite",
+      "raw_dir": "data/raw/groundwater/collection",
+      "processed_dir": "data/processed/groundwater/collection",
+      "audit_dir": "data/audit/m3",
+      "requires_m3_authorization": true
+    }
+  },
+  "log_dir": "logs/groundwater",
+  "dry_run_default": false,
+  "timezone_policy": "Source dataTime strings are naive; preserved verbatim and tagged IST_ASSUMED (not converted).",
+  "legacy_registry_snapshot": "E:/$RECYCLE.BIN/S-1-5-21-1593589937-2219756072-1577501465-1001/$RKM3CNG/data/audit/groundwater/api/district_agency_pairs.csv",
+  "geography": {
+    "_comment": "Request aliases (Codex defect 10) are evidence records kept in a separate file so this config names no state, district or agency. Only VERIFIED entries with archived evidence suppress a request.",
+    "request_alias_file": "config/groundwater_request_aliases.json"
+  }
+}

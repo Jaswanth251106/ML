@@ -1,0 +1,383 @@
+{
+ "schema_version": 1,
+ "config_version": "m8-1.0.0",
+ "description": "M8 environmental fusion and feature engineering. Inputs are read only; nothing here changes a collector.",
+ "paths": {
+  "groundwater": {
+   "partitions_dir": "data/processed/groundwater/collection/partitions",
+   "building_dir_markers": [
+    "data/processed/groundwater/collection/partitions_building"
+   ],
+   "progress_files": [
+    "data/audit/groundwater_four_state_progress.json",
+    "data/audit/groundwater_nationwide_progress.json"
+   ],
+   "lock_files": [
+    "logs/groundwater_nationwide/runner.lock",
+    "data/checkpoints/groundwater.sqlite.lock"
+   ],
+   "checkpoint_never_opened": "data/checkpoints/groundwater.sqlite"
+  },
+  "rainfall": {
+   "partitions_dir": "data/processed/rainfall/collection/partitions",
+   "building_dir_markers": [
+    "data/processed/rainfall/collection/partitions.__building__"
+   ],
+   "summary_files": [
+    "data/audit/rainfall_four_state_summary.json"
+   ],
+   "lock_files": [
+    "logs/rainfall_collection/collector.lock"
+   ],
+   "checkpoint_never_opened": "data/checkpoints/rainfall.sqlite",
+   "progress_files": [
+    "data/audit/rainfall_four_state_progress.json"
+   ]
+  },
+  "evapotranspiration": {
+   "partitions_dir": "data/processed/evapotranspiration/collection/partitions",
+   "building_dir_markers": [
+    "data/processed/evapotranspiration/collection/partitions.__building__"
+   ],
+   "summary_files": [
+    "data/audit/et_four_state_summary.json"
+   ],
+   "lock_files": [
+    "logs/et_collection/collector.lock"
+   ],
+   "checkpoint_never_opened": "data/checkpoints/evapotranspiration.sqlite",
+   "progress_files": [
+    "data/audit/et_four_state_progress.json"
+   ]
+  },
+  "labels_corrected": "data/processed/groundwater_labels/official_labels_corrected.csv",
+  "label_review_results": "data/audit/m6/label_review_results.csv",
+  "mapping_readiness": "data/processed/geography/mapping_readiness/assessment_unit_mapping_readiness.csv",
+  "mapping_confidence": "data/audit/m7/mapping_confidence_report.csv",
+  "historical_geometry_review": "data/audit/m7/historical_geometry_review.csv",
+  "geometry_candidates": "data/processed/geography/mapping_readiness/geometry_candidates.csv",
+  "unit_references": "data/processed/geography/crosswalks/official_assessment_units.csv",
+  "unit_series_links": "data/processed/groundwater_labels/unit_series_links.csv",
+  "india_wris_crosswalk": "data/processed/geography/crosswalks/india_wris_district_crosswalk_corrected.csv",
+  "lgd_districts": "data/processed/geography/crosswalks/lgd_districts.csv",
+  "block_polygons": "data/processed/geography/block_boundaries/bm_block_2017_4326.geojson",
+  "block_polygons_repaired": "data/processed/geography/derived_repaired/bm_block_2017_repaired_4326.geojson",
+  "district_polygons": "data/processed/geography/district_boundaries/bm_district_current_4326.geojson",
+  "state_polygons": "data/processed/geography/state_boundaries/bm_state_current_4326.geojson",
+  "out_root": "data/processed/ml_features",
+  "audit_dir": "data/audit/m8",
+  "log_dir": "logs/m8",
+  "work_dir": "data/processed/ml_features/_work",
+  "offline_root": "data/processed/ml_features/_offline_validation_SYNTHETIC"
+ },
+ "input_schemas": {
+  "groundwater_csv_columns": [
+   "request_state",
+   "request_district",
+   "request_agency",
+   "obs_key",
+   "record_fingerprint",
+   "identity_status",
+   "source_station_code",
+   "station_name",
+   "agency",
+   "acquisition_mode",
+   "mode_dataset",
+   "datatype_code",
+   "description",
+   "state",
+   "district",
+   "tehsil",
+   "block",
+   "village",
+   "latitude_text",
+   "longitude_text",
+   "data_time_original",
+   "data_time_parsed",
+   "data_time_tz",
+   "value_text",
+   "value_numeric",
+   "unit",
+   "well_type",
+   "well_depth_text",
+   "well_aquifer_type",
+   "station_status",
+   "qc_flags",
+   "source_window_id",
+   "source_page",
+   "source_attempt_uid",
+   "source_body_sha256",
+   "source_record_index",
+   "parser_version"
+  ],
+  "groundwater_parser_versions": [
+   "gw-parser-2"
+  ],
+  "rainfall_line_keys": [
+   "state_requested",
+   "statecode",
+   "district_requested",
+   "district_id",
+   "district_alias_ids",
+   "agency_requested",
+   "agency_id",
+   "dataset_code",
+   "endpoint",
+   "window_id",
+   "window_start",
+   "window_end",
+   "page",
+   "row",
+   "raw_file",
+   "spatial_resolution",
+   "record"
+  ],
+  "rainfall_record_required": [
+   "stationCode",
+   "dataTime",
+   "dataValue"
+  ],
+  "et_line_keys": [
+   "state_requested",
+   "statecode",
+   "district_requested",
+   "district_id",
+   "district_alias_ids",
+   "agency_or_product",
+   "agency_id",
+   "dataset_code",
+   "endpoint",
+   "window_id",
+   "window_start",
+   "window_end",
+   "page",
+   "row",
+   "raw_file",
+   "spatial_resolution",
+   "unit_reported_by_source",
+   "record"
+  ],
+  "et_record_required": [
+   "date",
+   "dataValue"
+  ]
+ },
+ "measurement_semantics": {
+  "_rule": "A value enters a feature only through an entry here. status VERIFIED: strict datasets; PROVISIONAL: exploratory dataset only (unless accept_provisional is true, which the user must set); UNKNOWN or no entry: excluded and reported.",
+  "accept_provisional": false,
+  "groundwater": [
+   {
+    "mode_dataset": "telemetric",
+    "datatype_code": "GGZ",
+    "unit": "m",
+    "quantity": "water level relative to ground surface",
+    "sign_convention": "negative = below ground (source values are mostly negative)",
+    "transform_to_depth_bgl_m": "negate",
+    "status": "PROVISIONAL",
+    "evidence": "M2 sample: 12,951 of 13,012 GGZ values negative; M1 audit: NWDP telemetry exports carry negative depths and the legacy cleaner negated them (docs/milestone_reports/M1_existing_assets_audit.md). No official field definition seen yet."
+   },
+   {
+    "mode_dataset": "manual",
+    "datatype_code": "*",
+    "unit": "m",
+    "quantity": "UNKNOWN until the manual export is inspected",
+    "sign_convention": "UNKNOWN",
+    "transform_to_depth_bgl_m": null,
+    "status": "UNKNOWN",
+    "evidence": "no manual rows in the M2 sample; inspect the real export before enabling"
+   }
+  ],
+  "rainfall": [
+   {
+    "datatype_code": "MPS",
+    "unit": "mm",
+    "observation_type": "interval_total",
+    "interval": "daily (standard rain gauge read once a day, ~08:30 IST)",
+    "status": "PROVISIONAL",
+    "evidence": "legacy CWC rows (D:/AquaViz_Rainfall_7Years, read-only): description 'MANUAL-Rainfall - SRG(Standard Rain Gauge)', readings at 08:30"
+   },
+   {
+    "datatype_code": "IPC",
+    "unit": "mm",
+    "observation_type": "accumulated",
+    "reset_rule": "UNKNOWN",
+    "status": "UNKNOWN",
+    "evidence": "description 'INSAT-Rain acumm'; reset behaviour not documented"
+   },
+   {
+    "datatype_code": "GPC",
+    "unit": "mm",
+    "observation_type": "accumulated",
+    "reset_rule": "daily (stated '(Daily)'), reset time UNKNOWN",
+    "status": "UNKNOWN",
+    "evidence": "description 'GPRS-Rain acumm (Daily)'"
+   },
+   {
+    "datatype_code": "MPM",
+    "unit": "mm",
+    "observation_type": "unknown_interval",
+    "status": "UNKNOWN",
+    "evidence": "description 'INSAT-Rainfall by Telemetry'; interval not stated"
+   },
+   {
+    "datatype_code": "GPR",
+    "unit": "mm",
+    "observation_type": "unknown_interval",
+    "status": "UNKNOWN",
+    "evidence": "description 'GPRS-Rainfall by Telemetry'; interval not stated"
+   }
+  ],
+  "evapotranspiration": {
+   "unit": null,
+   "unit_verified": false,
+   "quantity": "UNKNOWN (actual vs reference ET not established)",
+   "quantity_verified": false,
+   "product": "NRSC VIC MODEL (agency/product name as served)",
+   "spatial_resolution": "district (source unit); never used at firka or block precision",
+   "evidence": "legacy ET rows carry {stateName, stateCode, districtName, date, dataValue}; no unit field (config/et.json)"
+  }
+ },
+ "temporal": {
+  "source_start_date": "2020-01-01",
+  "cutoff_rule": "MM-DD of the assessment year",
+  "cutoff_month_day": "03-31",
+  "cutoff_user_approved": false,
+  "cutoff_evidence": {
+   "RJ-2023": "title 'As on 31st March, 2023'",
+   "RJ-2025": "text 'Resources of Rajasthan as on 31.3.2025'",
+   "CGWB-NAT-2024/2025": "assessment covers the groundwater year June-May",
+   "MP-2024": "'During the water year 2023-24'",
+   "others": "no explicit date in the extracted text; same GEC-2015 water-year basis assumed"
+  },
+  "cutoff_status_by_year": {
+   "2020": "DOCUMENTED_WATER_YEAR_BASIS",
+   "2022": "DOCUMENTED_WATER_YEAR_BASIS",
+   "2023": "DOCUMENTED_REFERENCE_DATE",
+   "2024": "DOCUMENTED_WATER_YEAR_BASIS",
+   "2025": "DOCUMENTED_REFERENCE_DATE"
+  },
+  "windows_days": [
+   30,
+   90,
+   180,
+   365,
+   730
+  ],
+  "required_history_days": 365,
+  "groundwater_seasons": {
+   "pre_monsoon_months": [
+    4,
+    5
+   ],
+   "post_monsoon_months": [
+    10,
+    11,
+    12
+   ]
+  },
+  "rainfall_seasons": {
+   "pre_monsoon_months": [
+    3,
+    4,
+    5
+   ],
+   "monsoon_months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "post_monsoon_months": [
+    10,
+    11,
+    12
+   ]
+  },
+  "rainfall_day_attribution": "calendar date of the reading as served (08:30 SRG reading on day D is counted on D)",
+  "anomaly_baseline_min_years": 10
+ },
+ "eligibility": {
+  "_justification": "manual groundwater wells are read about four times a year (Jan, pre-monsoon, Aug, post-monsoon), so monthly coverage cannot exceed ~4/12 for manual-only units; telemetry is 6-hourly. Rainfall totals need near-complete daily records because missing days cannot be zero-filled.",
+  "gwl_min_stations": 1,
+  "gwl_min_observation_months_365d": 3,
+  "gwl_require_pre_and_post_monsoon": true,
+  "rainfall_station_min_day_fraction": 0.9,
+  "rainfall_min_stations": 1,
+  "rainfall_required_window_days": 365,
+  "et_min_day_fraction": 0.9,
+  "strict_geography_statuses": [
+   "CERTIFIED_IDENTITY_AND_GEOMETRY"
+  ],
+  "exploratory_geography_statuses": [
+   "CERTIFIED_IDENTITY_AND_GEOMETRY",
+   "HISTORICAL_GEOMETRY_REVIEW"
+  ],
+  "district_context_parent_statuses": [
+   "VERIFIED",
+   "VERIFIED_BY_UNIT_CONSISTENCY"
+  ],
+  "district_context_unit_statuses": [
+   "CERTIFIED_IDENTITY_NO_GEOMETRY"
+  ],
+  "rainfall_allow_district_context": true,
+  "_district_context_note": "a row without unit geometry enters the exploratory dataset with district-context features only when its unit identity status is listed in district_context_unit_statuses and its parent district status in district_context_parent_statuses; rainfall gauges are sparse, so the 365-day rainfall total may come from the unit or from district context (recorded per row)"
+ },
+ "groundwater_processing": {
+  "mode_policy": "separate",
+  "_mode_policy_note": "'separate': manual and telemetric features are computed apart (gwl_manual_*, gwl_telemetric_*); the core gwl_* columns come from primary_mode. 'combine_after_station_month' (only if both semantics are VERIFIED to the same quantity): each station contributes one station-month median, so a 6-hourly station weighs the same as a quarterly well.",
+  "primary_mode": "manual",
+  "excluded_qc_flags": [
+   "VALUE_MISSING",
+   "VALUE_NON_NUMERIC",
+   "VALUE_NONFINITE",
+   "POSSIBLE_SENTINEL",
+   "TIME_MISSING",
+   "TIME_INVALID",
+   "STATION_ID_MISSING"
+  ],
+  "station_day_statistic": "mean of distinct-time readings",
+  "station_month_statistic": "median of station-day values",
+  "regional_statistic": "median across stations (each station equal weight)"
+ },
+ "labels": {
+  "target_classes": [
+   "Safe",
+   "Semi-Critical",
+   "Critical",
+   "Over-Exploited"
+  ],
+  "separate_class_excluded": "Saline",
+  "conflict_policy": {
+   "state_report_precedence_verified": false,
+   "_note": "Five RJ-2023 units differ between the state report and the CGWB national list. Until source precedence is verified (identity, series, year and authority), both records of each conflicting unit-year are excluded from strict datasets and reported; neither category is chosen."
+  },
+  "never_predictors": [
+   "official_category",
+   "category_original",
+   "stage_of_extraction_pct",
+   "annual_extractable_resource",
+   "annual_groundwater_extraction",
+   "annual_groundwater_recharge"
+  ]
+ },
+ "spatial": {
+  "assumed_station_crs": "EPSG:4326 (India-WRIS decimal degrees; no CRS field served)",
+  "india_bbox": [
+   68.0,
+   6.0,
+   98.0,
+   38.5
+  ],
+  "edge_tolerance_m": 30.0
+ },
+ "splits": {
+  "chronological_test_years": [
+   2025
+  ],
+  "spatial_folds": 5,
+  "seed": 20261204,
+  "group_key": "lgd_district_code",
+  "unit_key": "geographic_unit_id"
+ },
+ "output_format": "parquet"
+}

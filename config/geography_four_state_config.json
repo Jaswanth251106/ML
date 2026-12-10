@@ -1,0 +1,60 @@
+{
+ "schema": "aquaviz.m7.geography.v1",
+ "purpose": "M7 geographic reference preparation for the four AquaViz states: official identifiers (LGD), official boundary polygons (NIC Bharat Maps, SOI/LGD-derived), India-WRIS district crosswalk and assessment-unit references built on the M6 labels. Independent of all environmental collectors.",
+ "states": [
+  {"name": "Madhya Pradesh", "india_wris_statecode": "12", "bharatmaps_2017_state": "MADHYA PRADESH", "bharatmaps_current_stname": "Madhya Pradesh"},
+  {"name": "Odisha", "india_wris_statecode": "18", "bharatmaps_2017_state": "ODISHA", "bharatmaps_current_stname": "Odisha"},
+  {"name": "Rajasthan", "india_wris_statecode": "20", "bharatmaps_2017_state": "RAJASTHAN", "bharatmaps_current_stname": "Rajasthan"},
+  {"name": "Tamil Nadu", "india_wris_statecode": "22", "bharatmaps_2017_state": "TAMIL NADU", "bharatmaps_current_stname": "Tamil Nadu"}
+ ],
+ "network": {
+  "user_agent": "Mozilla/5.0 (compatible; AquaViz-geography-reference/1.0)",
+  "min_interval_seconds": 3.0,
+  "timeout_seconds": 180,
+  "attempts": 3,
+  "allowed_hosts": ["lgdirectory.gov.in", "mapservice.gov.in", "letsencrypt.org"],
+  "tls_chain_completion": {
+   "_comment": "mapservice.gov.in serves a Let's Encrypt chain ending in 'ISRG Root YR', which the local trust store and certifi do not yet contain. The Let's Encrypt certificate of Root YR cross-signed by ISRG Root X1 (already trusted) completes the chain; verification and hostname checks stay on. No new trust anchor is added and verification is never disabled.",
+   "url": "https://letsencrypt.org/certs/gen-y/root-yr-by-x1.pem",
+   "expected_sha256_der": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+   "applies_to_hosts": ["mapservice.gov.in"]
+  }
+ },
+ "lgd": {
+  "publisher": "Ministry of Panchayati Raj / NIC, Local Government Directory (LGD)",
+  "base": "https://lgdirectory.gov.in/webservices/lgdws/",
+  "endpoints": {"states": "stateList", "districts": "districtList", "subdistricts": "subdistrictList", "blocks": "blockList"},
+  "method": "POST (form parameters stateCode / districtCode)"
+ },
+ "boundary_layers": [
+  {"layer_id": "BM_STATE_CURRENT", "level": "STATE", "service": "https://mapservice.gov.in/gismapservice/rest/services/BharatMapService/Admin_Boundary_District/MapServer", "layer": 0,
+   "where": "State_LGD = {state_lgd}", "version_note": "Bharat Maps state layer (current service); vintage not stated in the service"},
+  {"layer_id": "BM_DISTRICT_CURRENT", "level": "DISTRICT", "service": "https://mapservice.gov.in/gismapservice/rest/services/BharatMapService/Admin_Boundary_District/MapServer", "layer": 1,
+   "where": "stname = '{bharatmaps_current_stname}'", "version_note": "Bharat Maps district layer (786 districts nationally); per-feature vintage in field year_stat"},
+  {"layer_id": "BM_DISTRICT_2017", "level": "DISTRICT", "service": "https://mapservice.gov.in/mapserviceserv176/rest/services/Panchayat/AdminGPHierarchy/MapServer", "layer": 1,
+   "where": "State_LGD = {state_lgd}", "version_note": "service description: administrative boundaries updated till October 2017, census 2011 codes"},
+  {"layer_id": "BM_BLOCK_2017", "level": "BLOCK", "service": "https://mapservice.gov.in/mapserviceserv176/rest/services/Panchayat/AdminGPHierarchy/MapServer", "layer": 2,
+   "where": "state = '{bharatmaps_2017_state}'", "version_note": "layer description: block boundaries as per LGD 2017, from SOI topomap administrative boundaries and verified village boundaries"}
+ ],
+ "boundary_query": {"ids_per_request": 25, "native_crs": "EPSG:3857 (ArcGIS wkid 102100, Web Mercator)", "analysis_crs": "EPSG:4326"},
+ "inputs": {
+  "india_wris_master_districts_dir": "data/raw/groundwater/collection/responses/master_districts",
+  "m6_labels": "data/processed/groundwater_labels/official_labels_corrected.csv",
+  "m6_unit_reference": "data/processed/groundwater_labels/assessment_unit_reference.csv"
+ },
+ "storage": {
+  "raw_dir": "data/raw/geography",
+  "processed_dir": "data/processed/geography",
+  "audit_dir": "data/audit/m7",
+  "checkpoint": "data/checkpoints/geographic_references.sqlite",
+  "log_dir": "logs/geographic_references"
+ },
+ "sources_checked_without_usable_download": [
+  {"source": "IN-GRES (ingres.iith.ac.in) assessment-unit GIS", "result": "host does not resolve (DNS) from this network, 2026-12-04", "would_provide": "official GWRA assessment-unit boundaries and ids"},
+  {"source": "India-WRIS GeoServer (indiawris.gov.in/geoserver)", "result": "301 redirect to a malformed path (/wriswris...geoserver); service not reachable", "would_provide": "India-WRIS district/block geometry matching the environmental collectors"},
+  {"source": "ISRO Bhuvan (bhuvan-vec1.nrsc.gov.in WMS)", "result": "public WMS gives map images only; vector download requires Bhuvan registration; not used", "would_provide": "admin boundaries"},
+  {"source": "Survey of India Onlinemaps (onlinemaps.surveyofindia.gov.in)", "result": "portal reachable; administrative boundary downloads require user registration/login; not used", "would_provide": "authoritative SOI administrative boundaries"},
+  {"source": "TNGIS GeoServer (tngis.tn.gov.in/geoserver)", "result": "no public OGC endpoint at /geoserver/ows (404); portal terms forbid republishing without TNeGA approval", "would_provide": "Tamil Nadu revenue boundaries (taluk/firka)"},
+  {"source": "TN Commissionerate of Revenue Administration (cra.tn.gov.in)", "result": "English pages and tn_gvillages.pdf return 404; Tamil pages have no firka table", "would_provide": "official firka-taluk-village hierarchy"}
+ ]
+}

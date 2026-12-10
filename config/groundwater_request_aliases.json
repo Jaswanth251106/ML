@@ -1,0 +1,15 @@
+{
+  "_comment": "Request-alias evidence (M2 correction, Codex defect 10). Only status VERIFIED suppresses a request, only inside its state and agency, and only with archived evidence for each variant. A VERIFIED entry here proves nothing for any other state, district or agency. Different district IDs and different agencies are never merged. Add UNVERIFIED or REJECTED entries to record investigated variants without suppressing anything.",
+  "aliases": [
+    {
+      "state": "Tamil Nadu",
+      "agency": "CGWB",
+      "district_variants": ["COIMBATORE", "Coimbatore"],
+      "canonical": "Coimbatore",
+      "status": "VERIFIED",
+      "evidence_attempt_uids": ["20261202T095522_f618df4dd650", "20261202T095524_950b0d5df8af"],
+      "evidence": "M2 sample attempts #19 (COIMBATORE) and #20 (Coimbatore), window 2024-01-01..2024-01-01: both OK, 216 records each, identical body SHA-256 44068f0129788e0d... (109,886 bytes).",
+      "scope": "Tamil Nadu / CGWB / Coimbatore only. Equivalence observed for one day; provisional windows are revisited (collection.late_arrival_revisit_days)."
+    }
+  ]
+}

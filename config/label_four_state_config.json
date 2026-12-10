@@ -1,0 +1,271 @@
+{
+ "schema": "aquaviz.labels.config.v1",
+ "purpose": "M6 official groundwater assessment label acquisition (Level 4) for four states. Independent storage; reads no collector checkpoint and writes nothing used by the environmental collectors.",
+ "states": [
+  "Madhya Pradesh",
+  "Odisha",
+  "Rajasthan",
+  "Tamil Nadu"
+ ],
+ "assessment_years_from": 2020,
+ "network": {
+  "user_agent": "Mozilla/5.0 (compatible; AquaViz-label-acquisition/1.0; research use)",
+  "min_seconds_between_requests": 3.0,
+  "timeout_sec": 180,
+  "max_attempts": 3,
+  "allowed_hosts": [
+   "cgwb.gov.in",
+   "ingres.iith.ac.in"
+  ]
+ },
+ "catalogue": {
+  "_comment": "CGWB Publications Repository, category 'Resource Assessment' (cat_id=3). Every page is archived; the catalogue is used to find state and national assessment publications. A publication is downloaded from /cgwbpnm/download/<id>.",
+  "search_url": "https://cgwb.gov.in/cgwbpnm/search?type=2&cat_id=3&state_id=All&district_id=&year_of_issue=&name_of_author=&keywords=&search=search&page={page}",
+  "max_pages": 30,
+  "download_url": "https://cgwb.gov.in/cgwbpnm/download/{id}",
+  "landing_page": "https://cgwb.gov.in/en/ground-water-resource-assessment-0"
+ },
+ "storage": {
+  "raw_dir": "data/raw/official_groundwater_assessments",
+  "text_dir": "data/interim/official_groundwater_assessments/text",
+  "processed_dir": "data/processed/groundwater_labels",
+  "audit_dir": "data/audit/m6",
+  "checkpoint": "data/checkpoints/groundwater_labels.sqlite",
+  "log_dir": "logs/groundwater_labels"
+ },
+ "pdf_text_tool": {
+  "_comment": "xpdf pdftotext (already installed with Git for Windows). No new Python dependency.",
+  "candidates": [
+   "pdftotext",
+   "C:/Program Files/Git/mingw64/bin/pdftotext.exe"
+  ],
+  "mode": "-table"
+ },
+ "documents": [
+  {
+   "doc_id": "CGWB-BLOCK-2020",
+   "pnm_id": 306,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1686115196211680191file.pdf",
+   "title": "Block wise Categorization of Assessment Units in India as per GWRA 2020",
+   "assessment_year": 2020,
+   "coverage": "India",
+   "kind": "national_blockwise_categorization"
+  },
+  {
+   "doc_id": "CGWB-BLOCK-2022",
+   "pnm_id": 307,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1686115455642976361file.pdf",
+   "title": "Block wise Categorization of Assessment Units in India as per GWRA 2022",
+   "assessment_year": 2022,
+   "coverage": "India",
+   "kind": "national_blockwise_categorization"
+  },
+  {
+   "doc_id": "CGWB-BLOCK-2023",
+   "pnm_id": 1332,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/17365120091489421832file.pdf",
+   "title": "Block wise Categorization as per GWRA-2023",
+   "assessment_year": 2023,
+   "coverage": "India",
+   "kind": "national_blockwise_categorization"
+  },
+  {
+   "doc_id": "CGWB-BLOCK-2024",
+   "pnm_id": 1333,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/17365121771867268670file.pdf",
+   "title": "Block wise Categorization as per GWRA-2024",
+   "assessment_year": 2024,
+   "coverage": "India",
+   "kind": "national_blockwise_categorization"
+  },
+  {
+   "doc_id": "CGWB-BLOCK-2025",
+   "pnm_id": 1913,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1767356717630008751file.pdf",
+   "title": "Block-wise Categorization as per GWRA-2025",
+   "assessment_year": 2025,
+   "coverage": "India",
+   "kind": "national_blockwise_categorization"
+  },
+  {
+   "doc_id": "CGWB-NAT-2020-APX",
+   "pnm_id": 543,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/16872584842026310258file.pdf",
+   "title": "National Compilation on Dynamic Ground Water Resources of India, 2020, Appendices",
+   "assessment_year": 2020,
+   "coverage": "India",
+   "kind": "national_appendices"
+  },
+  {
+   "doc_id": "CGWB-NAT-2022-APX",
+   "pnm_id": 541,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/16872580801218253768file.pdf",
+   "title": "National Compilation on Dynamic Ground Water Resources of India, 2022, Appendices",
+   "assessment_year": 2022,
+   "coverage": "India",
+   "kind": "national_appendices"
+  },
+  {
+   "doc_id": "CGWB-NAT-2023-APX",
+   "pnm_id": 1308,
+   "title": "National Compilation on Dynamic Ground Water Resources of India 2023, Appendices",
+   "assessment_year": 2023,
+   "coverage": "India",
+   "kind": "national_appendices"
+  },
+  {
+   "doc_id": "CGWB-NAT-2024",
+   "pnm_id": 1326,
+   "url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/17387543101433268167file.pdf",
+   "title": "National Compilation on Dynamic Ground Water Resources of India, 2024",
+   "assessment_year": 2024,
+   "coverage": "India",
+   "kind": "national_report"
+  },
+  {
+   "doc_id": "CGWB-NAT-2025",
+   "pnm_id": 1741,
+   "title": "National Compilation on Dynamic Ground Water Resources of India, 2025",
+   "assessment_year": 2025,
+   "coverage": "India",
+   "kind": "national_report"
+  },
+  {
+   "doc_id": "MP-2023",
+   "pnm_id": 1290,
+   "title": "Dynamic Ground Water Resources of Madhya Pradesh, (As on 2023)",
+   "assessment_year": 2023,
+   "coverage": "Madhya Pradesh",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "OD-2023",
+   "pnm_id": 1289,
+   "title": "Dynamic Ground Water Resources of Odisha, 2023",
+   "assessment_year": 2023,
+   "coverage": "Odisha",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "RJ-2023",
+   "pnm_id": 1293,
+   "title": "Report on Dynamic Ground Water Resources of Rajasthan (As on 31st March, 2023)",
+   "assessment_year": 2023,
+   "coverage": "Rajasthan",
+   "kind": "state_report",
+   "wrapped_name_lines": "below",
+   "wrapped_name_mode": "word",
+   "wrapped_name_note": "Annexure IV prints the first line of a long name on the row and continues below it (p66: row SAWAI / next line MADHOPUR; row CHAUTH KA / next line BARWARA); words wrap at spaces"
+  },
+  {
+   "doc_id": "TN-2023-SUMMARY",
+   "pnm_id": 1240,
+   "title": "Summary on status of dynamic ground water resources of Tamil Nadu (as on 2023)",
+   "assessment_year": 2023,
+   "coverage": "Tamil Nadu",
+   "kind": "state_summary"
+  },
+  {
+   "doc_id": "MP-2024",
+   "pnm_id": 1533,
+   "title": "Dynamic Ground Water Resources of Madhya Pradesh 2024",
+   "assessment_year": 2024,
+   "coverage": "Madhya Pradesh",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "OD-2024",
+   "pnm_id": 1540,
+   "title": "Dynamic Ground Water Resources of Odisha, 2024",
+   "assessment_year": 2024,
+   "coverage": "Odisha",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "RJ-2024-RQ",
+   "pnm_id": 1423,
+   "title": "Dynamic Ground Water Resources Ground Water Quality of Rajasthan, 2024",
+   "assessment_year": 2024,
+   "coverage": "Rajasthan",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "TN-2024",
+   "pnm_id": 1618,
+   "title": "Dynamic Ground Water Resources of Tamil Nadu 2024",
+   "assessment_year": 2024,
+   "coverage": "Tamil Nadu",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "MP-2025",
+   "pnm_id": 2113,
+   "title": "Dynamic Ground Water Resources of Madhya Pradesh, 2025",
+   "assessment_year": 2025,
+   "coverage": "Madhya Pradesh",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "OD-2025",
+   "pnm_id": 2129,
+   "title": "Dynamic Ground Water Resources of Odisha, 2025",
+   "assessment_year": 2025,
+   "coverage": "Odisha",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "RJ-2025",
+   "pnm_id": 2120,
+   "title": "Dynamic Ground Water Resources of Rajasthan, 2025",
+   "assessment_year": 2025,
+   "coverage": "Rajasthan",
+   "kind": "state_report",
+   "wrapped_name_lines": "above",
+   "wrapped_name_mode": "char",
+   "wrapped_name_note": "names wrap by character count with the last part on the row (p135: SAWAI / MADHOPU above R)"
+  },
+  {
+   "doc_id": "TN-2025",
+   "pnm_id": 2122,
+   "title": "Dynamic Ground Water Resources of Tamil Nadu, 2025",
+   "assessment_year": 2025,
+   "coverage": "Tamil Nadu",
+   "kind": "state_report"
+  },
+  {
+   "doc_id": "CGWB-NAT-2020",
+   "pnm_id": 557,
+   "title": "Dynamic GW Resources of India, 2020",
+   "assessment_year": 2020,
+   "coverage": "India",
+   "kind": "national_report",
+   "note": "checked 2026-12-04: text layer present; unit content is only name lists of Semi-Critical/Critical/Over-Exploited units and quality-problem lists (no stage of extraction); adds no SOE to the 2020 block-wise list"
+  },
+  {
+   "doc_id": "CGWB-NAT-2022",
+   "pnm_id": 342,
+   "title": "National Compilation on Dynamic Ground Water Resources of India, 2022",
+   "assessment_year": 2022,
+   "coverage": "India",
+   "kind": "national_report",
+   "note": "checked 2026-12-04: text layer present; unit content is only name lists of Semi-Critical/Critical/Over-Exploited units and quality-problem lists (no stage of extraction); adds no SOE to the 2022 block-wise list"
+  },
+  {
+   "doc_id": "OD-2025-GWLQ",
+   "pnm_id": 1841,
+   "title": "Dynamic Ground Water Resources, Ground Water Level Ground Water Quality of Odisha, 2025",
+   "assessment_year": 2025,
+   "coverage": "Odisha",
+   "kind": "state_leaflet",
+   "note": "checked 2026-12-04: 3-page leaflet (quality summary); no assessment-unit table"
+  }
+ ],
+ "category_definitions": {
+  "_source": "GEC-2015 methodology as applied in the CGWB national compilations: categorisation by stage of ground water extraction, with ground water level trend as a check. The official published category is authoritative and is never recomputed.",
+  "Safe": "stage of extraction <= 70%",
+  "Semi-Critical": "> 70% and <= 90%",
+  "Critical": "> 90% and <= 100%",
+  "Over-Exploited": "> 100%",
+  "Saline": "unit where the ground water is saline (poor quality); not categorised on quantity"
+ }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "aquaviz.collection_pipeline.config.v1",
+  "purpose": "Coordination only: groundwater (monitored, never started or signalled) -> rainfall -> evapotranspiration. Each collector keeps its own CLI, checkpoint, approval flag and safeguards. Nothing here grants an approval or changes a budget.",
+  "mode": "sequential",
+  "_mode_comment": "Default mode. 'sequential' = groundwater -> rainfall -> ET. 'parallel' must be chosen explicitly (--mode parallel): rainfall and ET then run alongside groundwater under config/collection_parallel.json (operator-accepted traffic policy, shared pacer).",
+  "parallel": {
+    "config_file": "config/collection_parallel.json"
+  },
+  "state_file": "data/audit/aquaviz_collection_pipeline.json",
+  "final_summary_file": "data/audit/aquaviz_collection_final_summary.json",
+  "log_dir": "logs/collection_pipeline",
+  "lock_file": "logs/collection_pipeline/pipeline.lock",
+  "stop_file": "logs/collection_pipeline/STOP",
+  "poll_seconds_waiting": 300,
+  "poll_seconds_child": 30,
+  "restart": {
+    "_comment": "A collector is relaunched only after a recoverable stop. It is never relaunched after a source-contract, authentication, disk or approval stop. After max_runs_without_progress consecutive runs that change nothing in its checkpoint, the pipeline records a blocker instead of retrying.",
+    "max_runs_without_progress": 3,
+    "max_launches_per_dataset": 200,
+    "delay_seconds_after_interruption": 120,
+    "delay_seconds_after_source_unavailable": 1800,
+    "blocking_outcomes": [
+      "BLOCKED_SOURCE_CONTRACT",
+      "STOPPED_AUTH_REQUIRED",
+      "STOPPED_DISK_SPACE",
+      "STOPPED_REQUEST_LIMIT",
+      "NOT_APPROVED"
+    ],
+    "blocking_exit_codes": [
+      2,
+      4
+    ]
+  },
+  "groundwater": {
+    "_comment": "Read-only: never started, stopped or signalled. A 'collect_nationwide.py --status' process is not counted as active; any other groundwater process (including --finalize, which writes outputs) is. FINISHED requires runner_state QUEUE_FINISHED, no live groundwater writer, every selected state COMPLETE or COMPLETE_WITH_UNRESOLVED with 0 pending windows, no blocker, and a finalize summary written after that progress update.",
+    "progress_file": "data/audit/groundwater_four_state_progress.json",
+    "summary_file": "data/audit/groundwater_nationwide_summary.json",
+    "state_report_file": "data/audit/groundwater_four_state_report.json",
+    "coverage_dir": "data/coverage",
+    "lock_files": [
+      "logs/groundwater_nationwide/runner.lock"
+    ],
+    "process_regex": "m3_collect\\.py\"?\\s+(collect|plan|discover|export)|collect_groundwater\\.py|collect_nationwide\\.py(?![^\\n]*--status(\\s|$))",
+    "checkpoint_file": "data/checkpoints/groundwater.sqlite",
+    "raw_dir": "data/raw/groundwater",
+    "processed_dir": "data/processed/groundwater"
+  },
+  "rainfall": {
+    "label": "LEVEL 2 - RAINFALL",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "level2_rainfall/collect_rainfall.py",
+      "--queue",
+      "config/rainfall_four_state_queue.json"
+    ],
+    "queue_file": "config/rainfall_four_state_queue.json",
+    "config_file": "config/rainfall.json",
+    "process_regex": "collect_rainfall\\.py",
+    "readonly_flags_regex": "--(status|check-groundwater|export)(\\s|$)",
+    "min_free_gib_before_launch": 10
+  },
+  "et": {
+    "label": "LEVEL 3 - EVAPOTRANSPIRATION",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "level3_evapotranspiration/collect_et.py",
+      "--queue",
+      "config/et_four_state_queue.json"
+    ],
+    "queue_file": "config/et_four_state_queue.json",
+    "config_file": "config/et.json",
+    "process_regex": "collect_et\\.py",
+    "readonly_flags_regex": "--(status|check-predecessors|export)(\\s|$)",
+    "min_free_gib_before_launch": 5
+  }
+}

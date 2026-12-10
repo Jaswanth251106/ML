@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "config_version": "et-1.0.0",
+  "dataset_id": "india_wris_evapotranspiration",
+  "source": {
+    "name": "India-WRIS",
+    "base_url": "https://indiawris.gov.in",
+    "allowed_hosts": [
+      "indiawris.gov.in"
+    ],
+    "data_endpoint": "/Dataset/Evapo Transpiration",
+    "data_method": "POST",
+    "parameters_in": "query",
+    "data_contract_evidence": "OpenAPI operation getevapoTranspirationByState (archived data/raw/groundwater/m2_sample/responses/openapi; also E:/Aqua/data/raw/india_wris/evapotranspiration/contract.json, read-only)",
+    "row_schema_evidence": "1,584 archived legacy ET responses (E:/Aqua, read-only): rows {stateName, stateCode, districtName, date, dataValue}; no unit, agency, station or coordinate fields",
+    "catalogue_endpoint": "/DataSet/DataSetList",
+    "catalogue_payload": {},
+    "master_endpoints": {
+      "states": "/masterState/StateList",
+      "districts": "/masterDistrict/getDistrictbyState",
+      "agencies": "/masterAgency/AgencyListInAnyCase"
+    },
+    "dataset_code": null,
+    "_dataset_code_comment": "null: resolved at run start from the source catalogue (exactly one row whose description normalises to 'evapotranspiration'). Other ET-like catalogue rows are recorded and reported, never merged.",
+    "endpoint_identity": {
+      "_comment": "Added 2026-12-04 after live run 1: the India-WRIS catalogue (/DataSet/DataSetList) lists station datasets only and NO ET dataset (archived: data/raw/evapotranspiration/collection/discovery/catalogue/20261204T053856_d7d85938ae.json.gz). The ET data endpoint does not take a dataset code, so its identity comes from these sources instead. This block never supplies a dataset code.",
+      "operation_id": "getevapoTranspirationByState",
+      "path": "/Dataset/Evapo Transpiration",
+      "required_query": [
+        "stateName",
+        "districtName",
+        "agencyName",
+        "startdate",
+        "enddate",
+        "page",
+        "size"
+      ],
+      "evidence": "archived India-WRIS OpenAPI document data/raw/groundwater/m2_sample/responses/openapi/_none/20261202T095229_62e7a8f334c1.body (sha256 27d96626cf6a49c79e4d697982baf7ee851e160653f503d92509c6c6ab35a91f): no datasetcode parameter",
+      "legacy_evidence": "M1 asset ET01 (data/audit/m1/evapotranspiration_source_manifest.csv, tree sha256 8e00ae26...): 1,908 archived responses of POST /Dataset/Evapo Transpiration, agency NRSC VIC MODEL, 48,023 Tamil Nadu district-day rows 2021-01-01..2025-06-30, 37 districts",
+      "live_confirmation": "collect_et.py --contract-probe (one request; result in checkpoint meta endpoint_identity_probe)",
+      "discovery_evidence": "none verified: the master lists used for discovery are keyed by datasetcode; the legacy ET collector took Tamil Nadu district names from a lokbhavan.tn.gov.in roster (M1 component C34, NOT REUSABLE); no evidence exists for Madhya Pradesh, Odisha or Rajasthan"
+    },
+    "dataset_description_match": [
+      "evapotranspiration",
+      "evapo transpiration"
+    ],
+    "credentials": "none required (public API); never store credentials in this file"
+  },
+  "calibration": {
+    "_comment": "Known archived values (legacy ET archive, response for Chennai 2024-02-02..2024-02-03). The first data step requests a calendar-year window that contains them; if they come back, year windows are verified, otherwise the legacy-verified 31-day span is tried. Used only when the unit is in the discovered registry.",
+    "state": "Tamil Nadu",
+    "district": "Chennai",
+    "agency": "NRSC VIC MODEL",
+    "known_values": [
+      [
+        "2024-02-02",
+        0.13
+      ],
+      [
+        "2024-02-03",
+        0.16
+      ]
+    ],
+    "year_window": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "short_window": [
+      "2024-02-01",
+      "2024-03-02"
+    ]
+  },
+  "collection": {
+    "verified_short_window_days": 31,
+    "min_window_days": 1,
+    "page_size": 1000,
+    "max_page_size": 1000,
+    "max_pages_per_window": 10,
+    "download_flag": false,
+    "empty_confirm_attempts": 2,
+    "max_window_attempts": 4,
+    "casefold_request_dedup": true
+  },
+  "network": {
+    "request_timeout_sec": 90,
+    "max_attempts_per_request": 4,
+    "backoff_base_sec": 2.0,
+    "backoff_max_sec": 90.0,
+    "max_retry_after_sec": 600.0,
+    "jitter_ratio": 0.25,
+    "requests_per_second": 0.5,
+    "outage_consecutive_failures": 6,
+    "outage_cooldown_sec": 180.0,
+    "outage_max_cooldowns": 4,
+    "user_agent": "AquaViz-Model3-et-collector/1.0"
+  },
+  "storage": {
+    "checkpoint_path": "data/checkpoints/evapotranspiration.sqlite",
+    "raw_dir": "data/raw/evapotranspiration/collection",
+    "partitions_dir": "data/processed/evapotranspiration/collection/partitions",
+    "coverage_dir": "data/audit/m5",
+    "log_dir": "logs/et_collection",
+    "min_free_gib": 2.0
+  },
+  "predecessor_guard": {
+    "_comment": "Order Groundwater -> Rainfall -> ET. Read-only checks; never signals a process, never writes their files.",
+    "groundwater_progress_files": [
+      "data/audit/groundwater_four_state_progress.json",
+      "data/audit/groundwater_nationwide_progress.json"
+    ],
+    "groundwater_lock_files": [
+      "logs/groundwater_nationwide/runner.lock"
+    ],
+    "rainfall_progress_file": "data/audit/rainfall_four_state_progress.json",
+    "rainfall_lock_file": "logs/rainfall_collection/collector.lock",
+    "rainfall_finished_status": "FINISHED"
+  },
+  "measurement_policy": "dataValue and date kept verbatim. The source sends no unit field: unit recorded as not supplied (M1: unit UNVERIFIED; actual vs reference ET UNVERIFIED). Never substitute pan evaporation."
+}

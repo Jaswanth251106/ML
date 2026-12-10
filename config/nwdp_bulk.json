@@ -1,0 +1,44 @@
+{
+  "schema": "aquaviz-nwdp-bulk-1",
+  "config_version": "1.0.0",
+  "purpose": "Bulk acquisition of official National Water Data Portal (NWDP) groundwater-level and rainfall files. Independent of the India-WRIS collectors: own checkpoint, lock, raw store and outputs.",
+  "source": {
+    "name": "NWDP",
+    "publisher": "National Water Informatics Centre (NWIC), Ministry of Jal Shakti; datasets are published by the agencies named per dataset",
+    "portal": "https://nwdp.nwic.gov.in",
+    "ckan_api": "https://nwdp.nwic.gov.in/api/3/action",
+    "allowed_hosts": ["nwdp.nwic.gov.in"],
+    "user_agent": "AquaViz-research-client/0.1"
+  },
+  "target_period": {"start": "2020-01-01", "note": "rows before this date stay in the raw file; they are counted but not normalized"},
+  "pilot_states": ["Madhya Pradesh", "Odisha", "Rajasthan", "Tamil Nadu"],
+  "paths": {
+    "checkpoint": "data/checkpoints/nwdp_bulk.sqlite",
+    "processing_checkpoint": "data/checkpoints/nwdp_processing.sqlite",
+    "raw_dir": "data/raw/nwdp",
+    "processed_dir": "data/processed/nwdp",
+    "audit_dir": "data/audit/nwdp",
+    "log_dir": "logs/nwdp_collection",
+    "state_boundaries": "data/processed/geography/state_boundaries/bm_state_current_4326.geojson",
+    "lgd_districts": "data/processed/geography/m7_original_20261204/crosswalks/lgd_districts.csv"
+  },
+  "download": {
+    "chunk_bytes": 1048576,
+    "timeout_seconds": 120,
+    "max_attempts_per_resource": 6,
+    "retry_backoff_seconds": [10, 30, 90, 300, 900],
+    "pause_between_files_seconds": 2,
+    "max_concurrent_downloads": 1,
+    "disk_reserve_gib": 25,
+    "min_free_ram_mib": 300
+  },
+  "selection": {
+    "include_unknown_period": true,
+    "include_pre_2020_only": false,
+    "exclude_resource_keywords": ["wind", "temperature", "quality", "solar", "sunshine", "pressure", "humidity", "discharge", "evapor"]
+  },
+  "processing": {
+    "csv_encodings": ["utf-8-sig", "cp1252"],
+    "max_future_days": 2
+  }
+}

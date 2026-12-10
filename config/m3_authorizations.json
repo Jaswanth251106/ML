@@ -1,0 +1,6088 @@
+{
+ "records": [
+  {
+   "authorization_id": "M3-A-0001",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "master_districts",
+    "master_states"
+   ],
+   "max_requests": 37,
+   "per_run_limit": 20,
+   "phase": "A",
+   "record_sha256": "c9b0a81fcd9af25b3724935be78f3b09094c839c153514ad9b4e58509ab784a2",
+   "scope": {
+    "expected_state_codes": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "17",
+     "18",
+     "19",
+     "20",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "41",
+     "42",
+     "43",
+     "45",
+     "47"
+    ],
+    "task_ids": [
+     "08e780aeafc44b5ea9341226",
+     "1354c342b360975a6575367d",
+     "1705e9f5a8224ad05bfa7f85",
+     "21b9c85274625bb184c3981e",
+     "21c0a90aca7d14a53e22dc47",
+     "23d83b14ffe0b6c5e23075a4",
+     "2569662be6a1cbc2f3fb5344",
+     "2c138b5469adc8b945dc90cc",
+     "2f1b7bb8fb1afe4918bcd1fc",
+     "2f570b0888a58f87bc8effc9",
+     "395381d6ac56a9e1bd2d8300",
+     "3cef0a996558ec85923c383a",
+     "478bbc28888fb13d47161f19",
+     "48cae3829c0278875a7e9a15",
+     "4be215f8848477e667736b58",
+     "5683893e0b121eb918de0513",
+     "6492bc9c25e946796e0a2b87",
+     "6df67fd86d4e8fb1c3d87cb8",
+     "6f36090063c9286d8ddce2e4",
+     "7a73050c31fc3f6bd4a0db1b",
+     "7e4a99a817412fee57ec4c89",
+     "7ee71d8ae57887899517df24",
+     "840c8e63848c2b000a99fa1b",
+     "868256d7016c1f7c4f992caa",
+     "954c6fa4bf66252b841a67b5",
+     "a38ae3c5050d1032fecdb159",
+     "a3cf785d1304d8b32b944c9e",
+     "bc9dec6e5a13345a93021e0d",
+     "ce75a4ffb3a68271d2fa520d",
+     "d6a029118ee8532abb5262d0",
+     "e156bf01cf25e6bae3e8f413",
+     "e51ec5c99e033d174580a344",
+     "fa5d93478ce51d657e798dab"
+    ]
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-B-0001",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "master_agencies"
+   ],
+   "max_requests": 1028,
+   "per_run_limit": 200,
+   "phase": "B",
+   "record_sha256": "b26346bdcd227f26903ed1e7895031f48455f082dab9b7cad60f5eab4632c5cd",
+   "scope": {
+    "task_ids": [
+     "0358775e48457e1b8b76c0fa",
+     "0405cb498e27c96cf13ef1ac",
+     "044a767962fb901114208965",
+     "0451ac8484704c2ce44b1318",
+     "04aec61df4d2caf81fc49779",
+     "05eec630ae90c57f4918047f",
+     "0667b45fac218f9da6b0e137",
+     "06a4a7b29e92891d2944e2f2",
+     "0709b41abd80a6e9abef8324",
+     "085f3806758881cd6ce9726e",
+     "08b1f5df05d5a3d67dd3b184",
+     "08d0159b401583a14556ec3f",
+     "08f0f6e618ab3a546ba90204",
+     "090069afa0aa235bed360b55",
+     "09b3af3a6632f6ca326997ce",
+     "09b883f1c0344b6d68b36385",
+     "09fcf3c140b197eefb6a6a53",
+     "0a466c40a58c08915f5cf1ac",
+     "0a988053528f86d028eb3e6a",
+     "0ac2b6559c59939e4145f63e",
+     "0adfe43b35b88a7044b6d450",
+     "0b29ba63e9d0c2ca6b2d86f1",
+     "0b7f11346e88d2ae45451b63",
+     "0ba01d1cf3072f1b2731db5a",
+     "0cc3b063a2aa1eabfbd1badb",
+     "0d4420e225420a005e63229a",
+     "0d4b468f0cff3d65a82b9d19",
+     "0d8e2bfb7f4fa0c0911915b0",
+     "0db1aca173fc357f4d97c2a9",
+     "0e2a6b364e0521af3a72fe39",
+     "0eb8710ee5d4a87948c366cf",
+     "0f1cf17421e4ab864b9b8ec8",
+     "0f6ee048473bb529f1f323e6",
+     "0fbb33091b556f81f2a1087b",
+     "0ffdeca851c49e8e0d7d0d91",
+     "1001259f70dd45333fa9672a",
+     "107388e840d653ba6382cb45",
+     "10a8c16aaf08f53370bb03d4",
+     "10ac080fdb831b46d8f7dfe1",
+     "11615edd55126ca5509e754d",
+     "1173780b378fa4298744bf7a",
+     "11dc57add46c41ed25cc2317",
+     "12099c2fb803fd13222a4cbe",
+     "125579ae01e119bdf3c50dd7",
+     "1267b75c5d04867f9250a6e7",
+     "12e209c5194480c22659acf7",
+     "13bc7bd6c9b0288340f7ffe3",
+     "14383f9d8985dfa1d62df477",
+     "144f46e09e249c217aec9a67",
+     "14c33278acd2e5329d686f52",
+     "14f42b6bada0349818c03102",
+     "1566312a5cd3c8fcafbc6a4c",
+     "16260b70914641484b977f6c",
+     "1652352a84cf8de0ab46bfe9",
+     "17067abcaa2a8c3af1eeb038",
+     "171d411d579181aa9177d2aa",
+     "1730687ebe6d91d21466d1b4",
+     "17ae682b6bd3956dcb4faf15",
+     "17c510cac10189824e8ebe28",
+     "1816addb4129266dd1edbc49",
+     "18326a6cedde939ca2c8c2b3",
+     "1869508756053bc6be4dc7df",
+     "18b80c39456e67f31db32e1a",
+     "18bac2394301cca3a125bd49",
+     "18c5c5dc07c678c8510e3b76",
+     "18e00638b4974ed495ee48cd",
+     "192c3213170cab72670db361",
+     "193663c29b98e71dacf52b3f",
+     "199f3aef7238708cd0242c64",
+     "19c774fcc57937bd93fecffb",
+     "1a577edb53811a224fd1be10",
+     "1aa72ee9ff65edd1b6ba77ee",
+     "1ab58d28f46dce27de2020da",
+     "1ac672653f528405d3ad0439",
+     "1ada708f393bca70d30502fc",
+     "1b499ae8eb90d953f8efdac3",
+     "1bc4de7e31cff18e251c55a9",
+     "1bd5be4dc5ec1f422006bd81",
+     "1c40d1a4e25584dd1292cb70",
+     "1c65ba207e49c3293654cbfb",
+     "1c88fea1292c90899d8afbd0",
+     "1cf809260295fc58ab14f799",
+     "1d09a6b9412fe625e538ed3d",
+     "1d3a01146df456febd36fbc1",
+     "1d791d30b60167287caffdc3",
+     "1d9c572a479044abac3316b2",
+     "1df8b48e9e46cee9c04af530",
+     "1e185efd6424d60075bef0d9",
+     "1eb719dd84fc629b59a17768",
+     "1f3945250e43932609e4bec3",
+     "1f5fedf3891569d6374f7e76",
+     "1f85ca41f78dfe0394bd239b",
+     "1fcd435f23cb3fab4e0db1a6",
+     "20406df15bb4bdfc1cb2022b",
+     "204d0f954f43c1a9cc85c80d",
+     "20685a2ff98b8a71111dc53b",
+     "2111f87e443f123585e1ff2f",
+     "215810c00507e896835610cb",
+     "215d3aaed7393794233fe89b",
+     "21a076fe6ce1f0aac1f0907f",
+     "21fce69d11f2fa697b76e417",
+     "22be6e8fbeb991e3c9ed8f4e",
+     "2308c336ca78748e2e98306d",
+     "2356c89bc0d0a9eb2bfa629e",
+     "236bbe65a61f60f6d30b710d",
+     "2376dca454df42a87990490c",
+     "2388c9bedce0c3f4ce44015a",
+     "23d5f0ceec6dcb37f45fc49b",
+     "242d28d7b5ade4f3ed029c3e",
+     "246c0d6f2b2f96c4d347f94f",
+     "25a001dd7db79a8bcac869ac",
+     "26431c4c9ba419ea76f81051",
+     "264e7a184125131d18b2a721",
+     "268255db178b72a5e5db59bb",
+     "26936fef2ce21e5a782a0ca1",
+     "26ff58385b96905cf989a905",
+     "2713b7605f53f9008bc227c9",
+     "27a0bf0a7728224db5b95e0e",
+     "27a2397c1403f5c00a2a44d5",
+     "27e8bf05285725a4c07a0806",
+     "280726543ecda8ff72acf62c",
+     "28303d80473ceecbfb7ace6c",
+     "28a72383292e36d981a88c76",
+     "28b965e354730595733dfbd4",
+     "28d236a324bbc88a2c4eb0ae",
+     "28f5c5bf59e823f529a274b8",
+     "290d0366811319ce9805bcd5",
+     "293020cad919a51a8ae8258d",
+     "29521bd55f44649b24bcdbc8",
+     "296156afed4e24922c592f80",
+     "2a5ce880c5eb5eb9a34196c6",
+     "2a8a6d2a04e53caf68a145c0",
+     "2abf5e89fed022c3aea4a7f5",
+     "2ae3fceed779edf64d7b128b",
+     "2af2493755c5878599751a39",
+     "2b28498934f577389901aed8",
+     "2bf781782386c325d9aac99d",
+     "2c06ed3edbf719a31f556a32",
+     "2c16cdc79f8598210544e301",
+     "2c33d87653c00211393d1aa9",
+     "2c8be27bd3192da0daadfc28",
+     "2c9823bf8eb3e1e513500cdb",
+     "2cc0a3d89f8821bf6761ba2b",
+     "2cccc996b3bf78134187993d",
+     "2cfe69c7f4f1197c39c7964d",
+     "2d3fcddda850ad827c120a25",
+     "2df5f207bca35098c3332ab7",
+     "2e0db74fd79211ce64c63f6f",
+     "2f4c89adb0358a987c537139",
+     "2fb79b86d0ea4c193e38daee",
+     "2fe3d2818fb8c3f6ec365f05",
+     "302b79fa361a984c2ee3e517",
+     "302d766554f859c66dfbc036",
+     "30f1194dbdc69ff918cdb929",
+     "310a6b0071d8f53abfdd0976",
+     "313b40ee52be50b8e6693411",
+     "31682209597ba4f2ac9c4b2f",
+     "32bb15c058497c03601a0ff4",
+     "32db21379305feb312cd993c",
+     "33f82fe85e178a82a8912d35",
+     "3417614cffbad873d9da36b8",
+     "347850d09419a3ecfb02656a",
+     "3497c11d57d089461f83c37f",
+     "34e017231c0baba54db7df3f",
+     "34f35548ac136a5ed04cab90",
+     "358c4deca654f9135b264522",
+     "35ac65ddb04a81e185ca358e",
+     "35e0ef837fbf590881fc1cc6",
+     "363b7917f96d2e8196a14425",
+     "365b571b24d7c0d94b73bce8",
+     "3675c5736ee29951776c948a",
+     "3689261576a84f062c66dba0",
+     "36bbde230ef0db4ffd8f1c42",
+     "36cb5a1ec88047acf5cf925b",
+     "3716434b18e26334648c1b76",
+     "38444182c4d14db805748c36",
+     "3844cc4b429f6940c2507d53",
+     "3868db7e19ffeaca3aeb4612",
+     "386ce2e80acd20367ce6e840",
+     "38ab1d80fddf2fa97df0c864",
+     "38dc06355efcb2664171d5b6",
+     "38ec0568844a0d42e2d5d10a",
+     "38f99b607d4630a19670d13a",
+     "39331a14d99e5d20d4cf5c0e",
+     "3a59025a0cec21eae94c80bf",
+     "3bbec2d5d4ea39349d357791",
+     "3c15c54c6cea26e060323f07",
+     "3c7ed1e377b622d3ed9074dd",
+     "3cc81bd23ab9c658f15d98da",
+     "3cc84353599729242fe74de7",
+     "3cce1316c4d87a8e5d6c90ef",
+     "3ce0060568a6a4b987df4838",
+     "3d1b9da7969c2f97ad71d0dc",
+     "3e2911b67b33338542ce7854",
+     "3e77680e66a166841bfe0bca",
+     "3f45247fa8b7e1123717bb80",
+     "3fde180f289a626a57ddeaad",
+     "406fd3a353521d75b2dab924",
+     "4076c02dfd7d9302fc76f14d",
+     "407d35e25e443bd885aa8f04",
+     "40f9b5f9b0577dffff26278b",
+     "4107343779efecba36269494",
+     "414c454c85549baa048ff4fe",
+     "419e2b7e189e69dae4761e11",
+     "42680d87a76b73ffe99be1bf",
+     "42ec2b8db0e5d8b5106a83a7",
+     "43b8983a00cac5599b751b59",
+     "43e76f1f1cee538590d7c95a",
+     "44034f5f92685f446d244af0",
+     "442e0bf405270ff43a693b51",
+     "44678e36bdca7a0818d1b03b",
+     "446a0c326da86893657e63b1",
+     "44796f0908ba7800d4c1a646",
+     "44c723d2b05013dc94c952be",
+     "44eccabf1714c555bccdfc6d",
+     "45750378f0ac6c51e1ac2c0e",
+     "459cc12743fb511462582fb7",
+     "460e50014e4cc1d5742eb73f",
+     "46b482bcc7de5bf9597a2b4d",
+     "46f28e873c3ba9d76897e5a2",
+     "47a408bba83cb5a963a2d48a",
+     "47c91845699d70b7a7e7279e",
+     "47d146c80219fb9622e51858",
+     "48068c04b9369f6cd7d9607c",
+     "480c14e881c6a821120ff9ef",
+     "49d42626c91d970d8801e8a0",
+     "4a9af54adfcb3d5d0610bcfa",
+     "4ad305ce2bad5d41d888ec4d",
+     "4b554a9eb15cde262af1f178",
+     "4c7fb7437e208a33512d5fc9",
+     "4d2a0318d64a8996d49af623",
+     "4e00bada91effd2410b9934e",
+     "4e6c3a92d59b892c2f481d13",
+     "4f60ec8a640929b382ad0a3c",
+     "4f649d86c1262a9978d7edde",
+     "50de160f51c2668ffd38152d",
+     "50e53e42f4e47c982acd882a",
+     "50f6ccbef389cb53fb0ff8f1",
+     "51165473f0f4689929229558",
+     "515471044348bfb564b0b01c",
+     "51da9bffd3cbb8b5312626d6",
+     "525b7688183aca8665ac8dfa",
+     "52f506a94936d90c780e7b36",
+     "531e8c49eede856470f9f9d6",
+     "535562d0df399928b59dfd61",
+     "539ae6c7954a3c6b3f6c4460",
+     "53a48914317be24b77d0581d",
+     "53aa1d8ce84c972f2487bd73",
+     "53e0b0347756d6eabc8f0529",
+     "53f5c691ac9324b488cace0f",
+     "543d420b340f9c262668acac",
+     "544d962c64367fd9216fb049",
+     "560f496d4153ff24e15d056c",
+     "56df220b063771d8720d1c82",
+     "56f415df3ff2f63656a03ce4",
+     "5709c768bd39a8b9e0e49718",
+     "58b7410d42f00e351f4b10e6",
+     "590d57aa7588bf547195a662",
+     "5926d4db4d5752f907ded537",
+     "59ac17681d8d7ab715b600fc",
+     "59d839f1b80a3683a4f39da9",
+     "5a285ce572c0669e855a4523",
+     "5a328abdd12684e08bbf5699",
+     "5ad41a067bb00e006e8bcde2",
+     "5b0df7d57b1a1ef985ad92bd",
+     "5b132d55d6c7c6808d4ad362",
+     "5b1eb1249973c60702eefe0f",
+     "5c10ffe30da7686ae21368fc",
+     "5c1e98ee0f43d7f80c2e2a7a",
+     "5ca2720693b1aa56006b3cfa",
+     "5cc96fb55a5a8a8f299ce714",
+     "5ce188f53ad732d9432ba1da",
+     "5d0dffac969e42a344e612cf",
+     "5d229e36ffed0d4e4d726738",
+     "5e2cedde73062ad15cadd57b",
+     "5e75457c7e2ac48a59cdff1b",
+     "5ea4dd6c6a00a0c65bc11e1e",
+     "5ee200a6af304f7c32310585",
+     "5f166da7303a229bcafe2a9e",
+     "5f32c525791cbfd3bd286b9f",
+     "5f559879b5d9f3e163f33876",
+     "5f8c4889199ef35de0985140",
+     "5fbeafe0cd3d6773bd5c529e",
+     "604a921a9f2558418cc13fdc",
+     "6073ac4c26e35338b770ee22",
+     "60f1c3f7f71ccc94ab7cd683",
+     "60fe222a21a8714b07d747b7",
+     "6147b73ed5d5267e3dc7ba3c",
+     "6159def13356517d724a3460",
+     "61c735f58eac802f14ac9464",
+     "61eeefa60c6013c54282e5ca",
+     "625874e5f75f02d741d7afc6",
+     "6294140b538aff26b4fda284",
+     "639167113996da7bcdcb25ce",
+     "641213d7d3ec1d93ba9b0537",
+     "64149214aec20e3e0857bbb4",
+     "64746dd2a32db994466289e8",
+     "648421ab7b2d6cc991dda63b",
+     "6650cca8e6f35a4b4d0a0c8d",
+     "66cc77ddedac8f03d7daaea6",
+     "671945cda757cd5b67751eb8",
+     "6725cce12fecaf731e4e53d9",
+     "675efc331c4ade286b382f96",
+     "67aafc12c8568928a62e7d3e",
+     "67f568406e58d4a56d0619b7",
+     "6882c0ecb38287392544b6b6",
+     "68ae3a6613d04ab060505ac8",
+     "68f14ea39b0d908612d94cb5",
+     "693bf42c6d5fe9733ecadfd7",
+     "693d8edc4c78e215e85d83be",
+     "697133050c11a231470da84c",
+     "6b5bbf9e8d9dba735e382bc2",
+     "6bd8c2ce1d055a16b6875968",
+     "6c946fe0a5a965c722c75355",
+     "6ca05b0f5adff1757fb72762",
+     "6d0a83c8db5e4633b591c1b4",
+     "6d342e2257ca16260c283eb4",
+     "6d3c187bc6d57634b149916e",
+     "6dbe5ac79c34dc97fee4b5fb",
+     "6dcc751cc011e0a86260e345",
+     "6e340a66c6519354341e19ad",
+     "6e4ba412d79a219360eae41f",
+     "6e843f90a02f6302e3403180",
+     "6fd40ef88c8369b6fdff22cc",
+     "70ec632c4403e00d87a2f7cf",
+     "713b981bd90d7d313d4ee312",
+     "719111faee965dc453c6788b",
+     "71a085d10cb39d4eae01245d",
+     "72112acf44bc3864edc8b1bf",
+     "72126c642402cc5aaefa1231",
+     "7258b87e280675af9d1bcf4a",
+     "726d10a7b6c811844c7b451b",
+     "729729a1e93339a1ce77de68",
+     "734268ae78bd04469b47840c",
+     "734f7caa60593c5703b7daeb",
+     "7457d8504c574cdabda38140",
+     "7464bf1bb2771f0a6ad6483b",
+     "74ef4ed329cb69af49348d5d",
+     "75250ee4b5418a05768250e1",
+     "754ccc686fe378ada5232d68",
+     "7582710890d1ea379863ae7a",
+     "75a9e22ef5d124859be82286",
+     "75c5ec52a50753018454d820",
+     "75e21c736def1e0fc9f24b02",
+     "762d699ed0e2dabff8406f47",
+     "765bba587b3985c8fb147c07",
+     "7694292da70f25a5eac63cbc",
+     "76a54d27c852d8c06080b51d",
+     "76a79b2c6df9fd26bdc9e5df",
+     "76d06c90cb059af5aa7c9758",
+     "7781e12e91f532bf88092be1",
+     "784b2d0866df939fb19e0af2",
+     "788f3396f7f4aeac2c226793",
+     "78eb7f99d04f058e7b8cab0f",
+     "790ad4ff935d99da5c5cf862",
+     "791ea796a586b68196e05156",
+     "793114eff0c82d61f1fa5c28",
+     "794d8a7c298432f9fa36719a",
+     "79644187cb2168bfbdeb65d2",
+     "7a95005d6b7b7e80862c3bf7",
+     "7a994e2e0d7957a0cb201ed2",
+     "7ac78da06788039a15b2e2f7",
+     "7b465a7f382540391fc96a34",
+     "7b8d037b45db06e6a1417395",
+     "7bb9cc77eaf9f097b8727768",
+     "7bbc62fbebcec4f3c14c8f5b",
+     "7c04b5ea1407a8bb27a64db6",
+     "7c0aa8d2cdb4f20e4d989ca0",
+     "7d7d9ba957cb772de0448c1d",
+     "7d92e7c4baa5daec317f3774",
+     "7ddfc27ccf67d5a1549b7863",
+     "7e68c802866f14eb0f686f31",
+     "7e977bb94f8045f60661a95a",
+     "7e9910ecebae0cbcb7e88241",
+     "7f2a2f26db5a10fac79c6fd6",
+     "7fc4390062f09cb4b00d2580",
+     "7fd2b00b78a9bc9c951ad42f",
+     "806e2fe6f17a55cf7c2580a2",
+     "80e7178ca678d47aa20436ca",
+     "80fd0afe9b1e9a70c7b3f0b6",
+     "8126c5429ff30a81c89616e1",
+     "81373e06a4b8d4a45d83e35b",
+     "819c3bb3ca62ec425e60af26",
+     "81b2d0b398b5135fe687d24a",
+     "81f3f6fbc7bba3e598d8daa3",
+     "8224a1666fad7ab2bc18c4db",
+     "824f6d3fc1c873542b2fd81a",
+     "8396ea675e6d3504da254b0b",
+     "84160c077674f9aa6542653f",
+     "847c025cb0caa522ba34e720",
+     "84fd26c30f8a8fee78e634d8",
+     "8540e45e4b5f82aeb02d51b6",
+     "8581213aaa59563c66097ee0",
+     "85870ba153a426d34202c1b6",
+     "8640196e6f2668f6ee98709e",
+     "8684eab4276a1cb28e1bfb61",
+     "8690733c0071e2d12857b5a9",
+     "869f26f22f01d9a1f562ebb7",
+     "86c78b419a8386edf07891d7",
+     "86f3242e5c2f18552cd7d982",
+     "87089c44175ee1bd580ec018",
+     "87a86e7d17c1f6f93f4c6c11",
+     "882d0f266f088e4708d53a73",
+     "88b379ff8a1b61162771ef22",
+     "8a06eca2719bb122a2a93612",
+     "8b71bba69716e1621ef3a142",
+     "8b731e099805de85b96e9546",
+     "8b76b2b6d541fe85e51b0965",
+     "8bff19dcf180d54f63f22a84",
+     "8c28d3329604bdf30694f94e",
+     "8c848ccdcff206fc69e61af2",
+     "8cef4a024328c07df441f99b",
+     "8d01cde769d89e75b35efd4c",
+     "8d8c142c5072a5df457b9ec4",
+     "8dc545f53d6fa8ed0742a3b2",
+     "8deb1398bfc1039e25521bb2",
+     "8deef7327c99efb8fa5e00a2",
+     "8df68fda01882a66f03ee2d7",
+     "8df88b7fabde6807e7bf416b",
+     "8e4b4969414560375a685684",
+     "8e8c2e4ca4498954f9f9aeba",
+     "8e8eb7f42b1ae560b0cddd19",
+     "8ebeb8d8dc78c207c9ba2472",
+     "8ec04a7fec221998e0452fbd",
+     "8f02ae13124113b65f48b771",
+     "8f0c65718105c906b9e9ee51",
+     "8f8eca7701ccf57eff02b553",
+     "8f9b5a9268a9a414bd7767dd",
+     "8fabdc53de25bc2c19b13f0b",
+     "9044be4b228a8d55dd55c8ea",
+     "90521fd4811657381b73c037",
+     "90c9543c0747f0c1c2e59cb8",
+     "914c4b688018b383be6ba826",
+     "922401126c982228bad0bbbd",
+     "924a759f0ffaa1dba20bd0bf",
+     "92f7a5bde7b7cba561e15177",
+     "933235c30df5ee28d9f21802",
+     "933af895ca5a4c270e157ba3",
+     "9440f139257e475b6e4a08d8",
+     "94f6f4ea28eaec4328071fe3",
+     "957172825efc9d48632191ab",
+     "959f8def72b834dc049ac015",
+     "95a82fcc634387845bfe5eb8",
+     "9600b8220ebfc0e611384052",
+     "960a467ff4c38f7652b8eb76",
+     "961074cb9ee2838ad4a1af30",
+     "96bd185dee3106e3b446b7de",
+     "972008eb84c8e21cf80364bf",
+     "974378fc3b8dccff31b76028",
+     "975caa5df801101be8e38dfe",
+     "9813e3bc3fc2277f97e3f490",
+     "997abdaf05fbc8ec2474cd1d",
+     "998da977aa450dab3265a4e2",
+     "99f943ec483056fca25e89c8",
+     "9a13eb992fa0323dce50bef9",
+     "9a14afdfb5781b96b5ca83a6",
+     "9a1d9c275374236f51379bc5",
+     "9a3c755b1356ec1a5765c6d3",
+     "9afb2bbc86e3909e17657e0c",
+     "9b722a0440319b3332b6c781",
+     "9b7d64b9966fdd97a1749a8a",
+     "9bae2d5b401ce014d5375e37",
+     "9bb865cf56a79e1a99456791",
+     "9bff23a976ffbe0eae4a7320",
+     "9c5aae695c29f5607059c1e8",
+     "9c92eb4e0a94e0b665e199f2",
+     "9c98eb7683b308db1a25776a",
+     "9d02eaddc0eba1c740292a25",
+     "9d6e7cf8e77c22caec202366",
+     "9dbbbfd85cb4fca76a913b9c",
+     "9dbe2bdaa3ec2acf8f954eb3",
+     "9de38fb86a22474f1c9dad18",
+     "9e0013abcd26b61971d07423",
+     "9e8c0b71dbb0f553bed6f757",
+     "9ec77d45ffbd66929cc8d9aa",
+     "9ef867b53e9cd84bd0c80462",
+     "9f24af7dc2ea82cdde752808",
+     "9f38c8d6d20d3001669e2230",
+     "9fa17bf5f919eb3680097d6c",
+     "a02a397b5ac0a6ba7bc1ed4e",
+     "a0717045d013efc1f28c1d9b",
+     "a0fe535bd947080649e5e86e",
+     "a171b075f25a8f148000268b",
+     "a19536682d1b253dd8fbd0b0",
+     "a207827c23eeb33a0f0d1ef0",
+     "a2687af6f55f6dc85487295b",
+     "a26a9a2025230c124eb98f70",
+     "a2abd2a81643aa4cf0d76437",
+     "a2b264b4647d2af6c7aee04e",
+     "a333776e19ca07fcb30ff908",
+     "a33c98bd631512135d1ed0b1",
+     "a34c8db490024c563da0ee61",
+     "a3654933b8f3217879c2b199",
+     "a3dacb6827ac89b3719b1c72",
+     "a3dc076f0d326bf4d66dbc19",
+     "a43d6e7e61d314525ef2d171",
+     "a490d464f4648882fd3642cb",
+     "a5d772a867a51837614ca279",
+     "a5d83b3856200042ab007d95",
+     "a6021296051a07674c326ef8",
+     "a6183f86bcc7284418981a06",
+     "a6727102cf2a43e43d8fd554",
+     "a6d27626d527e1a83bd28823",
+     "a6e7f0d2b82d88f560fa9abf",
+     "a74ef63d8fcec862d5b23197",
+     "a8250624e8aa59a532d7548f",
+     "a8384224356dcf2804b9fbf6",
+     "a855f96138d2537dcb2fffb8",
+     "a85b6acece744e516c5f07cf",
+     "a8a787b8571b271c8addb365",
+     "a973b2b826fff6e041f4bbe4",
+     "a988e0880af3ea7aa6f5df54",
+     "a9c9066162c948e63e780de6",
+     "aa7be7b26d8e5750cbfd5130",
+     "aabf7f5f7a5582d288885d64",
+     "ab8b1fc08dda173fde8268a3",
+     "ab98981e184b2aa006de2b2e",
+     "abc482f03941bbae50861a96",
+     "ac5a4b9bfe1d6e534652fc9d",
+     "ac8e8945c11f47b952d5d403",
+     "ac950ee323d5fb93a50c30a9",
+     "ad095f3b3ac0b0ea11db913b",
+     "ad25c0581d3e3bcc06504be3",
+     "ad8ee3b4fdf94bd50cb30687",
+     "ae066b3e9da3ffb89c0a16d0",
+     "ae3bd24dd7793212912565ae",
+     "ae4a990e1111efe221dfdc73",
+     "ae538d7c597fe54517dd6161",
+     "ae921d647d73b129ddc6fa45",
+     "af220e9f6cd7c316d7a9698f",
+     "af3e8b39173ac89b2c84dcc3",
+     "af4e2e1ed9adc532b211699c",
+     "af7325b6114899510bf77c8f",
+     "af7d21dbfbbd0e21064a9351",
+     "afe297589de74e93249f97b0",
+     "b005928eaa981af704faea97",
+     "b08d616ce2c85e974f44f10b",
+     "b090e340da044ff68b4a918c",
+     "b0f86cea794a4cf3522400f7",
+     "b1649326248dda5cad8a2961",
+     "b1be13d859be296306dafefd",
+     "b1e65d95db792b836d1149c4",
+     "b24cac976b0faca4455ddc6e",
+     "b26f2ae4d0bb7aca852c6c2c",
+     "b27c83c9dfec4c61454589b7",
+     "b3058f58a963656c7ec68796",
+     "b3371d0a5c4a8569fa5b50fe",
+     "b3587a3e1d84b386b02002aa",
+     "b3e93d6998b97a2a9bc8181c",
+     "b3fe7a22c3ce621ef83cc2a0",
+     "b4230b3d1e02a821211a2c73",
+     "b46305782a3724fca73cd44f",
+     "b47a1f45c1045f5c4b3ff188",
+     "b4a0551094c1f2c9617bda3a",
+     "b59f66ebdab3f10f999b859f",
+     "b67c68c9f7cdd62c895763eb",
+     "b6de00f0af8afe4623fb2278",
+     "b7547256b8d90c6bcf3f0fd7",
+     "b7554ed47fc09efe74fe385b",
+     "b7d2a031445d244cf0e83f5f",
+     "b821e397a98b05e97b671fe2",
+     "b883404ee5fa71005d3be5aa",
+     "b8e296861628c829ef61079f",
+     "b926719abf5b5af43e88b10f",
+     "b94f7905cd2c04c6bfcc1a43",
+     "b9df36a909dc359ece4852a3",
+     "ba16cd16e303541c026af139",
+     "ba26e72c74a9f1f75e619e23",
+     "baa2489b8140a7669b48381a",
+     "baea7f15afdfebf682843fa7",
+     "bb5bc01978bd342cda308db1",
+     "bbb35d16945bffc355b91f21",
+     "bbffc711e803309896106064",
+     "bc244fce1aac3c9ac8af5424",
+     "bc7cb95092b5526f6d50d772",
+     "bd345cfc576257f5138343d1",
+     "bd8016e4b2801c301027124a",
+     "be310d6c88cf6fbcfab82a27",
+     "be3aee701d04b95d5ab51208",
+     "be3d486e8dd32f196ecee8a3",
+     "be61b70faf0625482d040fb1",
+     "be862a86b6bc2d9fa560671c",
+     "be95412283fb2db23929b73c",
+     "bef684836e412dc41906750a",
+     "bf3d66bd33e1142ce460a5a4",
+     "bf7959dc819c72afb6648c0a",
+     "bfbd4af491271da7f89ac9be",
+     "c0273bc7c2b3d2d63e6abc99",
+     "c02b7d55e9059f097809516c",
+     "c08dcba424c7056bda17781f",
+     "c0c1e5fe76a172827d4074da",
+     "c0de233fa9606f41775c1548",
+     "c117aaa5ca931ce72ebeaec2",
+     "c16fa2cb3b98d40bc5f1139a",
+     "c1e0e950183895859fa25158",
+     "c1eb7901d18a216074b7c045",
+     "c1fa32a08a87a969ab95e295",
+     "c24fd8a0fc56cc6fb0e0a68a",
+     "c282e21d5056de99540b5c35",
+     "c2a69ad006087fc51c1f3592",
+     "c3165c8dd580c6b0a9e7ea77",
+     "c34804d87f53ebe2975a13d7",
+     "c34c1d2448de6d9bd488dbd9",
+     "c3629652a92ae54fd22da774",
+     "c38d91275444f9b075b0e95e",
+     "c38e3f9aa83d3f2263fa4d75",
+     "c397218409c705a23468ce44",
+     "c3aec197d46c577c0e08c823",
+     "c3b9a2dc4706930f7c56eda2",
+     "c3bb2cc126c6a3079289bb64",
+     "c3c401ecf39d9fcfceda27f6",
+     "c405fd7cd27352e5f499d55d",
+     "c4285a2f9b0e80a0b1debfa0",
+     "c442b0f0e3802f065dd481dc",
+     "c44c0f8bd911de8bd5f13ec5",
+     "c45c432d2bb7530abf209b4d",
+     "c562d231a43915909e7dcc23",
+     "c565cf11967ece5603d9689e",
+     "c5bdca6db382b09e0fdee360",
+     "c65837814684e9913bd8cc50",
+     "c66203e92e26f09325fb1a0b",
+     "c6891cc932b657b1a002a323",
+     "c6e79d1adf30364c83c57ac8",
+     "c74aaf73d0f3068eef90be57",
+     "c814fd3a209c6918b2caabe7",
+     "c81a8c05db30139b43ce5d2c",
+     "c831aa5940f8699403ce4be6",
+     "c8658736c7c0b5332293dc65",
+     "c8941f3643471d2ce95f0f0e",
+     "c8bdd13f49ab89fb728ad206",
+     "c8beb6cb96a8ec11e0f5c07e",
+     "c909aead0785cd7264d6f37b",
+     "c94197c9d24d5d7d385a709b",
+     "c96fd055d635050d1614dcaf",
+     "c9b139dac6184e0f1f7caed0",
+     "c9ee360cbf67a42cae7d55e3",
+     "cad5811096ff474d0673895c",
+     "cae2cab63bf7b1ec41489723",
+     "cb2b3aa91873138d824cea09",
+     "cbadc984f75c85f18b5f4806",
+     "cbccd736dabc5342531262cb",
+     "cbdf9eb7b4fb0035e0da05eb",
+     "cc233d3b585d7ca69346c54e",
+     "cc23f14cf3ba8254a3e17c50",
+     "cd213466e7bcd7d24a85b0a7",
+     "cd5aaa960de6f55ac0838e32",
+     "cdb0861ff4742a6cd2915bc8",
+     "cdb0d2aa769a419f79633552",
+     "cdd57575e373234947b37cd4",
+     "cec170bbf6ddfa3bf5bb851c",
+     "cf347955f81cd9c61a3d334a",
+     "cf4ed2cb25eaabc7c62b9ad4",
+     "cf84cef4c73f200f05912e26",
+     "cfb938c9a576c26925264cc8",
+     "d03e5000d41d8123cca7da68",
+     "d0896fda1f50932ee76c530d",
+     "d22bf641df4dda748f291acb",
+     "d28f68754bc9cd7d216f4a50",
+     "d2f9fb4a9c8ed40f9f15a771",
+     "d32fef1c4b5ed2dd561caaed",
+     "d353053f4fa27bb9a707d3de",
+     "d410beedee70677628a88e93",
+     "d46b648937c9110c93116921",
+     "d4e6a0af6d79c6b5196f43a0",
+     "d55be2b26f8c09440c34b6ed",
+     "d5b3eef628252209246f3ccb",
+     "d5eb4af7aadfe476d88e80a1",
+     "d6ba4f3b5defeb25f3f5ebc5",
+     "d71ea660793c732823122f57",
+     "d73a54d25baeab7ab8904ad2",
+     "d7c09bff1308240c1b261b0e",
+     "d7e6f8fa25319219cf185676",
+     "d882e93e6b70588d4c22c0ed",
+     "d8f68fe4651db4f545de2e86",
+     "d943f23fe82bf3f454b0d9c2",
+     "d9521338cb8ba97a30bfeb74",
+     "d9615ee41cb18924f7bed782",
+     "d9c1f2bc1b622ddd2c10c1f8",
+     "d9cc43eff8e70fa97f0bf56c",
+     "da37d8457906f82967581a7f",
+     "dc671e975ee6afd591db5950",
+     "dd84cde8536b854b0ad1ff5d",
+     "dde2c778481539ade71cf57d",
+     "dde953b197ad24caa7205e7c",
+     "de75b035b332d7c38237b515",
+     "debb4348e061c4bf5326b9e0",
+     "df6307209cd4d59e091815d7",
+     "dfe4813db8182aa543f925de",
+     "e00b3bf07c8c6abe46b95e25",
+     "e037bff711cced0756979444",
+     "e140f4d1152f0715ede6d590",
+     "e210a880c52950e8c8c5b353",
+     "e26eaff680a56a489e0b6a13",
+     "e297dc030f9fb49a8f0b4ae5",
+     "e2ba99431aef5564a49e291e",
+     "e3bac1650673156878ee784c",
+     "e431dc2d76059d496d1e7cc9",
+     "e52b431bb8feaeb036267857",
+     "e540b3b3b8819a05a208c3bd",
+     "e541e2fbc9eb72c69e17dc17",
+     "e56157488993abd88e31efc0",
+     "e590b6072356da313e1877df",
+     "e5c1c9383e132ad3e59fd8d1",
+     "e5f216f7d59df36d806047f0",
+     "e64021ca28df5076a0d0155b",
+     "e690e3b0a67e1f7f2390ce14",
+     "e6c144473fe58bc48a3d3d1f",
+     "e72bc3c5bc9a21c2b89eec99",
+     "e7745980134520380188038d",
+     "e795bc68c6fefff9c998a9ae",
+     "e812d45d30b93f7cf51596a6",
+     "e824b8268f34c141697d38c9",
+     "e927aa0678c78d4b1f7a2d0a",
+     "e92f46ee414998e1f186c016",
+     "e93526326c3923ab1a61a665",
+     "e9618f085eb9ba8afdf30f2b",
+     "e964941dc25fa9871ba15f6f",
+     "e989b57b91b5d8810b02ed6a",
+     "e9a60486f06eac5c35809e7d",
+     "e9aa6ef768af67bfd93817a6",
+     "e9f6b7868b63bad8e55fd7b7",
+     "ea3776ffc2e466c5ea62722c",
+     "ea42262ee036fddb2f620835",
+     "ea47062a6b851d21af844646",
+     "eab7783fd054ad53e3ef63e3",
+     "eac5cd0f1f3e924afd52d371",
+     "eadfc4f76e452ad6d39b87f7",
+     "eb5e24c98edd6b9ce030e08c",
+     "ecae30dc18f1b13c8fb0cb10",
+     "eceb1f196a0262a5456b1719",
+     "ecfc757125431b262fdc9c62",
+     "ed306668e70a420fc200d034",
+     "eddce1b7c788446f9aaf4f8c",
+     "ee5b28f7b2ff3647bf542494",
+     "ee72c4ff66e6b9662a784d2d",
+     "eeb48bd1dedb665cbe37a5f1",
+     "eec0b461f5c8e097760ceecd",
+     "ef1224db5e43ea672bd4e879",
+     "ef5dd15592ec5d202e4b7454",
+     "efab61337b4928619481af6c",
+     "eff0822d06872e16215340b2",
+     "f01ef458629ffdbe9a8cdda4",
+     "f0251e58a8c15e588933449b",
+     "f030c9bcf65d663c666e11b1",
+     "f0cd7b1dab9b0551aa9990a7",
+     "f16a5ba245abbb3eefff57f5",
+     "f1eab6f229c9318e73304cc2",
+     "f20e05599371ad175c40da78",
+     "f21f23b950497a3e8a57bf61",
+     "f33a815afd817aef0c0c996b",
+     "f3cbb5a817462738dd0dc441",
+     "f502c05b7c6b8fc79481f858",
+     "f5052696d19d06b085f13f36",
+     "f53a776ea10de0fecd76d42a",
+     "f5c119b95077f9502580ad3f",
+     "f5e7912476f642b87344f625",
+     "f60faf71e1ebe9b498ead64f",
+     "f6719ca6a4ed31b88900587f",
+     "f6ba444fa20d895e9f174be8",
+     "f6d538cd8844623868db8bb3",
+     "f780256bef39a8581360399e",
+     "f8539ff01b92fea7487a9f45",
+     "f857f51bd122dd3c1b538eae",
+     "f8b6040f89d794edecf5a3d2",
+     "f8b73407b30fe05fca177889",
+     "f8c54992984cc967c4548d36",
+     "f97a6361dc2e6e2b28acce7b",
+     "f9910b1059401ae05382542f",
+     "f9b879dc04fc18a0502ddd8c",
+     "fa64c46c14b76cad6dea60c5",
+     "fa663d86494ef207190d3326",
+     "fb56d34bf95880d1c5442879",
+     "fb86d73d4dc03168a3117f7e",
+     "fbfa61fce400b2923a59c3c5",
+     "fccb396123d42d8b028d47b1",
+     "fda3c38994209857a0faf268",
+     "fe4119b41444a5d15a494429",
+     "feefeaf7218ebdfea34fc12f"
+    ]
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-C-0001",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 7400,
+   "per_run_limit": 1000,
+   "phase": "C",
+   "record_sha256": "4a26f77ea2aedd1f08737aea66881c6b7570efd5240cc2c6ebadb55de989fb10",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-11-30",
+     "probe_months": [
+      1
+     ],
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2026-11-01",
+     "states": []
+    },
+    "scope_id": "767d39fb8f06ce2171f1c6f606ea06741a0ea0ebc71745a7fac9f3dd936d2286"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-C-DIAG-0001",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 28,
+   "per_run_limit": 10,
+   "phase": "C",
+   "record_sha256": "7388d51cb33772e1788b45798e823b55048bfc86d95bb35ee6370e6788a21454",
+   "scope": {
+    "manifest": {
+     "district_ids": [
+      "133112"
+     ],
+     "end": "2026-10-31",
+     "probe_months": [
+      6,
+      9
+     ],
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2026-06-01",
+     "states": []
+    },
+    "scope_id": "59fc0070fa367eeac701dc68fab2008f61649276c0e2ed3d5463fa9b3b878f1f"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-C-DIAG-0002",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 12,
+   "per_run_limit": 10,
+   "phase": "C",
+   "record_sha256": "7410c8bab4d34663e697cc2aeea0ea4fb7b395343d864fe0e9ae45be480449de",
+   "scope": {
+    "manifest": {
+     "district_ids": [
+      "133112"
+     ],
+     "end": "2024-01-31",
+     "probe_months": [
+      1
+     ],
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2024-01-01",
+     "states": []
+    },
+    "scope_id": "ab8002a544d0de241cbc1412144765af0a38b77dda0f763e3dea89fb987dde74"
+   },
+   "status": "CLOSED"
+  },
+  {
+   "authorization_id": "M3-C-MAY-PILOT-0001",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 100,
+   "per_run_limit": 100,
+   "phase": "C",
+   "record_sha256": "5188c2c28368cccfb6651a5c4a702644812b2e3cc0547b019f0c956f277f44d1",
+   "scope": {
+    "manifest": {
+     "district_ids": [
+      "107101",
+      "109101",
+      "110101",
+      "123101",
+      "124101",
+      "127101",
+      "129114",
+      "133112"
+     ],
+     "end": "2026-05-31",
+     "probe_months": [
+      5
+     ],
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2026-05-01",
+     "states": []
+    },
+    "scope_id": "582c2e560ddac89317985d39c1856fa4989133bf774e7a64bf65213f4c3704a1"
+   },
+   "status": "CLOSED"
+  },
+  {
+   "authorization_id": "M3-D-HIST-0001",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 2400,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "5620c643bce5164aafcd2913c95d68a702829d2d868ee60b727721c8fb7a9979",
+   "scope": {
+    "manifest": {
+     "district_ids": [
+      "108116",
+      "121103",
+      "123151",
+      "133112"
+     ],
+     "end": "2026-05-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": []
+    },
+    "scope_id": "eeb2811a1ef2ce891e8575bc2a47e9eeb2c3c45629d16281394067692b42cca4"
+   },
+   "status": "CLOSED"
+  },
+  {
+   "authorization_id": "M3-D-NAT-01-ANDAMAN-NICOBAR",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 500,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "0d8514f51d79b337adab14bc7a0570f7909d8d27fa2abcc3cab61b0691ba8983",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Andaman & Nicobar"
+     ]
+    },
+    "scope_id": "55a9222826df08a42d4b9a42f1834cda82c7e9e9d72b2dfe42f684b7ada9dd74"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-02-ANDHRA-PRADESH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 6000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "a89369d18b43b39fd639d2f8dfe6d5ac273ec87de9186a6757f01e2b8e73c3d3",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Andhra Pradesh"
+     ]
+    },
+    "scope_id": "8965ea23c083aede8cb3e08def1d3c30699e6062efe5c980f246e42d2edffa45"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-03-ARUNACHAL-PRADESH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "4baf5b937862226ebedb7f087858da35ad773b56851854dd1218dc7c06391956",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Arunachal Pradesh"
+     ]
+    },
+    "scope_id": "764cbd84b47841f27a407a624417fe66b13809310e21d056eb85ed2f09be2f64"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-04-ASSAM",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 5800,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "b27f13da12c814aeb8cf1e4fd0b938102ebf984021e64abafbcbcdfd82dd01f6",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Assam"
+     ]
+    },
+    "scope_id": "bb9e68003548dff975da54c173f60886f093b06b37d6a749314dffa22b0c2453"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-05-BIHAR",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 16200,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "327d7b978fe0397fe51e05abbb4ec9818272ff48396d485f986306f17e76dae6",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Bihar"
+     ]
+    },
+    "scope_id": "4ae55062a4e9fb1a4da77d3134dd5c054140b54c88da8b14f78c54d466f00aa3"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-06-CHANDIGARH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 500,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "932b3526215694b92b5f408a74f06b4d52b1344e24cb9fea918cabc365f49eb1",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Chandigarh"
+     ]
+    },
+    "scope_id": "5d4bf3a7403c9be908f93ff83f85d7a8b3d1225089be254838acb9ae932bdb7f"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-07-CHHATTISGARH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 12800,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "e508a64fa90ced7d335ce32779a2ed662e4f3bb1ddcc5cb44c46af1b03ac9e35",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Chhattisgarh"
+     ]
+    },
+    "scope_id": "369e14c7bed681de0e02c2188a04d45e3266098fccdd667726ebb111f7b6c74f"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-08-DADRA-NAGAR-HAVELI",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 300,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "92e85d64e6975d47fc19b88da7dd791fc193c34828adb0b3520458b8ad194192",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Dadra & Nagar Haveli"
+     ]
+    },
+    "scope_id": "6c1a423f124f6aa7fdf5d4e333bb66b413df32ce635f920b0370d93be9fb2e18"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-09-DELHI",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 3100,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "3a73ca465af471d6eca9967add65ab7ce3416e0df6190cd9f98604f952e4b522",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Delhi"
+     ]
+    },
+    "scope_id": "f2497960b62250f3877b87e10e95b6ca63a1f0415f5f9763fe2012ef6251fee0"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-10-GOA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "ef699b21ef94eefde4ce2db79e818db310ae17b9ea01a79862e12223378f197b",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Goa"
+     ]
+    },
+    "scope_id": "c2c837b487ae5740a3f7ec3cd8002e5de354f745f169a938e350e2dbafdd25ed"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-11-GUJARAT",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 6400,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "4ee9db8b4bb3f1811c33aeefa8588e15551d5fddbbeaab60936d697416a6d0a1",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "exclude_agencies": [
+      "Gujarat SW GW"
+     ],
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Gujarat"
+     ]
+    },
+    "scope_id": "88951005ffc04ae299d7c95daae68833d1692bd15422337d6654957d85cda919"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-12-HARYANA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 15800,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "c4282887784c386c5921a2605a35f48e6c5c2b1f4b232d46d4e6a192d4b4c525",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Haryana"
+     ]
+    },
+    "scope_id": "c1beb44d8abcb0b336d056a34ccf59cb7a7ebd6d59caaf3ca61ae14ee299e6b6"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-13-HIMACHAL-PRADESH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 2900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "63a9ce01899f20f7f6592bd648bbaf6d882aa5bb3d5aade8c61c0b6277219fcd",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Himachal Pradesh"
+     ]
+    },
+    "scope_id": "7765c8cb7e21a4ddbf55891699429fcbb6cefd6b973abf3c597233139c36e942"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-14-JAMMU-KASHMIR",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 3300,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "0a18bddb9521246dc0e0643f7e65090c99c3aac4c601041689b59c46c3805ce8",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Jammu & Kashmir"
+     ]
+    },
+    "scope_id": "919de95b916b4a507f8b93b1980f1b548bfc68b2ea82be654e7b0d19c895e246"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-15-JHARKHAND",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 7400,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "f69100e2934b935bf2343d6c89ba2ae27697c7d5feb74d2c85664d2136f75709",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Jharkhand"
+     ]
+    },
+    "scope_id": "f4fca7e60f996cf1e4115c05dc1e600cc76d3345d451c2076ba2a45c8df6a305"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-16-KARNATAKA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 13200,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "3e54ea6aad08042893e77c5602d8b9bbac4c5f2f70af256be317a2b7aac12c4f",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Karnataka"
+     ]
+    },
+    "scope_id": "432121c0af317524153655578de25a5d9bf386deab982e34dfaf7f5759ec798e"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-17-KERALA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 6000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "56a4efd5218cf44c466d028b9387db59d522b2277861c138fa7957adccea7cb2",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Kerala"
+     ]
+    },
+    "scope_id": "086d5a6441bfc1710e3d2f6ce0f545a413326f776cc1c6c0880ab8408036cd19"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 21200,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "f5047d8ca2936be77c78dbe519faaaba142305e908a05510e5eea9486f73cc9f",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Madhya Pradesh"
+     ]
+    },
+    "scope_id": "e66998e335ecad9d1fd24ca7823bc40479713f572b568a0e8199fe16fe9a4b24"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-19-MAHARASHTRA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 13800,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "90e79718dea32d1da5fcd9d289a0756146b10ec581aec299e0bdcffa0bbbe8b0",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Maharashtra"
+     ]
+    },
+    "scope_id": "f604f121a5b6c2acd5bd2edf170e408e752f4ac4fbdee4e6b94fb539df1f85cb"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-20-MANIPUR",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 1300,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "227698c72da1234dd2d4eb11d0c20721b313d5afcf9adb82f5ddfa2a7d356580",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Manipur"
+     ]
+    },
+    "scope_id": "90ce4eb3982fda26400afd4b642ba900aa598c8592520aa37ac6bbae6f32bae1"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-21-MEGHALAYA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 2900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "aabfb5c20b71b1c242dce11b4c476ef8caaca5e5b319f3c9649508f1c1ac9a6e",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Meghalaya"
+     ]
+    },
+    "scope_id": "b51e197b573636c39f8df9ef8708f970d627036ebcde18263d1441a5d20d2d8f"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-22-NAGALAND",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 2900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "f79806c7cc04956c5a94be9560b910aa1a25f827cb963697d40f67726bf71351",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Nagaland"
+     ]
+    },
+    "scope_id": "95a6fa47043dcabd781c9b5d8276d8d6428b0f5d8a73744d7f408841b00eb0f7"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 13000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "20c7c664e8c054a9a04a4cea257c918f0e6c2d319b4e71a64ae56f4bfeee4966",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Odisha"
+     ]
+    },
+    "scope_id": "7e576b47647a1669e5e475f1aa4ab39ff973544509185fe416757f483c1d5160"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-24-PUDUCHERRY",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "fd0a8c14d16336c647619a0ba7c5bfae96494bc1c9f6f5255c2d4d4f95c09cae",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Puducherry"
+     ]
+    },
+    "scope_id": "a8531539ed09b6f11df0281f9fa6616aedaa4cfd96f2b015652515822259b3c9"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-25-PUNJAB",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 11500,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "281d3c4f6c318e0e3122d512ed00027d056f030c9c37b031ccfd4915688ffd22",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Punjab"
+     ]
+    },
+    "scope_id": "74ff53d7a9e6847861ff5b2072458393e52d2fbe6498d8bcb6f354fdaebb957e"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 20100,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "7f5cde29181d90480dae442febf3302941853aabfb0b80173899508e52561993",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Rajasthan"
+     ]
+    },
+    "scope_id": "564b900179c107bebfb93bafe18172279e09058b6f5d9cfb020d7649119fd3eb"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 13800,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "91d3a28fd48d8269ef5780d4255b504ea26c727e179bc627ad9213f3ffb44b9e",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Tamil Nadu"
+     ]
+    },
+    "scope_id": "c9044ac21397a992d4163fd1570e95d88bcef79457d2a2eb23dc99ff0d6dbc86"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-28-TELANGANA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 13400,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "e27a509583cea9fc7a8ddeeed1242387e074afdcb181839426ddf0e7ad4efc13",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Telangana"
+     ]
+    },
+    "scope_id": "4da7382f7b79433b1d277b74de2dba57f1f79a992c9ff3d317eba6534203826e"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-29-TRIPURA",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 1900,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "78e83ca71107d50ebc95209f6a6f3f13569e792e9bcd282db66f69726ec2fb91",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Tripura"
+     ]
+    },
+    "scope_id": "ce727fea1cce65435d1546a364fdebf7ea342f13070eb823109f63827c896647"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-30-UTTAR-PRADESH",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 30200,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "ab264c919b8930cae9ab3db1afe78ff50bcb797da8688d37bb275d84d67f0685",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Uttar Pradesh"
+     ]
+    },
+    "scope_id": "0ab987dc3a9a7c7d2281e0d6237e99c7d6578c7d21c41b5fd6f675d5c799b760"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-31-UTTARAKHAND",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 2100,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "d5f70479d02f31ad74ec6ce4f288cdc265d5ffedfccc6b16d93c4ec208873187",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Uttarakhand"
+     ]
+    },
+    "scope_id": "c6edce797e7a0ee58b2fc1c0cf032947321055e93c75a05f2a16c845306dfdff"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-32-WEST-BENGAL",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-03",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 11300,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "4aeb20fa2ab6824a4c50af8e04239fef205f28c43da37fb238eed04a22023b6d",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "West Bengal"
+     ]
+    },
+    "scope_id": "8ff734024877287009d5ccef3f9383ee54761041f4aa6f586a80057a672bd3b5"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA-C1",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-05",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 5000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "e633cbaabdc97679bbadbc426306a40f89d7294beb203646fc04be0eeb07d2da",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Odisha"
+     ]
+    },
+    "scope_id": "7e576b47647a1669e5e475f1aa4ab39ff973544509185fe416757f483c1d5160"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU-C1",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-05",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 5000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "ef8094109023d0e58e379bfc53dcabcf36f9f60844e1b59477331917512d3658",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Tamil Nadu"
+     ]
+    },
+    "scope_id": "c9044ac21397a992d4163fd1570e95d88bcef79457d2a2eb23dc99ff0d6dbc86"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN-C1",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-05",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 3000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "725d48e994357c864a7a0a4686473aadab2e30b6f9a167ef480c2424e74b0136",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Rajasthan"
+     ]
+    },
+    "scope_id": "564b900179c107bebfb93bafe18172279e09058b6f5d9cfb020d7649119fd3eb"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH-C1",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-07",
+   "checkpoint": "data/checkpoints/groundwater.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 2000,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "3e45d6d16a81194c3736b5dfceccd6c95bfc9607540d6342eb7c5168f753201d",
+   "scope": {
+    "manifest": {
+     "district_ids": [],
+     "end": "2026-10-31",
+     "probe_months": null,
+     "revisit_round": "R00",
+     "source": "REGISTRY",
+     "start": "2020-01-01",
+     "states": [
+      "Madhya Pradesh"
+     ]
+    },
+    "scope_id": "e66998e335ecad9d1fd24ca7823bc40479713f572b568a0e8199fe16fe9a4b24"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-R01-PALAKKAD",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-09",
+   "checkpoint": "data/checkpoints/groundwater_revisit_R01.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 20,
+   "per_run_limit": 20,
+   "phase": "D",
+   "record_sha256": "49d13726404b96c9bdda150073c861d0a8d31e1685731ab76f3d2e10997439e0",
+   "scope": {
+    "manifest": {
+     "evidence_sha256": "104fa201d0ed6c82053a77b8e09b2587df8c78c651e4305d7d62bab5e871f7c3",
+     "origin": "RECOVERY",
+     "revisit_round": "R01",
+     "source": "WINDOW_LIST",
+     "windows": [
+      [
+       "Kerala",
+       "PALAKKAD",
+       "Kerala Ground Water",
+       "2025-07-16",
+       "2025-08-01"
+      ]
+     ]
+    },
+    "scope_id": "07b98f6d93a60138c72fe6d0bb2c67e050fef11b478d647aa663535641554cbd"
+   },
+   "status": "ACTIVE"
+  },
+  {
+   "authorization_id": "M3-D-R02-REVIEW",
+   "authorized_by": "AquaViz project owner (user)",
+   "authorized_date": "2026-12-09",
+   "checkpoint": "data/checkpoints/groundwater_revisit_R02.sqlite",
+   "endpoints": [
+    "data"
+   ],
+   "max_requests": 1500,
+   "per_run_limit": 200,
+   "phase": "D",
+   "record_sha256": "52c428022e0faefa3201104ab0d2afc379a8727d40752fb679eac6fc8b1fbf2b",
+   "scope": {
+    "manifest": {
+     "evidence_sha256": "ad3185e5d0da014f3c50649351607469a4c0ce6596f0526ef32a426698816353",
+     "origin": "RECOVERY",
+     "revisit_round": "R02",
+     "source": "WINDOW_LIST",
+     "windows": [
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-01",
+       "2026-05-02"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-02",
+       "2026-05-03"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-03",
+       "2026-05-04"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-04",
+       "2026-05-05"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-05",
+       "2026-05-06"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-06",
+       "2026-05-07"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-07",
+       "2026-05-08"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-08",
+       "2026-05-09"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-09",
+       "2026-05-10"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-10",
+       "2026-05-11"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-11",
+       "2026-05-12"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-13",
+       "2026-05-14"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-14",
+       "2026-05-15"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-15",
+       "2026-05-16"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-16",
+       "2026-05-17"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-17",
+       "2026-05-18"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-18",
+       "2026-05-19"
+      ],
+      [
+       "Gujarat",
+       "Kachchh",
+       "Gujarat SW GW",
+       "2026-05-19",
+       "2026-05-20"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-02",
+       "2021-08-03"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-03",
+       "2021-08-04"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-04",
+       "2021-08-05"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-05",
+       "2021-08-06"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-06",
+       "2021-08-07"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-07",
+       "2021-08-08"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-08",
+       "2021-08-09"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-09",
+       "2021-08-10"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-10",
+       "2021-08-11"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-12",
+       "2021-08-13"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-13",
+       "2021-08-14"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-14",
+       "2021-08-15"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-15",
+       "2021-08-16"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-16",
+       "2021-08-17"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-18",
+       "2021-08-19"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-19",
+       "2021-08-20"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-20",
+       "2021-08-21"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-24",
+       "2021-08-25"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-25",
+       "2021-08-26"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-26",
+       "2021-08-27"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-27",
+       "2021-08-28"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-28",
+       "2021-08-29"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-29",
+       "2021-08-30"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-08-31",
+       "2021-09-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-01",
+       "2021-09-02"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-02",
+       "2021-09-03"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-06",
+       "2021-09-07"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-07",
+       "2021-09-08"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-10",
+       "2021-09-11"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-12",
+       "2021-09-13"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-16",
+       "2021-09-17"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-25",
+       "2021-09-26"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-09-26",
+       "2021-09-27"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-10-01",
+       "2021-10-02"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-10-02",
+       "2021-10-03"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-10-10",
+       "2021-10-11"
+      ],
+      [
+       "Madhya Pradesh",
+       "DEWAS",
+       "Madhya Pradesh GW",
+       "2021-10-11",
+       "2021-10-12"
+      ],
+      [
+       "Madhya Pradesh",
+       "DHAR",
+       "Madhya Pradesh GW",
+       "2021-07-03",
+       "2021-07-04"
+      ],
+      [
+       "Madhya Pradesh",
+       "DINDORI",
+       "CGWB",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "DINDORI",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "UMARIA",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2025-10-01",
+       "2025-11-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2025-12-01",
+       "2026-01-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Madhya Pradesh",
+       "Umaria",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-10-01",
+       "2023-10-02"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-10-06",
+       "2023-10-07"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-10-08",
+       "2023-10-09"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-10-10",
+       "2023-10-11"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-10-11",
+       "2023-10-12"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-11-01",
+       "2023-11-02"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-11-02",
+       "2023-11-03"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-11-11",
+       "2023-11-12"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-11-15",
+       "2023-11-16"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-11-16",
+       "2023-11-17"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-12-08",
+       "2023-12-09"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-12-09",
+       "2023-12-10"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-12-10",
+       "2023-12-11"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-12-11",
+       "2023-12-12"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-12-21",
+       "2023-12-22"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2023-12-22",
+       "2023-12-23"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-01-11",
+       "2024-01-12"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-01-17",
+       "2024-01-18"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-01-18",
+       "2024-01-19"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-01-22",
+       "2024-01-23"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-02-22",
+       "2024-02-23"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-02-24",
+       "2024-02-25"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-03-01",
+       "2024-03-02"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-03-02",
+       "2024-03-03"
+      ],
+      [
+       "Odisha",
+       "BALANGIR",
+       "Odisha GW",
+       "2024-03-03",
+       "2024-03-04"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2022-12-01",
+       "2023-01-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2023-02-01",
+       "2023-03-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2023-03-01",
+       "2023-04-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2023-04-01",
+       "2023-05-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2023-05-01",
+       "2023-06-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Odisha",
+       "Baleshwar",
+       "Odisha",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2022-12-01",
+       "2023-01-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-02-01",
+       "2023-03-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-03-01",
+       "2023-04-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-04-01",
+       "2023-05-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-05-01",
+       "2023-06-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-09-01",
+       "2023-10-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-17",
+       "2023-05-18"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-18",
+       "2023-05-19"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-24",
+       "2023-05-25"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-25",
+       "2023-05-26"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-26",
+       "2023-05-27"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-29",
+       "2023-05-30"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-30",
+       "2023-05-31"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-05-31",
+       "2023-06-01"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-01",
+       "2023-06-02"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-02",
+       "2023-06-03"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-03",
+       "2023-06-04"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-05",
+       "2023-06-06"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-08",
+       "2023-06-09"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-11",
+       "2023-06-12"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-12",
+       "2023-06-13"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-13",
+       "2023-06-14"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-14",
+       "2023-06-15"
+      ],
+      [
+       "Odisha",
+       "CUTTACK",
+       "Odisha GW",
+       "2023-06-15",
+       "2023-06-16"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-01",
+       "2022-01-02"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-04",
+       "2022-01-05"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-05",
+       "2022-01-06"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-07",
+       "2022-01-08"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-12",
+       "2022-01-13"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-13",
+       "2022-01-14"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-16",
+       "2022-01-17"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-18",
+       "2022-01-19"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-23",
+       "2022-01-24"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-01-24",
+       "2022-01-25"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-08",
+       "2022-02-09"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-09",
+       "2022-02-10"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-10",
+       "2022-02-11"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-11",
+       "2022-02-12"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-12",
+       "2022-02-13"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-16",
+       "2022-02-17"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-17",
+       "2022-02-18"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-22",
+       "2022-02-23"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-02-24",
+       "2022-02-25"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-01",
+       "2022-03-02"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-02",
+       "2022-03-03"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-03",
+       "2022-03-04"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-08",
+       "2022-03-09"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-09",
+       "2022-03-10"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-12",
+       "2022-03-13"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-13",
+       "2022-03-14"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-15",
+       "2022-03-16"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-16",
+       "2022-03-17"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-24",
+       "2022-03-25"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-25",
+       "2022-03-26"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-28",
+       "2022-03-29"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-03-31",
+       "2022-04-01"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-01",
+       "2022-04-02"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-02",
+       "2022-04-03"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-03",
+       "2022-04-04"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-10",
+       "2022-04-11"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-13",
+       "2022-04-14"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-14",
+       "2022-04-15"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-15",
+       "2022-04-16"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-16",
+       "2022-04-17"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-17",
+       "2022-04-18"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-18",
+       "2022-04-19"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-19",
+       "2022-04-20"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-21",
+       "2022-04-22"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-22",
+       "2022-04-23"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-23",
+       "2022-04-24"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-25",
+       "2022-04-26"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-04-26",
+       "2022-04-27"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-05-25",
+       "2022-05-26"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-05-31",
+       "2022-06-01"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-06-10",
+       "2022-06-11"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-06-14",
+       "2022-06-15"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-06-20",
+       "2022-06-21"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-06-23",
+       "2022-06-24"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-06-30",
+       "2022-07-01"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-01",
+       "2022-07-02"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-04",
+       "2022-07-05"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-08",
+       "2022-07-09"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-09",
+       "2022-07-10"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-10",
+       "2022-07-11"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-11",
+       "2022-07-12"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-18",
+       "2022-07-19"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-20",
+       "2022-07-21"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-21",
+       "2022-07-22"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-24",
+       "2022-07-25"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-07-29",
+       "2022-07-30"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-08-09",
+       "2022-08-10"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-08-13",
+       "2022-08-14"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-08-14",
+       "2022-08-15"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-08-15",
+       "2022-08-16"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-08-17",
+       "2022-08-18"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-02",
+       "2022-09-03"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-03",
+       "2022-09-04"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-05",
+       "2022-09-06"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-06",
+       "2022-09-07"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-09",
+       "2022-09-10"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-10",
+       "2022-09-11"
+      ],
+      [
+       "Odisha",
+       "GANJAM",
+       "Odisha GW",
+       "2022-09-11",
+       "2022-09-12"
+      ],
+      [
+       "Odisha",
+       "JAGATSINGHAPUR",
+       "Odisha GW",
+       "2023-11-01",
+       "2023-11-02"
+      ],
+      [
+       "Odisha",
+       "JAGATSINGHAPUR",
+       "Odisha GW",
+       "2023-11-04",
+       "2023-11-05"
+      ],
+      [
+       "Odisha",
+       "KHORDHA",
+       "Odisha GW",
+       "2024-07-20",
+       "2024-07-21"
+      ],
+      [
+       "Odisha",
+       "KHORDHA",
+       "Odisha GW",
+       "2024-07-21",
+       "2024-07-22"
+      ],
+      [
+       "Odisha",
+       "KHORDHA",
+       "Odisha GW",
+       "2024-07-22",
+       "2024-07-23"
+      ],
+      [
+       "Odisha",
+       "KHORDHA",
+       "Odisha GW",
+       "2024-07-28",
+       "2024-07-29"
+      ],
+      [
+       "Odisha",
+       "KHORDHA",
+       "Odisha GW",
+       "2024-08-06",
+       "2024-08-07"
+      ],
+      [
+       "Odisha",
+       "MALKANGIRI",
+       "Odisha GW",
+       "2022-09-23",
+       "2022-09-24"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2022-12-01",
+       "2023-01-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-02-01",
+       "2023-03-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-03-01",
+       "2023-04-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-04-01",
+       "2023-05-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-05-01",
+       "2023-06-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-07-01",
+       "2023-08-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-09-01",
+       "2023-10-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Odisha",
+       "MAYURBHANJ",
+       "Odisha",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2023-05-01",
+       "2023-06-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Rajasthan",
+       "AJMER",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2023-09-01",
+       "2023-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2026-05-01",
+       "2026-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Ajmer",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Alwar",
+       "CGWB",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Rajasthan",
+       "BANSWARA",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "BANSWARA",
+       "CGWB",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Rajasthan",
+       "BANSWARA",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2025-11-01",
+       "2025-12-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Rajasthan",
+       "BARMER",
+       "CGWB",
+       "2026-10-16",
+       "2026-11-01"
+      ],
+      [
+       "Rajasthan",
+       "BHARATPUR",
+       "CGWB",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Rajasthan",
+       "BHARATPUR",
+       "CGWB",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Rajasthan",
+       "BHARATPUR",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Rajasthan",
+       "BUNDI",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "BUNDI",
+       "CGWB",
+       "2025-05-01",
+       "2025-06-01"
+      ],
+      [
+       "Rajasthan",
+       "BUNDI",
+       "CGWB",
+       "2025-10-01",
+       "2025-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Banswara",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Banswara",
+       "CGWB",
+       "2025-12-01",
+       "2026-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Barmer",
+       "CGWB",
+       "2026-09-16",
+       "2026-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2023-04-01",
+       "2023-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2025-10-01",
+       "2025-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2025-11-01",
+       "2025-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Bharatpur",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Bundi",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "CHURU",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Chittorgarh",
+       "CGWB",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Churu",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Churu",
+       "CGWB",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Churu",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Churu",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Churu",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2024-03-01",
+       "2024-03-16"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2024-10-01",
+       "2024-10-16"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2024-10-16",
+       "2024-10-24"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2024-10-24",
+       "2024-11-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2025-03-24",
+       "2025-04-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2025-08-01",
+       "2025-09-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2025-09-16",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2025-11-01",
+       "2025-12-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Rajasthan",
+       "DAUSA",
+       "CGWB",
+       "2026-10-01",
+       "2026-11-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2025-03-01",
+       "2025-04-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "DHOLPUR",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2023-12-01",
+       "2024-01-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2026-05-01",
+       "2026-06-01"
+      ],
+      [
+       "Rajasthan",
+       "DUNGARPUR",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2024-01-01",
+       "2024-01-16"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2024-01-16",
+       "2024-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2024-02-01",
+       "2024-02-15"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2025-11-01",
+       "2025-11-16"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2026-05-01",
+       "2026-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Dausa",
+       "CGWB",
+       "2026-10-01",
+       "2026-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2025-05-01",
+       "2025-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2025-12-01",
+       "2026-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Dholpur",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2024-10-01",
+       "2024-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2025-03-01",
+       "2025-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Dungarpur",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2023-02-01",
+       "2023-03-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2023-05-16",
+       "2023-06-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2023-09-01",
+       "2023-10-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2024-02-01",
+       "2024-02-08"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2024-05-16",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Rajasthan",
+       "JAIPUR",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Rajasthan",
+       "JALORE",
+       "CGWB",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Rajasthan",
+       "JALORE",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Rajasthan",
+       "JALORE",
+       "CGWB",
+       "2025-05-01",
+       "2025-06-01"
+      ],
+      [
+       "Rajasthan",
+       "JALORE",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "JALORE",
+       "CGWB",
+       "2026-10-01",
+       "2026-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2021-05-01",
+       "2021-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2025-02-01",
+       "2025-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2025-03-01",
+       "2025-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2025-05-01",
+       "2025-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2025-10-01",
+       "2025-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Jaipur",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2024-01-01",
+       "2024-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Jalore",
+       "CGWB",
+       "2026-10-01",
+       "2026-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Jodhpur",
+       "CGWB",
+       "2024-12-16",
+       "2024-12-24"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2025-10-01",
+       "2025-11-01"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Rajasthan",
+       "KARAULI",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2024-06-01",
+       "2024-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2025-10-01",
+       "2025-11-01"
+      ],
+      [
+       "Rajasthan",
+       "Karauli",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Rajasthan",
+       "NAGAUR",
+       "CGWB",
+       "2026-05-01",
+       "2026-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Nagaur",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2023-05-01",
+       "2023-06-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2024-07-01",
+       "2024-08-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2025-12-01",
+       "2026-01-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "SAWAI MADHOPUR",
+       "CGWB",
+       "2026-04-01",
+       "2026-05-01"
+      ],
+      [
+       "Rajasthan",
+       "SIROHI",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "SIROHI",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "SIROHI",
+       "CGWB",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Rajasthan",
+       "SIROHI",
+       "CGWB",
+       "2025-11-01",
+       "2025-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2025-08-01",
+       "2025-09-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2026-03-01",
+       "2026-04-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Rajasthan",
+       "Sawai Madhopur",
+       "CGWB",
+       "2026-09-01",
+       "2026-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2024-04-01",
+       "2024-05-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2025-11-01",
+       "2025-12-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2026-01-01",
+       "2026-02-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2026-05-01",
+       "2026-06-01"
+      ],
+      [
+       "Rajasthan",
+       "Sirohi",
+       "CGWB",
+       "2026-08-01",
+       "2026-09-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2023-01-01",
+       "2023-02-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2023-03-01",
+       "2023-04-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2023-08-01",
+       "2023-09-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2024-02-01",
+       "2024-02-15"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2024-03-01",
+       "2024-03-16"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2024-06-23",
+       "2024-06-27"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2024-07-24",
+       "2024-07-28"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2024-12-01",
+       "2024-12-08"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2024-12-20",
+       "2024-12-24"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2025-01-01",
+       "2025-02-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2025-04-01",
+       "2025-04-08"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2025-07-24",
+       "2025-07-28"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2025-08-08",
+       "2025-08-16"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2025-10-16",
+       "2025-10-24"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2026-03-16",
+       "2026-04-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2026-04-01",
+       "2026-04-04"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2026-04-04",
+       "2026-04-08"
+      ],
+      [
+       "Tamil Nadu",
+       "Coimbatore",
+       "CGWB",
+       "2026-05-01",
+       "2026-05-08"
+      ],
+      [
+       "Tamil Nadu",
+       "Cuddalore",
+       "CGWB",
+       "2024-12-01",
+       "2025-01-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dharmapuri",
+       "CGWB",
+       "2020-01-01",
+       "2020-02-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dharmapuri",
+       "CGWB",
+       "2024-01-16",
+       "2024-02-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dharmapuri",
+       "CGWB",
+       "2025-05-01",
+       "2025-06-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dharmapuri",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2022-01-01",
+       "2022-02-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2022-05-01",
+       "2022-06-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2022-11-01",
+       "2022-12-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2023-02-01",
+       "2023-03-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2023-03-01",
+       "2023-04-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2023-10-01",
+       "2023-11-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2024-05-01",
+       "2024-06-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2024-11-01",
+       "2024-12-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2025-04-01",
+       "2025-05-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2025-06-01",
+       "2025-07-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2025-08-01",
+       "2025-09-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2026-02-01",
+       "2026-03-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2026-05-01",
+       "2026-06-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Dindigul",
+       "CGWB",
+       "2026-07-01",
+       "2026-08-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2020-08-01",
+       "2020-09-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2021-01-01",
+       "2021-02-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2021-11-01",
+       "2021-12-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2023-04-01",
+       "2023-05-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2023-06-01",
+       "2023-07-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2023-11-01",
+       "2023-12-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2024-02-01",
+       "2024-03-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2024-03-01",
+       "2024-04-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2024-08-01",
+       "2024-09-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2024-09-01",
+       "2024-10-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2025-07-01",
+       "2025-08-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2025-09-01",
+       "2025-10-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2025-12-01",
+       "2026-01-01"
+      ],
+      [
+       "Tamil Nadu",
+       "Ramanathapuram",
+       "CGWB",
+       "2026-06-01",
+       "2026-07-01"
+      ]
+     ]
+    },
+    "scope_id": "56baa94e7743be1128a58d1557b207818135c6f89ac7dd7a4ef6d6ee569281d3"
+   },
+   "status": "ACTIVE"
+  }
+ ],
+ "schema": "aquaviz-m3-authorizations-1"
+}

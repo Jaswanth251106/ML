@@ -1,0 +1,85 @@
+{
+ "draft_record": {
+  "authorization_id": "M3-C-DIAG-0002",
+  "authorized_by": "",
+  "authorized_date": "",
+  "checkpoint": "data/checkpoints/groundwater.sqlite",
+  "endpoints": [
+   "data"
+  ],
+  "max_requests": 12,
+  "per_run_limit": 10,
+  "phase": "C",
+  "record_sha256": "aad16c7d0a72e7d120a2bb94b01a256815b92fa3476f97f44398a26f78f198be",
+  "scope": {
+   "manifest": {
+    "district_ids": [
+     "133112"
+    ],
+    "end": "2024-01-31",
+    "probe_months": [
+     1
+    ],
+    "revisit_round": "R00",
+    "source": "REGISTRY",
+    "start": "2024-01-01",
+    "states": []
+   },
+   "scope_id": "ab8002a544d0de241cbc1412144765af0a38b77dda0f763e3dea89fb987dde74"
+  },
+  "status": "DRAFT"
+ },
+ "estimate_basis": "scenario assumptions (m3_planning.estimate_requests), not evidence; recompute from the previous phase's ledger before activation",
+ "generated_by": "level1_groundwater m3-collect 0.2.0",
+ "generated_utc": "2026-12-03T12:44:47.241341+00:00",
+ "purpose": "DRAFT ONLY - not an authorization. Activation (status ACTIVE, authorized_by, authorized_date, re-hash, append to config/m3_authorizations.json) is the user's act.",
+ "request_estimate": {
+  "ceiling_without_splits": 40,
+  "minimum_requests": 2,
+  "requests_per_second": 0.5,
+  "scenarios": {
+   "all_single_page": {
+    "hours_at_rate_limit": 0.0,
+    "mean_pages_with_data": 1.0,
+    "requests": 2,
+    "share_empty": 0.0
+   },
+   "m2_sample_like": {
+    "hours_at_rate_limit": 0.0,
+    "mean_pages_with_data": 7.0,
+    "requests": 11,
+    "share_empty": 0.375
+   }
+  },
+  "windows": 2
+ },
+ "scope": {
+  "date_range": [
+   "2024-01-01",
+   "2024-01-31"
+  ],
+  "manifest_scope_id": "d1a4ee7cc5623987fd39d18bfa5c39ba2f3690f8a837817d851de826c66ee459",
+  "manifest_windows": 1303,
+  "scope_id": "ab8002a544d0de241cbc1412144765af0a38b77dda0f763e3dea89fb987dde74",
+  "spec": {
+   "district_ids": [
+    "133112"
+   ],
+   "end": "2024-01-31",
+   "probe_months": [
+    1
+   ],
+   "revisit_round": "R00",
+   "source": "REGISTRY",
+   "start": "2024-01-01",
+   "states": []
+  },
+  "states": [
+   "Tamil Nadu"
+  ],
+  "triples": 2,
+  "unavailable_geography": 0,
+  "unresolved_geography_not_in_scope": 2,
+  "windows": 2
+ }
+}

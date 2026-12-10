@@ -1,0 +1,5757 @@
+{
+ "claim": {
+  "blocking_reasons": [
+   "state 01 Andhra Pradesh: DISTRICTS_UNDISCOVERED",
+   "state 02 Arunachal Pradesh: DISTRICTS_UNDISCOVERED",
+   "state 03 Assam: DISTRICTS_UNDISCOVERED",
+   "state 04 Bihar: DISTRICTS_UNDISCOVERED",
+   "state 05 Goa: DISTRICTS_UNDISCOVERED",
+   "state 06 Gujarat: DISTRICTS_UNDISCOVERED",
+   "state 07 Haryana: DISTRICTS_UNDISCOVERED",
+   "state 08 Himachal Pradesh: DISTRICTS_UNDISCOVERED",
+   "state 09 Jammu & Kashmir: DISTRICTS_UNDISCOVERED",
+   "state 10 Karnataka: DISTRICTS_UNDISCOVERED",
+   "state 11 Kerala: DISTRICTS_UNDISCOVERED",
+   "state 12 Madhya Pradesh: DISTRICTS_UNDISCOVERED",
+   "state 13 Maharashtra: DISTRICTS_UNDISCOVERED",
+   "state 14 Manipur: DISTRICTS_UNDISCOVERED",
+   "state 15 Meghalaya: DISTRICTS_UNDISCOVERED",
+   "state 17 Nagaland: DISTRICTS_UNDISCOVERED",
+   "state 18 Odisha: DISTRICTS_UNDISCOVERED",
+   "state 19 Punjab: DISTRICTS_UNDISCOVERED",
+   "state 20 Rajasthan: AGENCIES_PARTIALLY_DISCOVERED",
+   "state 22 Tamil Nadu: AGENCIES_PARTIALLY_DISCOVERED",
+   "state 23 Tripura: DISTRICTS_UNDISCOVERED",
+   "state 24 Uttar Pradesh: DISTRICTS_UNDISCOVERED",
+   "state 25 West Bengal: DISTRICTS_UNDISCOVERED",
+   "state 26 Chhattisgarh: DISTRICTS_UNDISCOVERED",
+   "state 27 Jharkhand: DISTRICTS_UNDISCOVERED",
+   "state 28 Uttarakhand: DISTRICTS_UNDISCOVERED",
+   "state 29 Telangana: DISTRICTS_UNDISCOVERED",
+   "state 41 Andaman & Nicobar: DISTRICTS_UNDISCOVERED",
+   "state 42 Chandigarh: DISTRICTS_UNDISCOVERED",
+   "state 43 Dadra & Nagar Haveli: DISTRICTS_UNDISCOVERED",
+   "state 45 Delhi: DISTRICTS_UNDISCOVERED",
+   "state 47 Puducherry: DISTRICTS_UNDISCOVERED",
+   "12506 triple-day(s) NOT_PLANNED"
+  ],
+  "claim": "NO_NATIONWIDE_CLAIM"
+ },
+ "coverage_classes": [
+  "COLLECTED",
+  "VERIFIED_EMPTY",
+  "PENDING",
+  "FAILED",
+  "REVIEW_REQUIRED",
+  "BLOCKED",
+  "NOT_PLANNED",
+  "CONFLICT",
+  "UNRESOLVED_SPELLING",
+  "UNKNOWN",
+  "UNAVAILABLE",
+  "NOT_CHECKED"
+ ],
+ "discovery": {
+  "agency_list_tasks_known": 106,
+  "agency_list_tasks_unknown": "UNKNOWN: agency-list tasks for the districts of 30 state(s) cannot be enumerated until their district lists are discovered",
+  "next_tasks": [
+   "08e780aeafc44b5ea9341226",
+   "1354c342b360975a6575367d",
+   "21c0a90aca7d14a53e22dc47",
+   "23d83b14ffe0b6c5e23075a4",
+   "2569662be6a1cbc2f3fb5344",
+   "2c138b5469adc8b945dc90cc",
+   "2f1b7bb8fb1afe4918bcd1fc",
+   "2f570b0888a58f87bc8effc9",
+   "395381d6ac56a9e1bd2d8300",
+   "3cef0a996558ec85923c383a",
+   "478bbc28888fb13d47161f19",
+   "48cae3829c0278875a7e9a15",
+   "4be215f8848477e667736b58",
+   "5683893e0b121eb918de0513",
+   "6492bc9c25e946796e0a2b87",
+   "6df67fd86d4e8fb1c3d87cb8",
+   "7a73050c31fc3f6bd4a0db1b",
+   "7e4a99a817412fee57ec4c89",
+   "7ee71d8ae57887899517df24",
+   "840c8e63848c2b000a99fa1b",
+   "868256d7016c1f7c4f992caa",
+   "954c6fa4bf66252b841a67b5",
+   "a38ae3c5050d1032fecdb159",
+   "a3cf785d1304d8b32b944c9e",
+   "bc9dec6e5a13345a93021e0d",
+   "ce75a4ffb3a68271d2fa520d",
+   "d6a029118ee8532abb5262d0",
+   "e156bf01cf25e6bae3e8f413",
+   "e51ec5c99e033d174580a344",
+   "fa5d93478ce51d657e798dab",
+   "04aec61df4d2caf81fc49779",
+   "09b3af3a6632f6ca326997ce",
+   "0d4420e225420a005e63229a",
+   "0e2a6b364e0521af3a72fe39",
+   "125579ae01e119bdf3c50dd7",
+   "144f46e09e249c217aec9a67",
+   "193663c29b98e71dacf52b3f",
+   "1ac672653f528405d3ad0439",
+   "1c40d1a4e25584dd1292cb70",
+   "1e185efd6424d60075bef0d9",
+   "1eb719dd84fc629b59a17768",
+   "1fcd435f23cb3fab4e0db1a6",
+   "236bbe65a61f60f6d30b710d",
+   "2376dca454df42a87990490c",
+   "23d5f0ceec6dcb37f45fc49b",
+   "268255db178b72a5e5db59bb",
+   "2713b7605f53f9008bc227c9",
+   "27a2397c1403f5c00a2a44d5",
+   "28d236a324bbc88a2c4eb0ae",
+   "2c33d87653c00211393d1aa9",
+   "2df5f207bca35098c3332ab7",
+   "3417614cffbad873d9da36b8",
+   "347850d09419a3ecfb02656a",
+   "3497c11d57d089461f83c37f",
+   "365b571b24d7c0d94b73bce8",
+   "36cb5a1ec88047acf5cf925b",
+   "3844cc4b429f6940c2507d53",
+   "3e2911b67b33338542ce7854",
+   "407d35e25e443bd885aa8f04",
+   "43b8983a00cac5599b751b59",
+   "43e76f1f1cee538590d7c95a",
+   "446a0c326da86893657e63b1",
+   "49d42626c91d970d8801e8a0",
+   "53aa1d8ce84c972f2487bd73",
+   "53e0b0347756d6eabc8f0529",
+   "5c1e98ee0f43d7f80c2e2a7a",
+   "5d0dffac969e42a344e612cf",
+   "5e75457c7e2ac48a59cdff1b",
+   "5ee200a6af304f7c32310585",
+   "5f32c525791cbfd3bd286b9f",
+   "60fe222a21a8714b07d747b7",
+   "6159def13356517d724a3460",
+   "6d3c187bc6d57634b149916e",
+   "713b981bd90d7d313d4ee312",
+   "726d10a7b6c811844c7b451b",
+   "75a9e22ef5d124859be82286",
+   "784b2d0866df939fb19e0af2",
+   "7ddfc27ccf67d5a1549b7863",
+   "7e68c802866f14eb0f686f31",
+   "7fc4390062f09cb4b00d2580",
+   "80fd0afe9b1e9a70c7b3f0b6",
+   "8396ea675e6d3504da254b0b",
+   "8581213aaa59563c66097ee0",
+   "86c78b419a8386edf07891d7",
+   "8df68fda01882a66f03ee2d7",
+   "8df88b7fabde6807e7bf416b",
+   "8ec04a7fec221998e0452fbd",
+   "90521fd4811657381b73c037",
+   "922401126c982228bad0bbbd",
+   "92f7a5bde7b7cba561e15177",
+   "957172825efc9d48632191ab",
+   "961074cb9ee2838ad4a1af30",
+   "972008eb84c8e21cf80364bf",
+   "997abdaf05fbc8ec2474cd1d",
+   "9a13eb992fa0323dce50bef9",
+   "9e8c0b71dbb0f553bed6f757",
+   "9ef867b53e9cd84bd0c80462",
+   "a2b264b4647d2af6c7aee04e",
+   "a34c8db490024c563da0ee61",
+   "a6d27626d527e1a83bd28823",
+   "ab8b1fc08dda173fde8268a3",
+   "ab98981e184b2aa006de2b2e",
+   "ad095f3b3ac0b0ea11db913b",
+   "b0f86cea794a4cf3522400f7",
+   "b1e65d95db792b836d1149c4",
+   "b3058f58a963656c7ec68796",
+   "b3fe7a22c3ce621ef83cc2a0",
+   "b4230b3d1e02a821211a2c73",
+   "b47a1f45c1045f5c4b3ff188",
+   "b67c68c9f7cdd62c895763eb",
+   "be3d486e8dd32f196ecee8a3",
+   "c08dcba424c7056bda17781f",
+   "c34804d87f53ebe2975a13d7",
+   "c65837814684e9913bd8cc50",
+   "c81a8c05db30139b43ce5d2c",
+   "cc233d3b585d7ca69346c54e",
+   "cd213466e7bcd7d24a85b0a7",
+   "cd5aaa960de6f55ac0838e32",
+   "cdb0861ff4742a6cd2915bc8",
+   "cdd57575e373234947b37cd4",
+   "d28f68754bc9cd7d216f4a50",
+   "d5b3eef628252209246f3ccb",
+   "d8f68fe4651db4f545de2e86",
+   "e00b3bf07c8c6abe46b95e25",
+   "e297dc030f9fb49a8f0b4ae5",
+   "eb5e24c98edd6b9ce030e08c",
+   "ed306668e70a420fc200d034",
+   "efab61337b4928619481af6c",
+   "f0251e58a8c15e588933449b",
+   "f502c05b7c6b8fc79481f858",
+   "fa663d86494ef207190d3326",
+   "fccb396123d42d8b028d47b1",
+   "feefeaf7218ebdfea34fc12f"
+  ],
+  "states_listed": 32,
+  "states_with_district_list_verified": 2,
+  "states_without_district_list": [
+   "01 Andhra Pradesh",
+   "02 Arunachal Pradesh",
+   "03 Assam",
+   "04 Bihar",
+   "05 Goa",
+   "06 Gujarat",
+   "07 Haryana",
+   "08 Himachal Pradesh",
+   "09 Jammu & Kashmir",
+   "10 Karnataka",
+   "11 Kerala",
+   "12 Madhya Pradesh",
+   "13 Maharashtra",
+   "14 Manipur",
+   "15 Meghalaya",
+   "17 Nagaland",
+   "18 Odisha",
+   "19 Punjab",
+   "23 Tripura",
+   "24 Uttar Pradesh",
+   "25 West Bengal",
+   "26 Chhattisgarh",
+   "27 Jharkhand",
+   "28 Uttarakhand",
+   "29 Telangana",
+   "41 Andaman & Nicobar",
+   "42 Chandigarh",
+   "43 Dadra & Nagar Haveli",
+   "45 Delhi",
+   "47 Puducherry"
+  ],
+  "tasks_by_kind_and_status": {
+   "master_agencies": {
+    "NOT_CHECKED": 103,
+    "VERIFIED": 3
+   },
+   "master_districts": {
+    "NOT_CHECKED": 30,
+    "VERIFIED": 2
+   },
+   "master_states": {
+    "VERIFIED": 1
+   }
+  },
+  "tasks_needing_review": []
+ },
+ "districts": [
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "AJMER",
+   "district_id": "108101",
+   "district_ids_sharing_name": "368",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "ALWAR",
+   "district_id": "108102",
+   "district_ids_sharing_name": "369",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BANSWARA",
+   "district_id": "108103",
+   "district_ids_sharing_name": "370",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BARAN",
+   "district_id": "108104",
+   "district_ids_sharing_name": "371",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BARMER",
+   "district_id": "108105",
+   "district_ids_sharing_name": "372",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BHARATPUR",
+   "district_id": "108106",
+   "district_ids_sharing_name": "373",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BHILWARA",
+   "district_id": "108107",
+   "district_ids_sharing_name": "374",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BIKANER",
+   "district_id": "108108",
+   "district_ids_sharing_name": "375",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "BUNDI",
+   "district_id": "108109",
+   "district_ids_sharing_name": "376",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "CHITTORGARH",
+   "district_id": "108110",
+   "district_ids_sharing_name": "377",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "CHURU",
+   "district_id": "108111",
+   "district_ids_sharing_name": "378",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "DAUSA",
+   "district_id": "108112",
+   "district_ids_sharing_name": "379",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "DHOLPUR",
+   "district_id": "108113",
+   "district_ids_sharing_name": "380",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "GANGANAGAR",
+   "district_id": "108114",
+   "district_ids_sharing_name": "382",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "HANUMANGARH",
+   "district_id": "108115",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [
+    "CGWB",
+    "Rajasthan GW"
+   ],
+   "agency_list_status": "VERIFIED",
+   "district": "JAIPUR",
+   "district_id": "108116",
+   "district_ids_sharing_name": "384",
+   "geography": "DISCOVERED",
+   "request_triples": [
+    "Rajasthan|JAIPUR|CGWB",
+    "Rajasthan|JAIPUR|Rajasthan GW"
+   ],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {
+    "NOT_PLANNED": 5021,
+    "VERIFIED_EMPTY": 31
+   }
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "JAISALMER",
+   "district_id": "108117",
+   "district_ids_sharing_name": "385",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "JALORE",
+   "district_id": "108118",
+   "district_ids_sharing_name": "386",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "JHALAWAR",
+   "district_id": "108119",
+   "district_ids_sharing_name": "387",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "JHUNJHUNU",
+   "district_id": "108120",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "JODHPUR",
+   "district_id": "108121",
+   "district_ids_sharing_name": "389",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "KARAULI",
+   "district_id": "108122",
+   "district_ids_sharing_name": "390",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "KOTA",
+   "district_id": "108123",
+   "district_ids_sharing_name": "391",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "NAGAUR",
+   "district_id": "108124",
+   "district_ids_sharing_name": "392",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "PALI",
+   "district_id": "108125",
+   "district_ids_sharing_name": "393",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "RAJSAMAND",
+   "district_id": "108126",
+   "district_ids_sharing_name": "394",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "SAWAI MADHOPUR",
+   "district_id": "108127",
+   "district_ids_sharing_name": "395",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "SIKAR",
+   "district_id": "108128",
+   "district_ids_sharing_name": "396",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "SIROHI",
+   "district_id": "108129",
+   "district_ids_sharing_name": "397",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "TONK",
+   "district_id": "108130",
+   "district_ids_sharing_name": "398",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "UDAIPUR",
+   "district_id": "108131",
+   "district_ids_sharing_name": "399",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "DUNGARPUR",
+   "district_id": "108132",
+   "district_ids_sharing_name": "381",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "PRATAPGARH",
+   "district_id": "108133",
+   "district_ids_sharing_name": "681",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Ajmer",
+   "district_id": "368",
+   "district_ids_sharing_name": "108101",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Alwar",
+   "district_id": "369",
+   "district_ids_sharing_name": "108102",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Banswara",
+   "district_id": "370",
+   "district_ids_sharing_name": "108103",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Baran",
+   "district_id": "371",
+   "district_ids_sharing_name": "108104",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Barmer",
+   "district_id": "372",
+   "district_ids_sharing_name": "108105",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Bharatpur",
+   "district_id": "373",
+   "district_ids_sharing_name": "108106",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Bhilwara",
+   "district_id": "374",
+   "district_ids_sharing_name": "108107",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Bikaner",
+   "district_id": "375",
+   "district_ids_sharing_name": "108108",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Bundi",
+   "district_id": "376",
+   "district_ids_sharing_name": "108109",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Chittorgarh",
+   "district_id": "377",
+   "district_ids_sharing_name": "108110",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Churu",
+   "district_id": "378",
+   "district_ids_sharing_name": "108111",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dausa",
+   "district_id": "379",
+   "district_ids_sharing_name": "108112",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dholpur",
+   "district_id": "380",
+   "district_ids_sharing_name": "108113",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dungarpur",
+   "district_id": "381",
+   "district_ids_sharing_name": "108132",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Ganganagar",
+   "district_id": "382",
+   "district_ids_sharing_name": "108114",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [
+    "CGWB"
+   ],
+   "agency_list_status": "VERIFIED",
+   "district": "Jaipur",
+   "district_id": "384",
+   "district_ids_sharing_name": "108116",
+   "geography": "DISCOVERED",
+   "request_triples": [
+    "Rajasthan|Jaipur|CGWB"
+   ],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {
+    "NOT_PLANNED": 2495,
+    "VERIFIED_EMPTY": 31
+   }
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Jaisalmer",
+   "district_id": "385",
+   "district_ids_sharing_name": "108117",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Jalore",
+   "district_id": "386",
+   "district_ids_sharing_name": "108118",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Jhalawar",
+   "district_id": "387",
+   "district_ids_sharing_name": "108119",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Jhunjhunun",
+   "district_id": "388",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Jodhpur",
+   "district_id": "389",
+   "district_ids_sharing_name": "108121",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Karauli",
+   "district_id": "390",
+   "district_ids_sharing_name": "108122",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Kota",
+   "district_id": "391",
+   "district_ids_sharing_name": "108123",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Nagaur",
+   "district_id": "392",
+   "district_ids_sharing_name": "108124",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Pali",
+   "district_id": "393",
+   "district_ids_sharing_name": "108125",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Rajsamand",
+   "district_id": "394",
+   "district_ids_sharing_name": "108126",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Sawai Madhopur",
+   "district_id": "395",
+   "district_ids_sharing_name": "108127",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Sikar",
+   "district_id": "396",
+   "district_ids_sharing_name": "108128",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Sirohi",
+   "district_id": "397",
+   "district_ids_sharing_name": "108129",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tonk",
+   "district_id": "398",
+   "district_ids_sharing_name": "108130",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Udaipur",
+   "district_id": "399",
+   "district_ids_sharing_name": "108131",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Pratapgarh",
+   "district_id": "681",
+   "district_ids_sharing_name": "108133",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tiruvallur",
+   "district_id": "133101",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Chennai",
+   "district_id": "133102",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Kancheepuram",
+   "district_id": "133103",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Vellore",
+   "district_id": "133104",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dharmapuri",
+   "district_id": "133105",
+   "district_ids_sharing_name": "408",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tiruvannamalai",
+   "district_id": "133106",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Viluppuram",
+   "district_id": "133107",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Salem",
+   "district_id": "133108",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Namakkal",
+   "district_id": "133109",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Erode",
+   "district_id": "133110",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Nilgiris",
+   "district_id": "133111",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [
+    "CGWB",
+    "Tamil Nadu SW GW"
+   ],
+   "agency_list_status": "VERIFIED",
+   "district": "Coimbatore",
+   "district_id": "133112",
+   "district_ids_sharing_name": null,
+   "geography": "DISCOVERED",
+   "request_triples": [
+    "Tamil Nadu|Coimbatore|CGWB",
+    "Tamil Nadu|Coimbatore|Tamil Nadu SW GW"
+   ],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {
+    "COLLECTED": 61,
+    "NOT_PLANNED": 4990,
+    "VERIFIED_EMPTY": 1
+   }
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dindigul",
+   "district_id": "133113",
+   "district_ids_sharing_name": "409",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Karur",
+   "district_id": "133114",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tiruchirappalli",
+   "district_id": "133115",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Perambalur",
+   "district_id": "133116",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Krishnagiri",
+   "district_id": "133117",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Cuddalore",
+   "district_id": "133118",
+   "district_ids_sharing_name": "407",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Nagapattinam",
+   "district_id": "133119",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tiruvarur",
+   "district_id": "133120",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Thanjavur",
+   "district_id": "133121",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Pudukkottai",
+   "district_id": "133122",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Sivaganga",
+   "district_id": "133123",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Madurai",
+   "district_id": "133124",
+   "district_ids_sharing_name": "416",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Theni",
+   "district_id": "133125",
+   "district_ids_sharing_name": "426",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Virudhunagar",
+   "district_id": "133126",
+   "district_ids_sharing_name": "435",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Ramanathapuram",
+   "district_id": "133127",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tuticorin",
+   "district_id": "133128",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tirunelveli",
+   "district_id": "133129",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Kanyakumari",
+   "district_id": "133130",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Tiruppur",
+   "district_id": "133131",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Ariyalur",
+   "district_id": "133132",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Cuddalore",
+   "district_id": "407",
+   "district_ids_sharing_name": "133118",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dharmapuri",
+   "district_id": "408",
+   "district_ids_sharing_name": "133105",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Dindigul",
+   "district_id": "409",
+   "district_ids_sharing_name": "133113",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Madurai",
+   "district_id": "416",
+   "district_ids_sharing_name": "133124",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Theni",
+   "district_id": "426",
+   "district_ids_sharing_name": "133125",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Thiruchirapalli",
+   "district_id": "427",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Thoothukudi (Tuticorin)",
+   "district_id": "432",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Villupuram",
+   "district_id": "434",
+   "district_ids_sharing_name": null,
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  },
+  {
+   "agencies": [],
+   "agency_list_status": "NOT_CHECKED",
+   "district": "Virudhunagar",
+   "district_id": "435",
+   "district_ids_sharing_name": "133126",
+   "geography": "UNKNOWN",
+   "request_triples": [],
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {}
+  }
+ ],
+ "end": "2026-11-30",
+ "legacy_unverified_rows": 0,
+ "planning_version": "level1_groundwater m3-planning 0.3.0 (offline pre-collection development)",
+ "start": "2020-01-01",
+ "states": [
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Andhra Pradesh",
+   "state_code": "01",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Arunachal Pradesh",
+   "state_code": "02",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Assam",
+   "state_code": "03",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Bihar",
+   "state_code": "04",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Goa",
+   "state_code": "05",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Gujarat",
+   "state_code": "06",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Haryana",
+   "state_code": "07",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Himachal Pradesh",
+   "state_code": "08",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Jammu & Kashmir",
+   "state_code": "09",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Karnataka",
+   "state_code": "10",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Kerala",
+   "state_code": "11",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Madhya Pradesh",
+   "state_code": "12",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Maharashtra",
+   "state_code": "13",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Manipur",
+   "state_code": "14",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Meghalaya",
+   "state_code": "15",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Nagaland",
+   "state_code": "17",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Odisha",
+   "state_code": "18",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Punjab",
+   "state_code": "19",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {
+    "NOT_CHECKED": 63,
+    "VERIFIED": 2
+   },
+   "district_list_status": "VERIFIED",
+   "districts_known": 65,
+   "districts_unavailable": 0,
+   "geography": "AGENCIES_PARTIALLY_DISCOVERED",
+   "request_triples": 3,
+   "state": "Rajasthan",
+   "state_code": "20",
+   "triple_days_by_class": {
+    "NOT_PLANNED": 7516,
+    "VERIFIED_EMPTY": 62
+   }
+  },
+  {
+   "agency_lists": {
+    "NOT_CHECKED": 40,
+    "VERIFIED": 1
+   },
+   "district_list_status": "VERIFIED",
+   "districts_known": 41,
+   "districts_unavailable": 0,
+   "geography": "AGENCIES_PARTIALLY_DISCOVERED",
+   "request_triples": 2,
+   "state": "Tamil Nadu",
+   "state_code": "22",
+   "triple_days_by_class": {
+    "COLLECTED": 61,
+    "NOT_PLANNED": 4990,
+    "VERIFIED_EMPTY": 1
+   }
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Tripura",
+   "state_code": "23",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Uttar Pradesh",
+   "state_code": "24",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "West Bengal",
+   "state_code": "25",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Chhattisgarh",
+   "state_code": "26",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Jharkhand",
+   "state_code": "27",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Uttarakhand",
+   "state_code": "28",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Telangana",
+   "state_code": "29",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Andaman & Nicobar",
+   "state_code": "41",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Chandigarh",
+   "state_code": "42",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Dadra & Nagar Haveli",
+   "state_code": "43",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Delhi",
+   "state_code": "45",
+   "triple_days_by_class": {}
+  },
+  {
+   "agency_lists": {},
+   "district_list_status": "NOT_CHECKED",
+   "districts_known": 0,
+   "districts_unavailable": 0,
+   "geography": "DISTRICTS_UNDISCOVERED",
+   "request_triples": 0,
+   "state": "Puducherry",
+   "state_code": "47",
+   "triple_days_by_class": {}
+  }
+ ],
+ "triples": [
+  {
+   "agency": "CGWB",
+   "days_by_class": {
+    "NOT_PLANNED": 2495,
+    "VERIFIED_EMPTY": 31
+   },
+   "district": "JAIPUR",
+   "first_month_with_records": null,
+   "last_month_with_records": null,
+   "months": [
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2020-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2021-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2022-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2023-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "VERIFIED_EMPTY": 31
+     },
+     "month": "2024-01",
+     "provisional_days": 0,
+     "status": "VERIFIED_EMPTY"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2024-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2025-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2026-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    }
+   ],
+   "months_by_status": {
+    "NOT_PLANNED": 82,
+    "VERIFIED_EMPTY": 1
+   },
+   "provisional_days": 0,
+   "source_district_ids": [
+    "108116"
+   ],
+   "state": "Rajasthan"
+  },
+  {
+   "agency": "Rajasthan GW",
+   "days_by_class": {
+    "NOT_PLANNED": 2526
+   },
+   "district": "JAIPUR",
+   "first_month_with_records": null,
+   "last_month_with_records": null,
+   "months": [
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2020-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2021-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2022-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2023-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2024-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2025-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2026-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    }
+   ],
+   "months_by_status": {
+    "NOT_PLANNED": 83
+   },
+   "provisional_days": 0,
+   "source_district_ids": [
+    "108116"
+   ],
+   "state": "Rajasthan"
+  },
+  {
+   "agency": "CGWB",
+   "days_by_class": {
+    "NOT_PLANNED": 2495,
+    "VERIFIED_EMPTY": 31
+   },
+   "district": "Jaipur",
+   "first_month_with_records": null,
+   "last_month_with_records": null,
+   "months": [
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2020-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2021-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2022-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2023-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "VERIFIED_EMPTY": 31
+     },
+     "month": "2024-01",
+     "provisional_days": 0,
+     "status": "VERIFIED_EMPTY"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2024-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2025-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2026-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    }
+   ],
+   "months_by_status": {
+    "NOT_PLANNED": 82,
+    "VERIFIED_EMPTY": 1
+   },
+   "provisional_days": 0,
+   "source_district_ids": [
+    "384"
+   ],
+   "state": "Rajasthan"
+  },
+  {
+   "agency": "CGWB",
+   "days_by_class": {
+    "COLLECTED": 60,
+    "NOT_PLANNED": 2465,
+    "VERIFIED_EMPTY": 1
+   },
+   "district": "Coimbatore",
+   "first_month_with_records": "2024-01",
+   "last_month_with_records": "2024-02",
+   "months": [
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 30,
+      "VERIFIED_EMPTY": 1
+     },
+     "month": "2020-01",
+     "provisional_days": 0,
+     "status": "MIXED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2020-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2021-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2022-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2023-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "COLLECTED": 31
+     },
+     "month": "2024-01",
+     "provisional_days": 0,
+     "status": "COLLECTED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "COLLECTED": 29
+     },
+     "month": "2024-02",
+     "provisional_days": 0,
+     "status": "COLLECTED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2025-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2026-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    }
+   ],
+   "months_by_status": {
+    "COLLECTED": 2,
+    "MIXED": 1,
+    "NOT_PLANNED": 80
+   },
+   "provisional_days": 0,
+   "source_district_ids": [
+    "133112"
+   ],
+   "state": "Tamil Nadu"
+  },
+  {
+   "agency": "Tamil Nadu SW GW",
+   "days_by_class": {
+    "COLLECTED": 1,
+    "NOT_PLANNED": 2525
+   },
+   "district": "Coimbatore",
+   "first_month_with_records": "2024-01",
+   "last_month_with_records": "2024-01",
+   "months": [
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2020-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2020-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2020-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2021-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2021-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2021-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2022-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2022-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2022-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2023-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2023-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2023-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "COLLECTED": 1,
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-01",
+     "provisional_days": 0,
+     "status": "MIXED"
+    },
+    {
+     "days": 29,
+     "days_by_class": {
+      "NOT_PLANNED": 29
+     },
+     "month": "2024-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2024-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2024-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2025-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2025-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2025-12",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-01",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 28,
+     "days_by_class": {
+      "NOT_PLANNED": 28
+     },
+     "month": "2026-02",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-03",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-04",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-05",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-06",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-07",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-08",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-09",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 31,
+     "days_by_class": {
+      "NOT_PLANNED": 31
+     },
+     "month": "2026-10",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    },
+    {
+     "days": 30,
+     "days_by_class": {
+      "NOT_PLANNED": 30
+     },
+     "month": "2026-11",
+     "provisional_days": 0,
+     "status": "NOT_PLANNED"
+    }
+   ],
+   "months_by_status": {
+    "MIXED": 1,
+    "NOT_PLANNED": 82
+   },
+   "provisional_days": 0,
+   "source_district_ids": [
+    "133112"
+   ],
+   "state": "Tamil Nadu"
+  }
+ ],
+ "unresolved_spellings": []
+}

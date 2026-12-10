@@ -1,6 +1,6 @@
 # AquaViz Model 3 — Groundwater Status Classification
 
-> **Production-grade, leakage-controlled H12 (12-month-ahead) environmental ML pipeline predicting official Indian groundwater stress categories from multi-source hydrological time series.**
+> **Leakage-controlled H12 (12-month-ahead) research pipeline for predicting official Indian groundwater stress categories from multi-source hydrological time series. Pilot stage: data collected and curated; no model trained yet (see §7).**
 
 AquaViz Model 3 forecasts the official Central Ground Water Board (CGWB) / Ground Water Estimation Committee (GEC) groundwater stress category of Indian administrative assessment units **one year ahead** ($T$ predicted at cutoff $C(T) = \text{31 March } T-1$) using strictly causal environmental observations—without using official extraction-stage values as predictors.
 
@@ -165,11 +165,31 @@ python -m unittest discover -s offline_followup/tests -t . -v
 
 # 4. Run Step 4 station QA & feasibility dry-run (read-only on all inputs)
 python -B -m offline_followup.step4_h12_dataset qa
+
+# 5. Level 1: re-validate a checkpoint backup, and re-verify the Rajasthan rainfall export (both read-only)
+python -B tools\level1_backup_checkpoints.py --verify data_backup\<timestamp>
+python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 ```
 
 ---
 
 ## 7. Project Status & Multi-Agent Governance
+
+### Where the project stands (2026-12-10, after Level 1)
+- **Data has been collected.** India-WRIS, 1 January 2020 to late 2026, five states (Madhya Pradesh, Odisha,
+  Rajasthan, Tamil Nadu, Kerala): **29,209,952 groundwater readings**, **57,565,887 rainfall records** and 319,173
+  evapotranspiration records (about 87 million in all), from about 186,000 API requests. Collection is finished;
+  documented gaps remain (551 groundwater windows, 55 rainfall windows outside the pilot).
+- **Collection is closed.** The interrupted groundwater gap retry (run 477) is recorded ABANDONED by operator
+  decision; no further collection is authorized.
+- **Backed up.** Every SQLite checkpoint has a validated online backup in `data_backup/<timestamp>/`
+  (git-ignored). It is on the same physical disk and must also be copied to another drive or cloud storage.
+- **Labels and geography** (Step 2) and **environmental QA** (Step 3) passed independent review with conditions.
+- **H12 dataset** (Step 4): builder implemented; operator approvals recorded on 2026-12-10; the feature table
+  has not been built yet, and Step 4 still needs independent verification.
+- **No model has been trained.** No performance figure exists for this project.
+- Details: [`docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md`](docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md) and
+  [`docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md`](docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md).
 
 ### Milestone Register (`MILESTONES.md`)
 | Milestone | Status | Notes |
@@ -177,13 +197,20 @@ python -B -m offline_followup.step4_h12_dataset qa
 | **M0** — Project Foundation | `REVIEW PENDING` | Workspace, `.venv`, `AGENTS.md`/`CLAUDE.md`, `verify_m0.py` |
 | **M1** — Existing Code & Data Reuse | `COMPLETED` | Read-only audit of legacy holdings (`verify_m1.py` PASS) |
 | **M2** — Groundwater Collector Development | `COMPLETED` | Resumable checkpointed collector |
-| **M3** — Nationwide Groundwater Collection | `IN PROGRESS` | `28,207,703` reconciled 5-state export (`CONDITIONAL PASS`) |
-| **M4–M12** — RF, ET, Labels, Geo, Features, Modeling | `NOT STARTED` | Active execution tracked under the 5-step H12 roadmap (`ADR-0017`) |
+| **M3** — Nationwide Groundwater Collection | `IN PROGRESS` | Queues finished; `28,207,703`-row reconciled 5-state export; run 477 ABANDONED; 4,154 windows still pending |
+| **M4** — Nationwide Rainfall Collection | `REVIEW PENDING` | Finished 2026-12-10; offline re-export verified against the checkpoint |
+| **M5** — Nationwide Evapotranspiration Collection | `REVIEW PENDING` | Finished; ET meaning unverified, disabled for the pilot |
+| **M6** — Official GEC Label Collection | `REVIEW PENDING` | Step 2 v2 labels; independent review CONDITIONAL PASS |
+| **M7** — Geographic & Assessment-Unit Matching | `REVIEW PENDING` | 2017 BLOCK polygons, strict point-in-polygon (S4-D2) |
+| **M8** — Cleaning & Feature Engineering | `IN PROGRESS` | Step 3 QA done; Step 4 H12 builder approved, not yet built |
+| **M9–M12** — Training, Improvement, Validation, Packaging | `NOT STARTED` | Training not authorized |
+
+REVIEW PENDING means implemented and awaiting independent verification plus the user's authorization.
 
 ### Governance Rules ([AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) / [DATA_POLICY.md](DATA_POLICY.md))
 - **Independent Verification ([ADR-0013](docs/decisions/ADR-0013-claude-code-verification-workflow.md)):** Every implementation session hands off to a separate, fresh read-only verification session before operator approval.
-- **Immutability:** `data/raw/` and `data/checkpoints/*.sqlite` are never manually edited or overwritten.
+- **Immutability:** `data/raw/` and `data/checkpoints/*.sqlite` are never manually edited or overwritten. The one
+  recorded exception is the operator-authorized Level 1 change of `runs.run_id = 477` to `ABANDONED` in
+  `groundwater.sqlite` (one row; backed up first; see `docs/handoffs/LEVEL1_RUN_477_ABANDONED.md`).
 - **Read-Only Legacy Paths:** `E:\Aqua`, `E:\MODEL`, `E:\classification model`, `D:\AquaViz_*`, and `D:\ML_data` are strictly read-only.
 - **No Secrets in Git:** `.env`, credentials, tokens, `*.sqlite`, and large data/model binaries are excluded by [.gitignore](.gitignore).
-#   M L  
- 

@@ -646,68 +646,96 @@ def compare_with_v3(inp: Inputs, elig: dict) -> dict:
 
 
 # --------------------------------------------------------------------------------------------- rainfall stream (C4)
+class RainfallDuplicateConflict(ValueError):
+    """The v3 daily partitions hold more than one row for a (state, agency, station, rain_day)."""
+
+
 def stream_rain(inp: Inputs, collect_values: bool = False) -> dict:
-    """Tier A / Tier B accepted days per station and H12 window from the hash-verified v3 daily partitions."""
+    """Tier A / Tier B accepted days per station and H12 window from the hash-verified v3 daily partitions.
+
+    Duplicate station rain-days (Level 1 defect 2): v3 publishes one row per station rain-day; every conflicting
+    sub-daily or dual-report day is excluded upstream with all of its values in
+    rainfall_daily_exclusion_manifest.csv.gz. A second row for the same station rain-day therefore means the input
+    is not the verified v3 release. Neither value is chosen: both rows (value, tier, file) are recorded and the run
+    stops with RainfallDuplicateConflict, whether the two values agree or conflict."""
     windows = {t: v3.h12_window(t) for t in TARGET_YEARS}
     st = {}
     seen_days = set()
+    duplicate_keys = set()
     checks = Counter()
     vals = {} if collect_values else None
     root = inp.p(inp.mps_v3)
-    for sdir in sorted(root.glob("state=*")):
-        state = sdir.name.split("=", 1)[1].replace("_", " ")
-        if state not in inp.pilot_states:
-            continue
-        for p in sorted(sdir.rglob("mps_daily_*.csv.gz")):
-            with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
-                for r in csv.DictReader(f):
-                    key = (r["state"], r["agency"], r["station_code"])
-                    dk = key + (r["rain_day"],)
-                    if dk in seen_days:
-                        checks["DUPLICATE_STATION_RAIN_DAY"] += 1
-                        continue
-                    seen_days.add(dk)
-                    tier = r["aggregation_tier"]
-                    checks[f"rows_tier_{tier}"] += 1
-                    if r["acquisition_mode"] != "Manual":
-                        checks["NON_MANUAL_ROW"] += 1
-                        continue
-                    if (tier == "A") != (r["primary_eligible"] == "True"):
-                        checks["TIER_PRIMARY_FLAG_INCONSISTENT"] += 1
-                        continue
-                    if r["period_end_inclusive"] != f"{r['rain_day']}T08:30:00":
-                        checks["RAIN_DAY_PERIOD_INCONSISTENT"] += 1
-                        continue
-                    try:
-                        mm = float(r["daily_mm"])
-                    except ValueError:
-                        checks["NONNUMERIC_DAILY_MM"] += 1
-                        continue
-                    if mm < 0 or not math.isfinite(mm):
-                        checks["NEGATIVE_OR_NONFINITE_MM"] += 1
-                        continue
-                    if (r["verified_zero"] == "True") != (tier == "A" and mm == 0.0):
-                        checks["VERIFIED_ZERO_INCONSISTENT"] += 1
-                    if tier == "A" and mm == 0.0:
-                        checks["explicit_verified_zero_tier_A_days"] += 1
-                    s = st.get(key)
-                    if s is None:
-                        s = st[key] = {"coords": Counter(), "A": Counter(), "AB": Counter(), "first_ref": "",
-                                       "query_district": ""}
-                    s["coords"][(r["latitude"], r["longitude"])] += 1
-                    if not s["first_ref"]:
-                        s["first_ref"] = r["source_refs"].split(";")[0]
-                        parts = s["first_ref"].split("/")
-                        s["query_district"] = parts[2] if len(parts) > 2 else ""
-                    d = date.fromisoformat(r["rain_day"])
-                    for t, (ws, we) in windows.items():
-                        if ws <= d <= we:
-                            s["AB"][t] += 1
-                            if tier == "A":
-                                s["A"][t] += 1
-                                if collect_values:
-                                    vals.setdefault(key + (t,), []).append((d, mm))
+    files = [p for sdir in sorted(root.glob("state=*"))
+             if sdir.name.split("=", 1)[1].replace("_", " ") in inp.pilot_states
+             for p in sorted(sdir.rglob("mps_daily_*.csv.gz"))]
+    for p in files:
+        with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                key = (r["state"], r["agency"], r["station_code"])
+                dk = key + (r["rain_day"],)
+                if dk in seen_days:
+                    checks["DUPLICATE_STATION_RAIN_DAY"] += 1
+                    duplicate_keys.add(dk)
+                    continue
+                seen_days.add(dk)
+                tier = r["aggregation_tier"]
+                checks[f"rows_tier_{tier}"] += 1
+                if r["acquisition_mode"] != "Manual":
+                    checks["NON_MANUAL_ROW"] += 1
+                    continue
+                if (tier == "A") != (r["primary_eligible"] == "True"):
+                    checks["TIER_PRIMARY_FLAG_INCONSISTENT"] += 1
+                    continue
+                if r["period_end_inclusive"] != f"{r['rain_day']}T08:30:00":
+                    checks["RAIN_DAY_PERIOD_INCONSISTENT"] += 1
+                    continue
+                try:
+                    mm = float(r["daily_mm"])
+                except ValueError:
+                    checks["NONNUMERIC_DAILY_MM"] += 1
+                    continue
+                if mm < 0 or not math.isfinite(mm):
+                    checks["NEGATIVE_OR_NONFINITE_MM"] += 1
+                    continue
+                if (r["verified_zero"] == "True") != (tier == "A" and mm == 0.0):
+                    checks["VERIFIED_ZERO_INCONSISTENT"] += 1
+                if tier == "A" and mm == 0.0:
+                    checks["explicit_verified_zero_tier_A_days"] += 1
+                s = st.get(key)
+                if s is None:
+                    s = st[key] = {"coords": Counter(), "A": Counter(), "AB": Counter(), "first_ref": "",
+                                   "query_district": ""}
+                s["coords"][(r["latitude"], r["longitude"])] += 1
+                if not s["first_ref"]:
+                    s["first_ref"] = r["source_refs"].split(";")[0]
+                    parts = s["first_ref"].split("/")
+                    s["query_district"] = parts[2] if len(parts) > 2 else ""
+                d = date.fromisoformat(r["rain_day"])
+                for t, (ws, we) in windows.items():
+                    if ws <= d <= we:
+                        s["AB"][t] += 1
+                        if tier == "A":
+                            s["A"][t] += 1
+                            if collect_values:
+                                vals.setdefault(key + (t,), []).append((d, mm))
+    if duplicate_keys:
+        raise RainfallDuplicateConflict(rain_duplicate_report(files, duplicate_keys))
     return {"stations": st, "checks": checks, "vals": vals}
+
+
+def rain_duplicate_report(files: list[Path], duplicate_keys: set) -> str:
+    """Second pass, only when duplicates exist: every row of each duplicated station rain-day, with its file."""
+    rows: dict[tuple, list[tuple[str, str, str]]] = {}
+    for p in files:
+        with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                dk = (r["state"], r["agency"], r["station_code"], r["rain_day"])
+                if dk in duplicate_keys:
+                    rows.setdefault(dk, []).append((r["daily_mm"], r["aggregation_tier"], p.name))
+    conflicts = {k: v for k, v in rows.items() if len({x[0] for x in v}) > 1}
+    detail = [{"key": k, "rows": v, "value_conflict": k in conflicts} for k, v in sorted(rows.items())[:20]]
+    return (f"{len(rows)} station rain-day(s) occur more than once in the v3 daily partitions "
+            f"({len(conflicts)} with conflicting values). Every row is listed; none is chosen or used: {detail}")
 
 
 def compare_rain_with_missing_day_manifest(inp: Inputs, rs: dict) -> dict:

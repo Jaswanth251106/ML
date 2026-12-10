@@ -359,13 +359,27 @@ class ApprovalGateTests(unittest.TestCase):
         dec["decisions"]["V3-D1"]["approved_by"] = ""
         self.assertTrue(any("V3-D1" in p for p in s4.check_approvals(dec)))
 
-    def test_live_decision_file_is_pending_and_blocks_the_build(self):
+    def test_live_decision_file_records_the_level1_operator_approvals(self):
+        # Level 1 (2026-12-10): the operator approved the mandatory decisions plus V3-D4 and S4-D4; V3-D2, S4-D1 and
+        # V3-D8 were not decided. Read only. Was test_live_decision_file_is_pending_and_blocks_the_build (Step 4).
         p = Path(__file__).resolve().parents[2] / "config" / "step4_h12_operator_decisions.json"
         dec = json.loads(p.read_text(encoding="utf-8"))
-        self.assertTrue(s4.check_approvals(dec))          # read only; nothing is approved by the implementation
+        self.assertEqual(s4.check_approvals(dec), [])
+        self.assertEqual(dec["approval_record"]["approved_by"], "Jaswanth (operator)")
         for k in s4.MANDATORY_FOR_BUILD:
-            self.assertTrue(dec["decisions"][k]["mandatory_for_build"])
-            self.assertIn(s4.IMPLEMENTED_OPTIONS[k], dec["decisions"][k]["options"])
+            rec = dec["decisions"][k]
+            self.assertTrue(rec["mandatory_for_build"])
+            self.assertEqual(rec["approved_option"], s4.IMPLEMENTED_OPTIONS[k])
+            self.assertEqual(rec["approved_option"], rec["recommended_option"])
+            self.assertEqual(rec["approved_by"], "Jaswanth (operator)")
+            self.assertTrue(rec["approved_on"].endswith("+05:30"))
+        self.assertEqual(dec["decisions"]["V3-D4"]["approved_option"], "GE4_PRIMARY_PLUS_SEPARATE_GE2_MANUAL_VARIANT")
+        self.assertEqual(dec["decisions"]["S4-D4"]["approved_option"], "AUTHORIZE_SEPARATE_GWL_ONLY_SENSITIVITY")
+        for k in ("V3-D2", "S4-D1", "V3-D8"):
+            self.assertEqual(dec["decisions"][k]["status"], "PENDING")
+        broken = json.loads(json.dumps(dec))
+        broken["decisions"]["V3-D3"]["status"] = "PENDING"
+        self.assertTrue(any("V3-D3" in x for x in s4.check_approvals(broken)))
 
 
 class FixtureEndToEndTests(unittest.TestCase):

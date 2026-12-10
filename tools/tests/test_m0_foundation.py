@@ -152,9 +152,10 @@ class MilestoneTests(unittest.TestCase):
 
     def test_milestones_md_mismatch_detected(self):
         text = (ROOT / "MILESTONES.md").read_text(encoding="utf-8")
-        # 2026-12-03: M3 is IN PROGRESS; the tampered row is M4, which is still NOT STARTED
-        tampered = text.replace("| M4 | Nationwide Rainfall Collection | NOT STARTED |",
-                                "| M4 | Nationwide Rainfall Collection | COMPLETED |")
+        # 2026-12-03: M3 is IN PROGRESS; the tampered row was M4, then NOT STARTED.
+        # 2026-12-10 (Level 1): M4-M8 have progressed; the tampered row is M9, which is still NOT STARTED
+        tampered = text.replace("| M9 | Baseline Classification Training | NOT STARTED |",
+                                "| M9 | Baseline Classification Training | COMPLETED |")
         self.assertNotEqual(tampered, text)
         self.assertNotEqual(v.compare_milestone_docs(tampered, load_config()["milestones"]), [])
 

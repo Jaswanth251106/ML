@@ -42,6 +42,10 @@ secrets*.json
 !/data/**/README.md
 !/data/**/*.schema.json
 
+# Validated checkpoint backups (Level 1; tools/level1_backup_checkpoints.py). Never in Git;
+# copy them to another physical drive or cloud storage instead.
+/data_backup/
+
 # Manually downloaded portal files (raw data, not for Git)
 /Manual/
 

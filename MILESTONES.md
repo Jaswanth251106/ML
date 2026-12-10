@@ -11,17 +11,27 @@ Default roles (ADR-0013, from 2026-12-03): a **Claude Code implementation sessio
 **separate Claude Code verification session** verifies with evidence, and the **user** authorizes
 COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Codex are historical.
 
+**Status update, 2026-12-10 (Level 1 "Secure and Unblock", operator-authorized):** the table now reflects the real
+state of the work. Collection (M3–M5) ran to the end of its authorized queues between 3 and 10 December; the label,
+geography and environmental-QA work (M6–M8) has run since 10 December under the five-step H12 roadmap of
+ADR-0017 (Steps 1–3 independently verified with CONDITIONAL PASS; Step 4 implemented, verification pending).
+REVIEW PENDING means: implemented, awaiting independent verification and the user's final authorization. No
+milestone was set COMPLETED by an implementation session. No model has been trained (M9–M12 NOT STARTED).
+Evidence: `docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md`, `docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md`.
+`config/project.json` field `collection_status` still reads NOT STARTED because `tools/verify_m0.py` enforces that
+M0-era invariant; correcting it needs a verifier change and an ADR (open item in the Level 1 handoff).
+
 | ID | Milestone | Status |
 |---|---|---|
 | M0 | Project Foundation | REVIEW PENDING |
 | M1 | Existing Code and Data Reuse | COMPLETED |
 | M2 | Groundwater Collector Development | COMPLETED |
 | M3 | Nationwide Groundwater Collection | IN PROGRESS |
-| M4 | Nationwide Rainfall Collection | NOT STARTED |
-| M5 | Nationwide Evapotranspiration Collection | NOT STARTED |
-| M6 | Official GEC Label Collection | NOT STARTED |
-| M7 | Geographic and Assessment-Unit Matching | NOT STARTED |
-| M8 | Cleaning and Feature Engineering | NOT STARTED |
+| M4 | Nationwide Rainfall Collection | REVIEW PENDING |
+| M5 | Nationwide Evapotranspiration Collection | REVIEW PENDING |
+| M6 | Official GEC Label Collection | REVIEW PENDING |
+| M7 | Geographic and Assessment-Unit Matching | REVIEW PENDING |
+| M8 | Cleaning and Feature Engineering | IN PROGRESS |
 | M9 | Baseline Classification Training | NOT STARTED |
 | M10 | Model Improvement | NOT STARTED |
 | M11 | Independent Model Validation | NOT STARTED |
@@ -296,6 +306,17 @@ COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Co
 - **Acceptance criteria:** Every planned window is either completed or recorded as failed
   with a reason. Checksums verify. The coverage audit is reproducible.
 - **Status:** IN PROGRESS
+- **Level 1 status update (2026-12-10):** collection ran to the end of its authorized queues (81,745
+  requests, 3–10 Dec): 29,209,952 verified readings in five states (MP, OD, RJ, TN, Kerala); reconciled export
+  `reconciled_five_state_v1_20261209_v1` = 28,207,703 rows, 627 RJ conflict rows quarantined. The interrupted gap
+  retry **run 477 is recorded ABANDONED** (operator decision V3-D7 Option C; `docs/handoffs/LEVEL1_RUN_477_ABANDONED.md`);
+  it will not be resumed. 551 gap windows stay open and documented (`data/audit/collection_gaps_20261210.csv`;
+  498 in the pilot states). Checkpoint backed up and validated (`data_backup/20261210T213657+0530/`). M3 stays
+  **IN PROGRESS**, not REVIEW PENDING: its acceptance criterion ("every planned window is either completed or
+  recorded as failed with a reason") is not met while 3,598 windows are PENDING and 556 RETRY_PENDING in the
+  checkpoint. Closing them needs an operator decision (record them as not collected, or authorize new collection);
+  Level 1 authorizes neither. The collection-week changes still await independent verification. The historical
+  blocker list below predates collection and is kept as record.
 - **Started (2026-12-03):** the user authorized M3 to start for **Phase A only** (India-WRIS state list
   and the district lists of the 32 listed states), under authorization `M3-A-0001` (rev2: cap 37
   including retries, 20 per run), with the disk-preflight approval reference `PREFLIGHT-M3A-20261203-01`.
@@ -462,7 +483,13 @@ COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Co
   User authorization.
 - **Expected outputs:** Raw rainfall data, checkpoint, coverage audit.
 - **Acceptance criteria:** As for M3, plus documented units and aggregation interval.
-- **Status:** NOT STARTED
+- **Status:** REVIEW PENDING
+- **Level 1 status update (2026-12-10):** collection finished 2026-12-10 09:15 (103,970 requests):
+  57,565,887 records in five states. The export cut off at 09:52 was rerun offline in Step 3 v2
+  (`data/processed/rainfall/export_v2_20261210/`, rows equal to the checkpoint); Level 1 re-verified the Rajasthan
+  files (17,258,005 rows = checkpoint). 55 REVIEW_REQUIRED windows (TN 50, Kerala 5; outside the pilot) are not
+  retried (S3-D8). Units mm; MPS daily-total semantics PROVISIONAL (Step 3 v3). Checkpoint (incl. its WAL) backed
+  up and validated. Awaiting independent verification and the user's authorization.
 - **Known blockers:** Rainfall source not yet verified.
 
 ## M5 — Nationwide Evapotranspiration Collection
@@ -476,7 +503,10 @@ COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Co
   definition note.
 - **Acceptance criteria:** As for M3, plus a verified ET definition (actual or reference) and
   units.
-- **Status:** NOT STARTED
+- **Status:** REVIEW PENDING
+- **Level 1 status update (2026-12-10):** collection finished (319,173 records, about 165 districts, ending
+  2025-06-30). The physical meaning of the series (actual vs reference ET) is still unverified, so ET stays
+  **disabled** for the H12 pilot (ADR-0017). Awaiting independent verification and the user's authorization.
 - **Known blockers:** ET units are not stated by the source; they need verification.
 
 ## M6 — Official GEC Label Collection
@@ -489,7 +519,11 @@ COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Co
   validation audit.
 - **Acceptance criteria:** Every label traces to an official source. Category counts
   reconcile with published state totals where available.
-- **Status:** NOT STARTED
+- **Status:** REVIEW PENDING
+- **Level 1 status update (2026-12-10):** official labels collected and curated (Step 2 v2,
+  `data/processed/groundwater_labels/step2_v2_20261210/`): 8,870 official rows for five states 2022–2025; 2,183
+  label- and geography-eligible certified BLOCK rows in the pilot (MP 994, OD 836, RJ 353). Independent review:
+  CONDITIONAL PASS (RJ 2023 and MP 2025 conflicts stay excluded). Awaiting the user's authorization.
 - **Known blockers:** Official source formats (PDF or portal) vary by state and year.
 
 ## M7 — Geographic and Assessment-Unit Matching
@@ -503,7 +537,12 @@ COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Co
   audit.
 - **Acceptance criteria:** Match rules are documented. Unmatched units and stations are
   reported, not guessed.
-- **Status:** NOT STARTED
+- **Status:** REVIEW PENDING
+- **Level 1 status update (2026-12-10):** BLOCK identity matched to the 2017 Bharat Maps polygons (Step 2),
+  station-to-BLOCK assignment by strict point-in-polygon with coordinate QA (Step 4; operator decision S4-D2
+  approved 2026-12-10). The 2017 boundary-vintage limitation travels with every result. Tamil Nadu has no certified
+  polygons. Prerequisite deviation: started under ADR-0017 before M3–M6 were COMPLETED, by user authorization.
+  Awaiting independent verification and the user's authorization.
 - **Known blockers:** Boundary data for all unit types is not yet identified.
 
 ## M8 — Cleaning and Feature Engineering
@@ -516,7 +555,12 @@ COMPLETED. OpenAI Codex is no longer in the workflow; entries below that name Co
   audit.
 - **Acceptance criteria:** No target-defining variables among the features. Temporal cutoffs
   are respected. Transformations are documented.
-- **Status:** NOT STARTED
+- **Status:** IN PROGRESS
+- **Level 1 status update (2026-12-10):** environmental QA done (Step 3 v1–v3; CONDITIONAL PASS). The H12
+  builder (`offline_followup/step4_h12_dataset.py`) is implemented and its dry run reports 233 joint GWL+RF
+  BLOCK-years; Step 4 independent verification is still pending. The operator recorded the build approvals on
+  2026-12-10 (`config/step4_h12_operator_decisions.json`), so the approval gate no longer refuses; the feature
+  table itself has not been built (Level 2). The four Step 3 defects are closed with regression tests (Level 1).
 - **Known blockers:** Depends on M7.
 
 ## M9 — Baseline Classification Training

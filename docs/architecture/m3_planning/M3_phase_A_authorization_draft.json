@@ -1,0 +1,112 @@
+{
+ "draft_record": {
+  "authorization_id": "M3-A-0001",
+  "authorized_by": "",
+  "authorized_date": "",
+  "checkpoint": "data/checkpoints/groundwater.sqlite",
+  "endpoints": [
+   "master_districts",
+   "master_states"
+  ],
+  "max_requests": 37,
+  "per_run_limit": 20,
+  "phase": "A",
+  "record_sha256": "1d6720026d802c1f1946d160f32fcb7e7ea230f12fed84dfbd4e538e8652a925",
+  "scope": {
+   "task_ids": [
+    "08e780aeafc44b5ea9341226",
+    "1354c342b360975a6575367d",
+    "1705e9f5a8224ad05bfa7f85",
+    "21b9c85274625bb184c3981e",
+    "21c0a90aca7d14a53e22dc47",
+    "23d83b14ffe0b6c5e23075a4",
+    "2569662be6a1cbc2f3fb5344",
+    "2c138b5469adc8b945dc90cc",
+    "2f1b7bb8fb1afe4918bcd1fc",
+    "2f570b0888a58f87bc8effc9",
+    "395381d6ac56a9e1bd2d8300",
+    "3cef0a996558ec85923c383a",
+    "478bbc28888fb13d47161f19",
+    "48cae3829c0278875a7e9a15",
+    "4be215f8848477e667736b58",
+    "5683893e0b121eb918de0513",
+    "6492bc9c25e946796e0a2b87",
+    "6df67fd86d4e8fb1c3d87cb8",
+    "6f36090063c9286d8ddce2e4",
+    "7a73050c31fc3f6bd4a0db1b",
+    "7e4a99a817412fee57ec4c89",
+    "7ee71d8ae57887899517df24",
+    "840c8e63848c2b000a99fa1b",
+    "868256d7016c1f7c4f992caa",
+    "954c6fa4bf66252b841a67b5",
+    "a38ae3c5050d1032fecdb159",
+    "a3cf785d1304d8b32b944c9e",
+    "bc9dec6e5a13345a93021e0d",
+    "ce75a4ffb3a68271d2fa520d",
+    "d6a029118ee8532abb5262d0",
+    "e156bf01cf25e6bae3e8f413",
+    "e51ec5c99e033d174580a344",
+    "fa5d93478ce51d657e798dab"
+   ]
+  },
+  "status": "DRAFT"
+ },
+ "generated_for": "2026-12-02",
+ "purpose": "DRAFT ONLY - not an authorization. Phase A (state list + district lists) of M3 discovery. Activation is the user's decision (status ACTIVE, authorized_by, authorized_date, re-hash, and the record appended to config/m3_authorizations.json). The gate also stays blocked until the M2 integration is complete.",
+ "recomputed": {
+  "brief_figure": {
+   "cap": 35,
+   "planned": 31,
+   "retries": 4
+  },
+  "brief_figure_reproduced_from_sample_registry": {
+   "base_requests": 31,
+   "cap": 35,
+   "district_lists": 30,
+   "retry_allowance": 4,
+   "state_list": 1
+  },
+  "cap_new_checkpoint": 37,
+  "planned_new_checkpoint": 33,
+  "retry_allowance": 4,
+  "why_different": "31 = 1 state list + 30 district lists assumes the Tamil Nadu (22) and Rajasthan (20) district lists are already verified. They are verified only in the M2 sample checkpoint. The M3 collection checkpoint is new and its registry must rest on evidence archived with its own ledger, so all 32 district lists are requested there: 1 + 32 = 33 planned, retry allowance max(3, ceil(3.3)) = 4, cap 37."
+ },
+ "source_state_list": {
+  "checkpoint": "data/checkpoints/groundwater_m2_sample.sqlite (read-only)",
+  "sha256": "ed1730a8c11173140b4a0d5fdeabbd6573afdd8880927cfbd0fc99ed1e175ae7",
+  "states": [
+   "01 Andhra Pradesh",
+   "02 Arunachal Pradesh",
+   "03 Assam",
+   "04 Bihar",
+   "05 Goa",
+   "06 Gujarat",
+   "07 Haryana",
+   "08 Himachal Pradesh",
+   "09 Jammu & Kashmir",
+   "10 Karnataka",
+   "11 Kerala",
+   "12 Madhya Pradesh",
+   "13 Maharashtra",
+   "14 Manipur",
+   "15 Meghalaya",
+   "17 Nagaland",
+   "18 Odisha",
+   "19 Punjab",
+   "20 Rajasthan",
+   "22 Tamil Nadu",
+   "23 Tripura",
+   "24 Uttar Pradesh",
+   "25 West Bengal",
+   "26 Chhattisgarh",
+   "27 Jharkhand",
+   "28 Uttarakhand",
+   "29 Telangana",
+   "41 Andaman & Nicobar",
+   "42 Chandigarh",
+   "43 Dadra & Nagar Haveli",
+   "45 Delhi",
+   "47 Puducherry"
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "draft_record": {
+  "authorization_id": "M3-D-HIST-0001",
+  "authorized_by": "",
+  "authorized_date": "",
+  "checkpoint": "data/checkpoints/groundwater.sqlite",
+  "endpoints": [
+   "data"
+  ],
+  "max_requests": 2400,
+  "per_run_limit": 200,
+  "phase": "D",
+  "record_sha256": "2acd1da6166dfcd609bec37e6ecac54409ff3c45cfcbf1ecaab8246be151121a",
+  "scope": {
+   "manifest": {
+    "district_ids": [
+     "108116",
+     "121103",
+     "123151",
+     "133112"
+    ],
+    "end": "2026-05-31",
+    "probe_months": null,
+    "revisit_round": "R00",
+    "source": "REGISTRY",
+    "start": "2020-01-01",
+    "states": []
+   },
+   "scope_id": "eeb2811a1ef2ce891e8575bc2a47e9eeb2c3c45629d16281394067692b42cca4"
+  },
+  "status": "DRAFT"
+ },
+ "estimate_basis": "scenario assumptions (m3_planning.estimate_requests), not evidence; recompute from the previous phase's ledger before activation",
+ "generated_by": "level1_groundwater m3-collect 0.2.0",
+ "generated_utc": "2026-12-03T14:09:31.993148+00:00",
+ "purpose": "DRAFT ONLY - not an authorization. Activation (status ACTIVE, authorized_by, authorized_date, re-hash, append to config/m3_authorizations.json) is the user's act.",
+ "request_estimate": {
+  "ceiling_without_splits": 13860,
+  "minimum_requests": 693,
+  "requests_per_second": 0.5,
+  "scenarios": {
+   "all_single_page": {
+    "hours_at_rate_limit": 0.4,
+    "mean_pages_with_data": 1.0,
+    "requests": 693,
+    "share_empty": 0.0
+   },
+   "m2_sample_like": {
+    "hours_at_rate_limit": 2.0,
+    "mean_pages_with_data": 7.0,
+    "requests": 3552,
+    "share_empty": 0.375
+   }
+  },
+  "windows": 693
+ },
+ "scope": {
+  "date_range": [
+   "2020-01-01",
+   "2026-05-31"
+  ],
+  "manifest_scope_id": "5a5a902dad478945d3e7289e7bb1dc8067c3a096449282047e8efaef7a1ad818",
+  "manifest_windows": 100331,
+  "scope_id": "eeb2811a1ef2ce891e8575bc2a47e9eeb2c3c45629d16281394067692b42cca4",
+  "spec": {
+   "district_ids": [
+    "108116",
+    "121103",
+    "123151",
+    "133112"
+   ],
+   "end": "2026-05-31",
+   "probe_months": null,
+   "revisit_round": "R00",
+   "source": "REGISTRY",
+   "start": "2020-01-01",
+   "states": []
+  },
+  "states": [
+   "Madhya Pradesh",
+   "Odisha",
+   "Rajasthan",
+   "Tamil Nadu"
+  ],
+  "triples": 9,
+  "unavailable_geography": 0,
+  "unresolved_geography_not_in_scope": 2,
+  "windows": 693
+ }
+}

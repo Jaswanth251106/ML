@@ -1,0 +1,40 @@
+{
+  "schema": "aquaviz.collection_parallel.config.v1",
+  "purpose": "Parallel collection (groundwater + rainfall + ET at once). This file grants nothing: rainfall and ET still need their own live_collection_approval, plus the operator's explicit acceptance of the traffic_policy below (recorded with its sha256 in each queue by 'collection_pipeline.py --approve ... --mode parallel'). Any edit to traffic_policy changes its hash and invalidates that acceptance.",
+  "traffic_policy": {
+    "source": "India-WRIS (indiawris.gov.in). Every endpoint (groundwater, rainfall, ET, master lists, catalogue) counts against ONE budget; no endpoint is assumed exempt.",
+    "source_published_limit": "NONE KNOWN. No India-WRIS document in this project states a permitted rate. 0.5 requests/s per sequential collector is the project's own conservative policy, not a source limit.",
+    "combined_ceiling_rps": 1.0,
+    "_combined_comment": "Upper bound for ALL India-WRIS traffic from this machine while collectors run in parallel: groundwater's own ceiling (0.5, enforced by its limiter) + rainfall and ET together (0.5, enforced by the shared pacer). This doubles the single-collector policy; that change is what the operator accepts.",
+    "new_traffic_max_rps": 0.5,
+    "groundwater_reservation": "configured ceiling from config/groundwater.json network.requests_per_second, reserved whether groundwater runs or not",
+    "min_useful_rps": 0.1,
+    "refresh_seconds": 300,
+    "groundwater_observed_window_sec": 3600,
+    "groundwater_observed_tolerance": 1.1,
+    "groundwater_overload_statuses": ["CIRCUIT_OPEN", "STOPPED_RATE_LIMITED", "DEFERRED_RETRY_AFTER"],
+    "groundwater_overload_window_sec": 1800,
+    "overload_pause_sec": 600,
+    "overload_base_cooldown_sec": 60,
+    "overload_max_cooldown_sec": 1800,
+    "overload_streak_reset_sec": 900
+  },
+  "groundwater_monitor": {
+    "_comment": "Read-only. Groundwater is never started, stopped, signalled or given a request by the parallel system.",
+    "config_file": "config/groundwater.json",
+    "progress_file": "data/audit/groundwater_four_state_progress.json",
+    "lock_files": ["logs/groundwater_nationwide/runner.lock"],
+    "process_regex": "m3_collect\\.py\"?\\s+(collect|plan|discover|export)|collect_groundwater\\.py|collect_nationwide\\.py(?![^\\n]*--status(\\s|$))",
+    "runner_log_glob": "logs/groundwater_nationwide/runner_2*.log"
+  },
+  "resources": {
+    "min_free_disk_gib": {"rainfall": 10, "et": 5},
+    "min_free_ram_mib": 1024
+  },
+  "pacer_state_file": "data/audit/collection_parallel/india_wris_shared_pacer.json",
+  "pacer_lock_file": "logs/collection_parallel/india_wris_pacer.lock",
+  "controller": {
+    "state_file": "data/audit/aquaviz_collection_pipeline_parallel.json",
+    "delay_seconds_after_source_safety": 600
+  }
+}

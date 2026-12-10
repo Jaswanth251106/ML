@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "project_name": "AquaViz Model 3 - Groundwater Status Classification",
+  "root_directory": "E:/classification",
+  "objective": "Supervised four-class classification of official groundwater stress categories for India from nationwide groundwater level, rainfall and evapotranspiration inputs, trained only on verified official GEC assessment-unit labels.",
+  "geographic_scope": {
+    "country": "India",
+    "coverage": "All states and union territories available from the relevant official sources",
+    "coverage_status": "UNKNOWN until verified per source"
+  },
+  "temporal_scope": {
+    "collection_start_date": "2020-01-01",
+    "collection_end_date": "LATEST_AVAILABLE",
+    "end_date_note": "Each source has its own latest available observation; no common end date is assumed."
+  },
+  "target_classes": ["Safe", "Semi-Critical", "Critical", "Over-Exploited"],
+  "environmental_inputs": ["groundwater_level", "rainfall", "evapotranspiration"],
+  "label_source": {
+    "name": "Official GEC groundwater resource assessment",
+    "status": "NOT VERIFIED"
+  },
+  "collection_stages": [
+    {"id": "level1_groundwater", "milestone": "M3", "data_dir": "data/raw/groundwater", "status": "NOT STARTED"},
+    {"id": "level2_rainfall", "milestone": "M4", "data_dir": "data/raw/rainfall", "status": "NOT STARTED"},
+    {"id": "level3_evapotranspiration", "milestone": "M5", "data_dir": "data/raw/evapotranspiration", "status": "NOT STARTED"},
+    {"id": "gec_labels", "milestone": "M6", "data_dir": "data/raw/gec_labels", "status": "NOT STARTED"}
+  ],
+  "paths": {
+    "config": "config",
+    "docs": "docs",
+    "handoffs": "docs/handoffs",
+    "decisions": "docs/decisions",
+    "level1_code": "level1_groundwater",
+    "level2_code": "level2_rainfall",
+    "level3_code": "level3_evapotranspiration",
+    "gec_labels_code": "gec_labels",
+    "model3_code": "model3_classification",
+    "raw_groundwater": "data/raw/groundwater",
+    "raw_rainfall": "data/raw/rainfall",
+    "raw_evapotranspiration": "data/raw/evapotranspiration",
+    "raw_gec_labels": "data/raw/gec_labels",
+    "processed": "data/processed",
+    "checkpoints": "data/checkpoints",
+    "audit": "data/audit",
+    "models": "models",
+    "logs": "logs",
+    "tools": "tools"
+  },
+  "read_only_references": ["E:/Aqua", "E:/classification model", "E:/MODEL", "D:/AquaViz_Data", "D:/AquaViz_Data_7Years", "D:/AquaViz_Rainfall_7Years", "D:/ML_data"],
+  "read_only_reference_notes": {"E:/classification model": "Deleted before M1 began; found in the Recycle Bin at E:/$RECYCLE.BIN/S-1-5-21-1593589937-2219756072-1577501465-1001/$RKM3CNG and audited there read-only. Restoring it is the user's decision."},
+  "current_milestone": "M3",
+  "collection_status": "NOT STARTED",
+  "training_status": "NOT STARTED",
+  "milestones": [
+    {"id": "M0", "name": "Project Foundation", "status": "REVIEW PENDING"},
+    {"id": "M1", "name": "Existing Code and Data Reuse", "status": "COMPLETED"},
+    {"id": "M2", "name": "Groundwater Collector Development", "status": "COMPLETED"},
+    {"id": "M3", "name": "Nationwide Groundwater Collection", "status": "IN PROGRESS"},
+    {"id": "M4", "name": "Nationwide Rainfall Collection", "status": "NOT STARTED"},
+    {"id": "M5", "name": "Nationwide Evapotranspiration Collection", "status": "NOT STARTED"},
+    {"id": "M6", "name": "Official GEC Label Collection", "status": "NOT STARTED"},
+    {"id": "M7", "name": "Geographic and Assessment-Unit Matching", "status": "NOT STARTED"},
+    {"id": "M8", "name": "Cleaning and Feature Engineering", "status": "NOT STARTED"},
+    {"id": "M9", "name": "Baseline Classification Training", "status": "NOT STARTED"},
+    {"id": "M10", "name": "Model Improvement", "status": "NOT STARTED"},
+    {"id": "M11", "name": "Independent Model Validation", "status": "NOT STARTED"},
+    {"id": "M12", "name": "Model Packaging and Integration", "status": "NOT STARTED"}
+  ]
+}

@@ -1,0 +1,16 @@
+[project]
+name = "aquaviz-model3"
+version = "0.0.0"
+description = "AquaViz Model 3: groundwater status classification for India (Safe, Semi-Critical, Critical, Over-Exploited)."
+readme = "README.md"
+requires-python = ">=3.11"
+# M0 has no third-party dependencies. Add them per milestone, with justification.
+dependencies = []
+
+[tool.aquaviz]
+# Interpreter recorded at M0 setup (verified by tools/verify_m0.py).
+m0_interpreter = "Python 3.13.14 (64-bit), Microsoft Store build, copied into the workspace"
+venv_base_interpreter = ".python313"   # see docs/decisions/ADR-0002-workspace-local-python.md
+virtual_environment = ".venv"
+test_framework = "unittest"
+test_command = ".venv\\Scripts\\python.exe -m unittest discover -s tools/tests -t . -v"

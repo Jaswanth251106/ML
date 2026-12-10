@@ -1,0 +1,89 @@
+{
+ "draft_record": {
+  "authorization_id": "M3-D-R01-PALAKKAD",
+  "authorized_by": "",
+  "authorized_date": "",
+  "checkpoint": "data/checkpoints/groundwater_revisit_R01.sqlite",
+  "endpoints": [
+   "data"
+  ],
+  "max_requests": 20,
+  "per_run_limit": 20,
+  "phase": "D",
+  "record_sha256": "abf40b99a5b9ba7898a04ce594a485d7e4f4a5d6993db61fc150dfa70ebc4472",
+  "scope": {
+   "manifest": {
+    "evidence_sha256": "104fa201d0ed6c82053a77b8e09b2587df8c78c651e4305d7d62bab5e871f7c3",
+    "origin": "RECOVERY",
+    "revisit_round": "R01",
+    "source": "WINDOW_LIST",
+    "windows": [
+     [
+      "Kerala",
+      "PALAKKAD",
+      "Kerala Ground Water",
+      "2025-07-16",
+      "2025-08-01"
+     ]
+    ]
+   },
+   "scope_id": "07b98f6d93a60138c72fe6d0bb2c67e050fef11b478d647aa663535641554cbd"
+  },
+  "status": "DRAFT"
+ },
+ "estimate_basis": "scenario assumptions (m3_planning.estimate_requests), not evidence; recompute from the previous phase's ledger before activation",
+ "generated_by": "level1_groundwater m3-collect 0.2.0",
+ "generated_utc": "2026-12-09T06:51:55.667699+00:00",
+ "purpose": "DRAFT ONLY - not an authorization. Activation (status ACTIVE, authorized_by, authorized_date, re-hash, append to config/m3_authorizations.json) is the user's act.",
+ "request_estimate": {
+  "ceiling_without_splits": 20,
+  "minimum_requests": 1,
+  "requests_per_second": 0.5,
+  "scenarios": {
+   "all_single_page": {
+    "hours_at_rate_limit": 0.0,
+    "mean_pages_with_data": 1.0,
+    "requests": 1,
+    "share_empty": 0.0
+   },
+   "m2_sample_like": {
+    "hours_at_rate_limit": 0.0,
+    "mean_pages_with_data": 7.0,
+    "requests": 6,
+    "share_empty": 0.375
+   }
+  },
+  "windows": 1
+ },
+ "scope": {
+  "date_range": [
+   "2025-07-16",
+   "2025-07-31"
+  ],
+  "manifest_scope_id": null,
+  "manifest_windows": null,
+  "scope_id": "07b98f6d93a60138c72fe6d0bb2c67e050fef11b478d647aa663535641554cbd",
+  "spec": {
+   "evidence_sha256": "104fa201d0ed6c82053a77b8e09b2587df8c78c651e4305d7d62bab5e871f7c3",
+   "origin": "RECOVERY",
+   "revisit_round": "R01",
+   "source": "WINDOW_LIST",
+   "windows": [
+    [
+     "Kerala",
+     "PALAKKAD",
+     "Kerala Ground Water",
+     "2025-07-16",
+     "2025-08-01"
+    ]
+   ]
+  },
+  "states": [
+   "Kerala"
+  ],
+  "triples": 1,
+  "unavailable_geography": 0,
+  "unresolved_geography_not_in_scope": 0,
+  "windows": 1
+ }
+}

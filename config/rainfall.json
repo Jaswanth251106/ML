@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "config_version": "rf-1.0.0",
+  "dataset_id": "india_wris_rainfall",
+  "source": {
+    "name": "India-WRIS",
+    "base_url": "https://indiawris.gov.in",
+    "allowed_hosts": ["indiawris.gov.in"],
+    "data_endpoint": "/Dataset/RainFall",
+    "data_method": "POST",
+    "parameters_in": "query",
+    "data_contract_evidence": "OpenAPI 3.0.1 'WRIS API' operation getRainF, archived at data/raw/groundwater/m2_sample/responses/openapi/_none/20261202T095229_62e7a8f334c1.body (sha256 27d96626...a91f)",
+    "catalogue_endpoint": "/DataSet/DataSetList",
+    "catalogue_payload": {},
+    "catalogue_evidence": "legacy pilot probe_gwl_masters.py (Recycle Bin $RKM3CNG, read-only): rows carry datasetcode and datasetdescription",
+    "master_endpoints": {
+      "states": "/masterState/StateList",
+      "districts": "/masterDistrict/getDistrictbyState",
+      "agencies": "/masterAgency/AgencyListInAnyCase"
+    },
+    "dataset_code": null,
+    "_dataset_code_comment": "null: resolved at run start from the source catalogue (exactly one row whose description normalises to 'rainfall'). Set a code here only from source evidence; it must still appear in the live catalogue.",
+    "dataset_description_match": ["rainfall"],
+    "credentials": "none required (public API); never store credentials in this file"
+  },
+  "collection": {
+    "initial_window_months": 12,
+    "min_window_days": 1,
+    "page_size": 1000,
+    "max_page_size": 1000,
+    "max_pages_per_window": 20,
+    "download_flag": false,
+    "empty_confirm_attempts": 2,
+    "max_window_attempts": 4,
+    "casefold_request_dedup": true
+  },
+  "network": {
+    "request_timeout_sec": 90,
+    "max_attempts_per_request": 4,
+    "backoff_base_sec": 2.0,
+    "backoff_max_sec": 90.0,
+    "max_retry_after_sec": 600.0,
+    "jitter_ratio": 0.25,
+    "requests_per_second": 0.5,
+    "outage_consecutive_failures": 6,
+    "outage_cooldown_sec": 180.0,
+    "outage_max_cooldowns": 4,
+    "user_agent": "AquaViz-Model3-rainfall-collector/1.0"
+  },
+  "storage": {
+    "checkpoint_path": "data/checkpoints/rainfall.sqlite",
+    "raw_dir": "data/raw/rainfall/collection",
+    "partitions_dir": "data/processed/rainfall/collection/partitions",
+    "coverage_dir": "data/audit/m4",
+    "log_dir": "logs/rainfall_collection",
+    "min_free_gib": 3.0
+  },
+  "groundwater_guard": {
+    "_comment": "Live rainfall requests are refused while a groundwater runner listed here is RUNNING with a live PID (read-only check; never signals the process).",
+    "progress_files": [
+      "data/audit/groundwater_four_state_progress.json",
+      "data/audit/groundwater_nationwide_progress.json"
+    ],
+    "lock_files": ["logs/groundwater_nationwide/runner.lock"]
+  },
+  "timezone_policy": "Source dataTime strings are naive; preserved verbatim (India-WRIS serves IST local time by convention; not converted)."
+}

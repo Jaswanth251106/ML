@@ -1,0 +1,59 @@
+{
+ "schema": "aquaviz.labels.nationwide.config.v1",
+ "purpose": "Nationwide official groundwater assessment-unit labels (CGWB GWRA). Extension of M6 (level4_labels). Independent storage; reads no environmental-collector checkpoint; the M6 checkpoint and outputs are read only.",
+ "network": {
+  "user_agent": "Mozilla/5.0 (compatible; AquaViz-label-acquisition/1.0; research use)",
+  "min_seconds_between_requests": 3.0,
+  "timeout_sec": 300,
+  "max_attempts": 3,
+  "allowed_hosts": ["cgwb.gov.in", "ingres.iith.ac.in"]
+ },
+ "catalogue": {
+  "_comment": "Archived by the M6 run (2026-12-03, 21 pages, 232 items, category Resource Assessment). Re-crawl with --steps catalogue.",
+  "parsed": "data/raw/official_groundwater_assessments/catalogue/catalogue_parsed.json",
+  "search_url": "https://cgwb.gov.in/cgwbpnm/search?type=2&cat_id=3&state_id=All&district_id=&year_of_issue=&name_of_author=&keywords=&search=search&page={page}",
+  "max_pages": 30
+ },
+ "plan": {
+  "recent_years": [2020, 2022, 2023, 2024, 2025],
+  "historical_years": [2017, 2013, 2011, 2009],
+  "min_free_disk_gb": 20,
+  "max_document_mb": 200
+ },
+ "storage": {
+  "raw_dir": "data/raw/official_groundwater_assessments/nationwide",
+  "m6_text_dir": "data/interim/official_groundwater_assessments/text",
+  "text_dir": "data/interim/official_groundwater_assessments/nationwide_text",
+  "processed_dir": "data/processed/groundwater_labels/nationwide",
+  "audit_dir": "data/audit/labels_nationwide",
+  "checkpoint": "data/checkpoints/labels_nationwide.sqlite",
+  "log_dir": "logs/labels_nationwide",
+  "m6_baseline": "data/processed/groundwater_labels/official_labels_corrected.csv",
+  "m7_unit_versions": "data/processed/geography/crosswalks/assessment_unit_versions.csv",
+  "m7_mapping_readiness": "data/processed/geography/mapping_readiness/assessment_unit_mapping_readiness.csv",
+  "lgd_states": "data/raw/geography/administrative_references/lgd/states.json"
+ },
+ "pdf_text_tool": {
+  "candidates": ["pdftotext", "C:/Program Files/Git/mingw64/bin/pdftotext.exe"],
+  "mode": "-table"
+ },
+ "assessment_year_overrides": {
+  "_comment": "Only for documents whose catalogue title has no year; each value is read from the document itself.",
+  "PNM1528": {"assessment_year": 2024, "evidence": "PDF page 1 line 5: '(AS ON 31st MARCH 2024)'; page 1 line 17: 'MARCH, 2025' (publication)"},
+  "PNM1995": {"assessment_year": 2025, "evidence": "PDF page 1 title: 'State/UT-wise Categorisation of Assessment Units as Semi-critical, Critical and Over-exploited as per GWRA-2025' (state aggregate counts only)"}
+ },
+ "national_category_totals": {
+  "_comment": "Used only for a year whose national compilation has no state-wise categorization table found by the parser. Values as printed.",
+  "2017": {"Safe": 4310, "Semi-Critical": 972, "Critical": 313, "Over-Exploited": 1186, "Saline": 100, "total": 6881,
+           "evidence": "CGWB-NAT-2024 (National Compilation 2024) PDF page 29, Table-1.2 'Categorization of assessment units from 2004 to 2024', column 2017"}
+ },
+ "four_states": ["Madhya Pradesh", "Odisha", "Rajasthan", "Tamil Nadu"],
+ "series": {
+  "_comment": "A state's national-list units form one series while consecutive assessment years share at least this fraction of unit names (Jaccard of normalized unit names). Below it a new series starts and labels are never compared across the break.",
+  "min_unit_name_jaccard": 0.5
+ },
+ "precedence": {
+  "_comment": "Primary record of a duplicate group (same assessment year, state, series-compatible source, district key and unit key) whose categories agree: the record of the most detailed source. Disagreeing groups get no primary record and are held out (CONFLICT_UNRESOLVED).",
+  "order": ["state_report", "national_blockwise_categorization", "national_category_lists"]
+ }
+}

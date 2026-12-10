@@ -1,0 +1,78 @@
+{
+ "schema": "aquaviz.m3.nationwide_queue.v1",
+ "purpose": "Operator request 2026-12-05: leave Madhya Pradesh for now and collect Odisha, Rajasthan, Tamil Nadu. Same authorizations, settings and progress file as the four-state queue; it grants nothing. Madhya Pradesh stays pending and resumes with the four-state queue. Operator request 2026-12-07: collect Madhya Pradesh after Rajasthan, before Tamil Nadu.",
+ "phase": "D",
+ "per_invocation_max": 200,
+ "bytes_per_response": 1048576,
+ "sidecar_bytes": 4096,
+ "reserve_gib": 5,
+ "verify_every_invocations": 100000,
+ "states": [
+  "Odisha",
+  "Rajasthan",
+  "Madhya Pradesh",
+  "Tamil Nadu",
+  "Kerala"
+ ],
+ "end": "2026-10-31",
+ "progress_file": "data/audit/groundwater_four_state_progress.json",
+ "report_prefix": "groundwater_three_state",
+ "queue": [
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA",
+   "state": "Odisha",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 65
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN",
+   "state": "Rajasthan",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 98
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
+   "state": "Madhya Pradesh",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 105
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
+   "state": "Tamil Nadu",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 67
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-17-KERALA",
+   "state": "Kerala",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 29
+  }
+ ],
+ "request_triples_source": "docs/architecture/m3_planning/nationwide/M3_phase_D_NAT_package_2026-10-31.json items[].triples"
+}

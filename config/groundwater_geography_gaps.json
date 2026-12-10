@@ -1,0 +1,14 @@
+{
+ "schema": "aquaviz.m3.geography_gaps.v1",
+ "purpose": "Geography the India-WRIS groundwater registry (M3 phases A/B) does not make requestable. Listed as UNRESOLVED in data/coverage/groundwater_unresolved.csv; never reported as complete. No identifier is invented for any of them.",
+ "gaps": [
+  {"state": "Mizoram", "category": "NOT_IN_SOURCE_STATE_LIST", "detail": "absent from the verified India-WRIS state list (32 source states)"},
+  {"state": "Sikkim", "category": "NOT_IN_SOURCE_STATE_LIST", "detail": "absent from the verified India-WRIS state list (32 source states)"},
+  {"state": "Ladakh", "category": "NOT_IN_SOURCE_STATE_LIST", "detail": "absent from the verified India-WRIS state list (32 source states)"},
+  {"state": "Lakshadweep", "category": "NOT_IN_SOURCE_STATE_LIST", "detail": "absent from the verified India-WRIS state list (32 source states)"},
+  {"state": "Punjab", "district": "Sahibzada Ajit Singh Nagar ", "agency": "CGWB", "category": "UNRESOLVED_SPELLING", "detail": "district id 686; source name has a trailing space; excluded by build_manifest until resolved"},
+  {"state": "Punjab", "district": "Tarn Taran ", "agency": "CGWB", "category": "UNRESOLVED_SPELLING", "detail": "district id 688; source name has a trailing space; excluded by build_manifest until resolved"},
+  {"state": "Gujarat", "agency": "Gujarat SW GW", "category": "QUARANTINED_SOURCE_PAGINATION", "detail": "28 district combinations; multi-page results repeat rows across pages (handoff section 24.D); excluded from nationwide scopes via exclude_agencies; existing evidence kept"},
+  {"state": "Odisha", "district": "Baleshwar", "agency": "Odisha", "category": "SOURCE_ERROR", "detail": "2022-12..2025-01: body statusCode 500 'For input string: \"GGZ\"'; 20 windows REVIEW_REQUIRED, not retried"}
+ ]
+}

@@ -1,0 +1,12 @@
+# Step 3 Report A — Environmental Source Inventory
+
+**Date:** 2026-12-10 (IST) | **Note:** Overlapping datasets are NEVER summed into a single unique count.
+
+| Source | Local Path | Format / Files | Raw / Saved Rows | Deduplicated / Accepted | Scope | Date Coverage | Physical Quantity & Unit | Quality Status | Step 4 Readiness |
+|---|---|---|---:|---:|---|---|---|---|---|
+| **India-WRIS GWL (Reconciled Export)** | `data/processed/groundwater/reconciled_five_state_v1_20261209_v1` | 35 `.csv.gz` + 2 quarantine | `29,688,554` input | **`28,207,703`** accepted (`627` conflicts quarantined) | 5 states (`165` dists, `28,343` stns) | `2020-01-01` .. `2026-10-31` | Depth (`GGZ`/`HGZ`, `27,021,999`) & Elev (`MS4`/`MSL`, `1,185,704`), `m` | **CONDITIONAL PASS** | **READY** (separate datum/mode, filter outliers) |
+| **India-WRIS Rainfall (`RAINF`)** | `data/checkpoints/rainfall.sqlite` + `data/raw/rainfall/collection/` | SQLite + raw `.json.gz`; `partitions.__building__` (21 files, truncated in RJ) | `67,658,887` dl / `57,565,887` saved (`36,354,512` MP+OD+RJ) | Station-day dedup pending | 5 states (`170` dists) | `2020-01-01` .. `2026-11-30` | Precip (`MPS`, `GPC`, `GPR`, `MPM`, `IPC`, `MPA`), `mm` | `QUEUE_FINISHED`; `55` `REVIEW_REQUIRED` (TN `50`, KL `5`); export incomplete | **CONDITIONALLY USABLE** (`MPS` primary; finalize export) |
+| **India-WRIS ET (`NRSC VIC MODEL`)** | `data/processed/evapotranspiration/collection/partitions` | 30 `.jsonl.gz` | `319,173` | `319,173` (no dups) | 5 states (`165` dists) | `2020-01-01` .. `2025-06-30` | Modelled ET (unit & actual/ref **UNVERIFIED**) | `SCIENTIFIC_DEFINITION_UNVERIFIED` | **OPTIONAL / DISABLED** |
+| **NWDP Bulk GWL** | `data/processed/nwdp/groundwater/` | 530 partitions | `94,057,464` | `123,306` M8-manual (`10,583` overlap WRIS) | 33 states | `2020–2026` | Depth `m` (manual) & mixed telemetry | Overlap/telemetry unresolved | **CONDITIONALLY USABLE** (manual `m` supplement only) |
+| **NWDP Bulk Rainfall** | `data/processed/nwdp/rainfall/` | 928 partitions | `11,369,098` | `9,998` cross-res dups | 36 states | `2020–2026` | Precip `mm` (**zeros absent**) | Dry days indistinguishable from missing | **EXCLUDED** |
+| **Local `manual/`** | `data/processed/manual/` | 2 `.csv.gz` | GWL `4,996,219`; RF `712,703` | — | 4 states | `2021–2026` | **Telemetric** (duplicates NWDP) | Misnamed folder; `511.5` ceiling | **EXCLUDED** |

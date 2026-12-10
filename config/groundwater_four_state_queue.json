@@ -1,0 +1,78 @@
+{
+ "schema": "aquaviz.m3.nationwide_queue.v1",
+ "purpose": "Selected-state execution queue (user brief 2026-12-03: Madhya Pradesh, Odisha, Rajasthan, Tamil Nadu). It narrows execution to four authorizations of the approved nationwide package M3-D-NAT (sha256 acc10eb3...7672); it grants nothing, changes no record, scope, hash or cap, and combines no budget. Every invocation is still decided by m3_gate against config/m3_authorizations.json.",
+ "phase": "D",
+ "per_invocation_max": 200,
+ "bytes_per_response": 1048576,
+ "sidecar_bytes": 4096,
+ "reserve_gib": 5,
+ "verify_every_invocations": 30,
+ "states": [
+  "Madhya Pradesh",
+  "Odisha",
+  "Rajasthan",
+  "Tamil Nadu",
+  "Kerala"
+ ],
+ "end": "2026-10-31",
+ "progress_file": "data/audit/groundwater_four_state_progress.json",
+ "report_prefix": "groundwater_four_state",
+ "queue": [
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
+   "state": "Madhya Pradesh",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 105
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA",
+   "state": "Odisha",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 65
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN",
+   "state": "Rajasthan",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 98
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
+   "state": "Tamil Nadu",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 67
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU-C1",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-17-KERALA",
+   "state": "Kerala",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01",
+   "request_triples": 29
+  }
+ ],
+ "request_triples_source": "docs/architecture/m3_planning/nationwide/M3_phase_D_NAT_package_2026-10-31.json items[].triples"
+}

@@ -1,0 +1,189 @@
+{
+ "schema": "aquaviz.m3.nationwide_queue.v1",
+ "purpose": "Ordered list of ACTIVE phase D authorizations that level1_groundwater/collect_nationwide.py runs sequentially. This file grants nothing: every invocation is still decided by m3_gate against config/m3_authorizations.json (ACTIVE record, scope hash, cumulative cap, per-run limit, disk preflight). Entries whose record is not ACTIVE are skipped and reported.",
+ "phase": "D",
+ "per_invocation_max": 200,
+ "bytes_per_response": 1048576,
+ "sidecar_bytes": 4096,
+ "reserve_gib": 5,
+ "verify_every_invocations": 10,
+ "queue": [
+  {
+   "authorization_id": "M3-D-HIST-0001",
+   "preflight_approval": "PREFLIGHT-M3D-HIST-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-01-ANDAMAN-NICOBAR",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-02-ANDHRA-PRADESH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-03-ARUNACHAL-PRADESH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-04-ASSAM",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-05-BIHAR",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-06-CHANDIGARH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-07-CHHATTISGARH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-08-DADRA-NAGAR-HAVELI",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-09-DELHI",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-10-GOA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-11-GUJARAT",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-12-HARYANA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-13-HIMACHAL-PRADESH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-14-JAMMU-KASHMIR",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-15-JHARKHAND",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-16-KARNATAKA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-17-KERALA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-19-MAHARASHTRA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-20-MANIPUR",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-21-MEGHALAYA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-22-NAGALAND",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-23-ODISHA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-24-PUDUCHERRY",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-25-PUNJAB",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-26-RAJASTHAN",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-28-TELANGANA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-29-TRIPURA",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-30-UTTAR-PRADESH",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-31-UTTARAKHAND",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-D-NAT-32-WEST-BENGAL",
+   "phase": "D",
+   "preflight_approval": "PREFLIGHT-M3D-NAT-20261203-01"
+  },
+  {
+   "authorization_id": "M3-C-0001",
+   "phase": "C",
+   "preflight_approval": "PREFLIGHT-M3C-20261203-01"
+  }
+ ],
+ "package": {
+  "file": "docs/architecture/m3_planning/nationwide/M3_phase_D_NAT_package_2026-10-31.json",
+  "sha256": "acc10eb32d40198275ed90879588ba2b365afa3340a845a36b0d57fdfcd97672",
+  "approval": "AskUserQuestion 2026-12-03: Approve as drafted (Recommended)",
+  "closed": [
+   "M3-D-HIST-0001"
+  ]
+ }
+}

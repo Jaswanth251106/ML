@@ -1,0 +1,44 @@
+{
+  "schema": "aquaviz.et.queue.v1",
+  "purpose": "Level 3 (M5) evapotranspiration collection scope: every ET district and agency/product India-WRIS lists for these four states, 2020-01-01 to the last completed calendar month. One approval below covers the whole scope; no per-district or per-batch approval.",
+  "states": [
+    "Madhya Pradesh",
+    "Odisha",
+    "Rajasthan",
+    "Tamil Nadu",
+    "Kerala"
+  ],
+  "start": "2020-01-01",
+  "end": "2026-11-30",
+  "_end_comment": "Capped at run time to the last completed calendar month. Set to 'last_completed_month' to follow the calendar; later runs then add windows for new months only.",
+  "progress_file": "data/audit/et_four_state_progress.json",
+  "summary_file": "data/audit/et_four_state_summary.json",
+  "live_collection_approval": {
+    "_comment": "Project rule (CLAUDE.md): live API collection needs the user's explicit authorization. Set approved=true once, for this complete scope, after groundwater and rainfall have finished. The collector refuses live requests until then.",
+    "approved": true,
+    "approved_by": "Aqua",
+    "approved_on": "2026-12-04T05:38:43+00:00",
+    "scope": "India-WRIS POST '/Dataset/Evapo Transpiration' plus its master lists (DataSetList, StateList, getDistrictbyState, AgencyListInAnyCase) for Madhya Pradesh, Odisha, Rajasthan and Tamil Nadu, 2020-01-01 to 2026-11-30, sequential, <= 0.5 requests/second, after groundwater and rainfall have finished",
+    "recorded_via": "collection_pipeline.py --approve (operator command)",
+    "parallel_execution": {
+      "accepted": true,
+      "accepted_by": "Aqua",
+      "accepted_on": "2026-12-04T05:38:43+00:00",
+      "policy_file": "config/collection_parallel.json",
+      "policy_sha256": "22bf6ef7343c9d3fd66a5dbe0bf81bdc5d618ec14b8eed73129eacd2b2024faa",
+      "combined_ceiling_rps": 1.0,
+      "new_traffic_max_rps": 0.5,
+      "groundwater_reserved_rps": 0.5,
+      "terms": "Rainfall and ET may run concurrently with groundwater and with each other under this traffic policy. All other approval terms (states, dates, endpoints) are unchanged.",
+      "recorded_via": "collection_pipeline.py --approve --mode parallel (operator command)"
+    },
+    "scope_extensions": [
+      {
+        "state": "Kerala",
+        "approved_by": "Aqua (operator request in the 2026-12-06 working session: add Kerala)",
+        "approved_on": "2026-12-06T10:27:40+00:00",
+        "terms": "Same dataset, dates, endpoints, sequential <= 0.5 requests/second and parallel policy as the approval above; the original scope text is unchanged"
+      }
+    ]
+  }
+}

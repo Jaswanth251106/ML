@@ -1,0 +1,106 @@
+{
+ "draft_record": {
+  "authorization_id": "M3-C-MAY-PILOT-0001",
+  "authorized_by": "",
+  "authorized_date": "",
+  "checkpoint": "data/checkpoints/groundwater.sqlite",
+  "endpoints": [
+   "data"
+  ],
+  "max_requests": 100,
+  "per_run_limit": 100,
+  "phase": "C",
+  "record_sha256": "d34b0838ae8ffbb4a403b22040091a58b5dc3d76f8c227eefa1b8731475657b0",
+  "scope": {
+   "manifest": {
+    "district_ids": [
+     "107101",
+     "109101",
+     "110101",
+     "123101",
+     "124101",
+     "127101",
+     "129114",
+     "133112"
+    ],
+    "end": "2026-05-31",
+    "probe_months": [
+     5
+    ],
+    "revisit_round": "R00",
+    "source": "REGISTRY",
+    "start": "2026-05-01",
+    "states": []
+   },
+   "scope_id": "582c2e560ddac89317985d39c1856fa4989133bf774e7a64bf65213f4c3704a1"
+  },
+  "status": "DRAFT"
+ },
+ "estimate_basis": "scenario assumptions (m3_planning.estimate_requests), not evidence; recompute from the previous phase's ledger before activation",
+ "generated_by": "level1_groundwater m3-collect 0.2.0",
+ "generated_utc": "2026-12-03T12:52:11.757658+00:00",
+ "purpose": "DRAFT ONLY - not an authorization. Activation (status ACTIVE, authorized_by, authorized_date, re-hash, append to config/m3_authorizations.json) is the user's act.",
+ "request_estimate": {
+  "ceiling_without_splits": 340,
+  "minimum_requests": 17,
+  "requests_per_second": 0.5,
+  "scenarios": {
+   "all_single_page": {
+    "hours_at_rate_limit": 0.0,
+    "mean_pages_with_data": 1.0,
+    "requests": 17,
+    "share_empty": 0.0
+   },
+   "m2_sample_like": {
+    "hours_at_rate_limit": 0.0,
+    "mean_pages_with_data": 7.0,
+    "requests": 88,
+    "share_empty": 0.375
+   }
+  },
+  "windows": 17
+ },
+ "scope": {
+  "date_range": [
+   "2026-05-01",
+   "2026-05-31"
+  ],
+  "manifest_scope_id": "d1e38a7a92b05a9df28f6b79797ffa34fd7a6ac47547faf132628578feabf11b",
+  "manifest_windows": 1303,
+  "scope_id": "582c2e560ddac89317985d39c1856fa4989133bf774e7a64bf65213f4c3704a1",
+  "spec": {
+   "district_ids": [
+    "107101",
+    "109101",
+    "110101",
+    "123101",
+    "124101",
+    "127101",
+    "129114",
+    "133112"
+   ],
+   "end": "2026-05-31",
+   "probe_months": [
+    5
+   ],
+   "revisit_round": "R00",
+   "source": "REGISTRY",
+   "start": "2026-05-01",
+   "states": []
+  },
+  "states": [
+   "Bihar",
+   "Delhi",
+   "Gujarat",
+   "Karnataka",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Tamil Nadu",
+   "Uttar Pradesh"
+  ],
+  "triples": 17,
+  "unavailable_geography": 0,
+  "unresolved_geography_not_in_scope": 2,
+  "windows": 17
+ }
+}

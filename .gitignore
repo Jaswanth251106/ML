@@ -1,0 +1,108 @@
+# ---------------------------------------------------------------
+# AquaViz Model 3 - version control exclusions
+# Source code, docs, config and small schemas are tracked.
+# Data, checkpoints, model weights, logs and secrets are NOT.
+# ---------------------------------------------------------------
+
+# Python environment and caches
+# .python313/ is the workspace-local copy of the Python 3.13.14 runtime that .venv is built on
+# (see docs/decisions/ADR-0002-workspace-local-python.md). It is regenerable, not project code.
+/.python313/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+*.secret
+*.token
+
+# Data tree: keep folders (.gitkeep) and README / *.schema.json files only.
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+!/data/**/README.md
+!/data/**/*.schema.json
+
+# Manually downloaded portal files (raw data, not for Git)
+/Manual/
+
+# Model artifacts: keep folder and README only.
+/models/**
+!/models/**/
+!/models/.gitkeep
+!/models/**/README.md
+
+# Execution logs
+/logs/**
+!/logs/.gitkeep
+*.log
+
+# Experiment run outputs (keep experiment definitions / notes)
+/model3_classification/experiments/**/outputs/
+/model3_classification/experiments/**/runs/
+
+# Large or binary data formats anywhere in the tree
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+*.db
+*.db-journal
+*.parquet
+*.feather
+*.nc
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.npy
+*.npz
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.lock
+tmp/
+temp/
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+
+# isolated geometry-validation environment (shapely, pyproj); separate from the collectors' .venv
+/.venv_geo/

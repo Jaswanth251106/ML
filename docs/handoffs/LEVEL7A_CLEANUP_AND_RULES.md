@@ -1,7 +1,7 @@
-# Handoff Report — Level 7A: housekeeping, label-availability review, ADR-0019 draft
+# Handoff Report — Level 7A: housekeeping, label-availability review, ADR-0019
 
-- **Session:** Claude Code implementation session (operator-approved Level 7A, 2026-12-11). No India-WRIS or other network requests; no data deleted; no date changed.
-- **Status:** steps 1–4 done; **stopped for operator approval of ADR-0019 and of the availability dates** (step 5).
+- **Session:** Claude Code implementation session (operator-approved Level 7A, 2026-12-11). No India-WRIS requests and no data deleted. The only network use was the evidence check for the operator's citations (§11.1). No Step 2 v2 file was edited.
+- **Status:** steps 1–5 done. The **operator decisions of 2026-12-11 are applied (§11)**: ADR-0019 APPROVED with an evidence condition, approved availability dates, and 2017/2020 prior-only rows. Everything is pushed. Stopped for the Level 7A verification session.
 - **Independent verification:** not yet done (ADR-0013). Nothing here is marked COMPLETED.
 
 ## 1. Summary
@@ -15,7 +15,8 @@
    - Ran every test suite.
 2. **Raw-data copy:** instructions in §4 (robocopy plus a count and bytes check). Nothing was run and nothing was deleted.
 3. **Label availability:** `data/audit/level7/label_availability_review.csv` (30 rows = 6 years × 5 states). It flags **10 UNKNOWN** cells (2017 and 2020, all states) and proposes dates with document and page. No date was changed.
-4. **ADR-0019 drafted** (PROPOSED): `docs/decisions/ADR-0019-prior-category-and-v2-features.md`.
+4. **ADR-0019**: `docs/decisions/ADR-0019-prior-category-and-v2-features.md`, drafted as PROPOSED and then APPROVED by the operator with an evidence condition (§11).
+5. **Operator decisions applied** (§11): approved dates in `config/label_availability_approved.json`, 2017/2020 PRIOR-ONLY rows, prior coverage per state and year, `.docx` restored.
 
 ## 2. Commits
 
@@ -24,7 +25,8 @@
 | `a965181` | ADR-0018 Level 1 remediation (the other session's work, committed unchanged) + new `docs/handoffs/LEVEL1_REMEDIATION.md` | yes |
 | `582d955` | Independent verification reports, Levels 1–5, and the Level 1–5 summary | yes |
 | `964ec7b` | Milestone record + verify_m0/verify_m1 fixes, train_baseline retired, F3-2/H-3 fixes, ADR-0018 amendment | yes |
-| (next local commit) | Level 7A steps 3–5: review builder, ADR-0019 draft, this handoff | **no** (local only; awaiting operator) |
+| `93697dd` | Level 7A steps 3–5: review builder, ADR-0019 draft, this handoff | yes (with the next commit) |
+| (this commit) | Operator decisions: ADR-0019 approved, approved dates, prior-only rows and coverage, review update, `.docx` restored | yes |
 
 Push: `30ff016..964ec7b main -> main`. Origin already had the Level 6 commit `30ff016`.
 
@@ -67,7 +69,7 @@ Push: `30ff016..964ec7b main -> main`. Origin already had the Level 6 commit `30
 
 ### Not committed
 
-`AquaViz_Classification_Model_Teammate_Handoff.docx` (tracked since the initial commit) was deleted from the working tree outside this session. I neither staged the deletion nor restored the file. **Operator decision:** restore with `git restore AquaViz_Classification_Model_Teammate_Handoff.docx`, or commit the deletion.
+`AquaViz_Classification_Model_Teammate_Handoff.docx` (tracked since the initial commit) was deleted from the working tree outside this session. **Restored** on operator decision 5 (`git restore`; 48,541 bytes, identical to HEAD).
 
 ## 4. Step 2 — copying `data\raw` (about 41 GB, about 387,000 files) to an external drive
 
@@ -177,9 +179,9 @@ All runs were offline: a network guard (`sitecustomize.py`) was on `PYTHONPATH`.
 
 ## 8. Blockers and open items
 
-- **Operator approvals pending:** ADR-0019 (D1–D3), the 2017 and 2020 availability dates, and whether the 2022 date stays.
+- **2017 availability stays UNKNOWN.** Confirming the PIB PRID 1705797 date (§11.1) needs someone who can open pib.gov.in. Until then, 2022 target rows have no prior.
+- **Unconfirmed supporting citation:** PIB PRID 1807790 for the 2020 date (§11.1).
 - **verify_m1:** one FAIL remains by design: the Recycle Bin copy `$RKM3CNG` no longer exists (5 assets). How M1 should treat it is the operator's decision: accept it as gone, or re-baseline the M1 manifest.
-- **Deleted `.docx`:** see §3.
 - **Still open from the Level 1–5 summary:**
   - F3-1 (Level 1);
   - the Level 4 E14/G16 report fixes;
@@ -189,9 +191,8 @@ All runs were offline: a network guard (`sitecustomize.py`) was on `PYTHONPATH`.
 
 ## 9. Next recommended action
 
-1. Operator: decide on the §5 dates and the ADR-0019 checklist.
-2. A separate verification session reviews Level 7A (commits C and D, the review CSV, ADR-0019).
-3. Only after approval: a Level 7B implementation (gate allowlist, prior feature, state feature) under a new authorization.
+1. A separate verification session reviews Level 7A: commits `a965181`..HEAD, the review CSV, the approved dates and their evidence, the prior-only matching, and ADR-0019.
+2. Only after that, and under a new authorization: Level 7B (gate allowlist for `prior_published_category`, state feature, rolling-origin backtest on 2023 and 2024).
 
 ## 10. Changes requiring independent review
 
@@ -200,3 +201,68 @@ All runs were offline: a network guard (`sitecustomize.py`) was on `PYTHONPATH`.
 - The milestone status changes (M9–M12 REVIEW PENDING; `current_milestone` M12).
 - The label-availability review builder and its imprint evidence.
 - The ADR-0019 reasoning, especially D1 and the date dependency.
+- `config/label_availability_approved.json`: each date and its `session_check` against the sources.
+- `tools/level7a_prior_category_coverage.py`: the 2017 matching rule (same verified district and exact normalized name, unique certified id), the S0 reproduction check, and the coverage numbers.
+
+## 11. Operator decisions of 2026-12-11 and what was done
+
+| # | Decision | Done |
+|---|---|---|
+| 1 | ADR-0019 APPROVED; a prior is used only with a date backed by a public release or official citation, recorded with its URL; UNKNOWN stays missing | ADR status and decisions section updated; `config/label_availability_approved.json`; `approved_*` columns in `label_availability_review.csv` |
+| 2 | Dates: 2022 = 2022-11-09; 2020 = 2022-01-31; 2017 = search for an official mention dated ≤ 2021-03-31, else UNKNOWN; 2023–2025 unchanged | Recorded with sources. **2017 kept UNKNOWN** (see 11.1) |
+| 3 | 2017 and 2020 block labels for MP, OD and RJ as PRIOR-ONLY rows on the certified 2017 polygons; coverage of 2022–2025 targets | `tools/level7a_prior_category_coverage.py` (see 11.2, 11.3) |
+| 4 | v2 selection by rolling-origin backtest on 2023 and 2024; 2025 only "previously seen once"; next untouched test = next official assessment | Recorded in ADR-0019 and in `config/label_availability_approved.json` `evaluation_policy` |
+| 5 | Restore the deleted `.docx` | Done (`git restore`) |
+| 6 | Update this handoff, commit, push | Done |
+
+### 11.1 Evidence check of the cited sources
+
+Only public government pages were requested, and nothing about the project or the user was sent. pib.gov.in refuses automated fetches (HTTP 403), and eparlib.nic.in does not resolve from here. The permission classifier then blocked further direct fetches, so I stopped there.
+
+| Date | Source | What this session could check |
+|---|---|---|
+| 2020 → 2022-01-31 | Economic Survey 2021-22, p. 236 | **Read.** Its Figure 17 source line: "Source: National Compilation on Dynamic Ground Water Resources of India, 2020". The page prints no date; 31 Jan 2022 is the Survey's release date as given by the operator |
+| 2020 (supporting) | PIB PRID 1807790 (21 Mar 2022) | **Not read** (403). A web-search snippet for this URL describes the Jal Shakti Abhiyan campaign (22 Mar–30 Nov 2021) and shows no assessment figures. It should be confirmed before it is cited |
+| 2022 → 2022-11-09 | PIB PRID 1874808 | **Partly.** The page refused (403). Web search lists the URL as the Ministry of Jal Shakti release on the minister releasing the 2022 report, and press coverage of the release is dated 9 Nov 2022 |
+| 2017 candidate → 2021-03-18 | PIB PRID 1705797 | **Not read** (403). A web-search summary says it was posted 18 Mar 2021 and quotes the 2017 results (6,881 units; 1,186 Over-exploited). It was not confirmed, so **2017 stays UNKNOWN** as decision 2 requires. If confirmed, the date would be 2021-03-18: the mention confirms release by then, not by the July 2019 cover |
+
+A Rajya Sabha answer of 22 Jul 2019 (Q. 3251) quoting "as per the 2017 assessment" appeared only on a third-party site, not on an official one. It was not used.
+
+### 11.2 PRIOR-ONLY rows
+
+Output: `data/processed/groundwater_labels/level7a_prior_only_20261211/prior_only_labels.csv`. Every row has role `PRIOR_ONLY` and `target_eligible = NO`. The audit of every candidate is in `data/audit/level7/prior_only_matching.csv`.
+
+- **2020:** Step 2's own eligibility test, unchanged (`offline_followup.step2_build.boundary_status_for_row` and the same exclusion lists). 529 of 926 rows kept: MP 227, OD 209, RJ 93. The main exclusions are boundary not vintage-verified (394) and no certified LGD block id (285).
+- **2017:** the 2017 table states no unit type, and M7 never mapped it, so no 2017 row had an LGD id. A row gets one only when its verified LGD district and its normalized published name (the project's `normalize_name`) equal those of exactly one certified 2020–2025 unit of the same state. This is the crosswalk's "same district and unit name" rule. The row must also be `VERIFIED_PRIMARY_HISTORICAL`, four-class, and not conflict-listed; collisions drop every row involved. 492 of 922 rows kept: MP 218, OD 189, RJ 85. The main exclusion is no certified unit with the same district and name (387).
+
+### 11.3 Target rows with a `prior_published_category` (counts; the rule fails closed)
+
+- **S0** uses the dates as built and no prior-only rows. It reproduces the existing `baseline_persistence_prior_category` on every row of all three H12 datasets, which the tool asserts.
+- **S1** uses the approved dates.
+- **S2** is S1 plus 2017 at the unconfirmed 2021-03-18. It is shown only for comparison.
+
+Step 2 v2 eligible target rows (MP, OD, RJ):
+
+| State | 2022 (S0 / S1 / S2) | 2023 | 2024 | 2025 |
+|---|---|---|---|---|
+| Madhya Pradesh | 0 / **0** / 206 of 248 | 0 / **213** / 213 of 248 | 0 / **248** / 248 of 249 | 248 / **248** / 248 of 249 |
+| Odisha | 0 / **0** / 189 of 209 | 0 / **209** of 209 | 0 / **209** of 209 | 209 / **209** of 209 |
+| Rajasthan | 0 / **0** / 81 of 89 | 0 / **87** of 87 | 0 / **89** of 89 | 88 / **88** of 88 |
+| Total | 0 / 0 / 476 of 546 | 0 / 509 / 509 of 544 | 0 / 546 of 547 | 545 of 546 |
+
+Under S1 the prior comes from 2020 for 2023 targets, from 2022 for 2024 targets, and from 2023 for 2025 targets (2 Rajasthan rows from 2022).
+
+H12 datasets under S1 (S0 in brackets):
+- GWL_ONLY: 1,013 of 1,165 (362).
+- PRIMARY: 196 of 233 (52).
+- MANUAL_GE2: 272 of 367 (64). By state and year: MP 0/6/34/15, OD 0/2/9/–, RJ 0/78/79/49 for 2022/2023/2024/2025.
+
+The per-state and per-year tables for every universe and scenario are in `data/audit/level7/prior_category_coverage.csv` (summary in `.json`).
+
+**Consequence for the 2023/2024 rolling-origin backtest:** under the approved dates, nearly every 2023 and 2024 target row has a prior, while 2022 rows have none until a 2017 date is confirmed. When 2022 rows are used for training in the backtest, the model will see MISSING for that whole year.
+
+### 11.4 Tests and checks for this part
+
+- `tools/tests/test_level7a_prior.py` (new, 7 tests: cutoff, own-cutoff gate, UNKNOWN gives MISSING, no same-year prior, same-year conflict gives MISSING): OK.
+- `tools/tests`, re-run on the final tree: 139 tests OK (1 skipped: the file under the missing Recycle Bin root).
+- `tools/verify_m0.py`: **PASS** (`logs/level7a/final_checks.log`).

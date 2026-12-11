@@ -1,0 +1,48 @@
+{
+  "_comment": "Operator-approved label availability dates for ADR-0019 prior_published_category (Level 7A decisions, 2026-12-11). A prior may be used only when its date is backed by a public release or an official citation with a source URL. UNKNOWN stays MISSING. Step 2 v2 files are not edited: these dates override earliest_verified_availability only where listed.",
+  "decided_by": "operator",
+  "decided_on": "2026-12-11",
+  "adr": "ADR-0019 (APPROVED with the evidence condition)",
+  "assessment_years": {
+    "2017": {
+      "availability_date": null,
+      "status": "UNKNOWN",
+      "note": "No official mention dated on or before 2021-03-31 could be read by this session. Candidate below awaits confirmation; until then 2017 labels give MISSING.",
+      "candidate": {
+        "date": "2021-03-18",
+        "source": "PIB release PRID 1705797 (Ministry of Jal Shakti), reported posted 18 March 2021, citing the 2017 assessment: 6881 assessment units, 1186 Over-exploited",
+        "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1705797",
+        "session_check": "NOT_READ: pib.gov.in refused automated fetches (HTTP 403); date and text seen only in a web-search summary",
+        "rule_if_confirmed": "the mention confirms release by 2021-03-18, not by the 2019-07-31 cover imprint, so the date would be 2021-03-18 (or an earlier official mention if one is found)"
+      }
+    },
+    "2020": {
+      "availability_date": "2022-01-31",
+      "status": "OPERATOR_APPROVED_OFFICIAL_CITATION",
+      "source": "Economic Survey 2021-22 (released 31 Jan 2022), Figure 17 source line: 'Source: National Compilation on Dynamic Ground Water Resources of India, 2020'",
+      "source_url": "https://indiabudget.gov.in/economicsurvey/ebook_es2022/files/basic-html/page236.html",
+      "session_check": "READ: page 236 retrieved; it cites the National Compilation 2020; the page itself prints no date (release date 31 Jan 2022 as stated by the operator)",
+      "supporting": {
+        "source": "PIB release PRID 1807790, dated 21 Mar 2022 per operator",
+        "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1807790",
+        "session_check": "NOT_READ: HTTP 403. A web-search snippet for this URL described the Jal Shakti Abhiyan campaign (22 Mar - 30 Nov 2021) and showed no ground water assessment figures; confirm before relying on it"
+      }
+    },
+    "2022": {
+      "availability_date": "2022-11-09",
+      "status": "OPERATOR_APPROVED_OFFICIAL_RELEASE",
+      "replaces": "2023-06-07 (CGWB catalogue posting; the June 2023 catalogue dates of 2009-2022 documents are a bulk re-posting)",
+      "source": "PIB release PRID 1874808: Union Minister of Jal Shakti released the Dynamic Ground Water Resource Assessment Report 2022",
+      "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1874808",
+      "session_check": "PARTIAL: page refused automated fetch (HTTP 403); web search lists this URL as the Ministry of Jal Shakti release on the 2022 report, and press coverage of the release is dated 9 Nov 2022"
+    },
+    "2023": {"availability_date": "STEP2_V2", "status": "VERIFIED_DOCUMENT_POSTING", "note": "keep Step 2 v2 earliest_verified_availability"},
+    "2024": {"availability_date": "STEP2_V2", "status": "VERIFIED_DOCUMENT_POSTING", "note": "keep Step 2 v2 earliest_verified_availability"},
+    "2025": {"availability_date": "STEP2_V2", "status": "VERIFIED_DOCUMENT_POSTING", "note": "keep Step 2 v2 earliest_verified_availability"}
+  },
+  "evaluation_policy": {
+    "model_selection": "rolling-origin backtest on target years 2023 and 2024",
+    "target_2025": "spent (used once in Level 4); report only as 'previously seen once'",
+    "next_untouched_test": "the next official assessment"
+  }
+}

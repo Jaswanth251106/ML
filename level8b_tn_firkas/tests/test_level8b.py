@@ -21,7 +21,7 @@ class Level8BSourceSearchTests(unittest.TestCase):
     def test_allowlist_blocks_unauthorized_hosts(self) -> None:
         self.assertEqual(
             set(ALLOWED_HOSTS),
-            {"mapservice.gov.in", "tngis.tn.gov.in", "www.cra.tn.gov.in", "letsencrypt.org"},
+            {"mapservice.gov.in", "tngis.tn.gov.in", "www.cra.tn.gov.in", "letsencrypt.org", "cms.tn.gov.in"},
         )
         with tempfile.TemporaryDirectory() as tmp:
             tpath = Path(tmp)

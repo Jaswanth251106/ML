@@ -61,13 +61,25 @@ Because none of these spreadsheets contain polygon geometries and `Revenue_Villa
 
 ---
 
+## 3c. Inspection of Operator-Supplied `wrd_e_15_2023.pdf` (Tamil Nadu WRD G.O.(Ms) No. 15, Dated 28.03.2023)
+
+The operator provided `https://cms.tn.gov.in/cms_migrated/document/GO/wrd_e_15_2023.pdf`, which was archived unchanged (`1,957,945` bytes, SHA-256 `dc6ebd47d2f38b518797cc7ab9ae7db1ec1807c81b15a3fbc4f717537d0cca14`) under `data/raw/geography/tamil_nadu/cms_go/wrd_e_15_2023.pdf` via `--phase cms_go`.
+
+- **Format:** `28`-page scanned image-based PDF (`pdftotext -table` yields empty text across all `28` pages; inspected visually page by page).
+- **Document subject:** *Water Resources (R1) Department — G.O.(Ms.) No. 15, Dated 28.03.2023*: Dynamic Ground Water Resources Assessment for Tamil Nadu as on March 2022 (`GEC-2015` / `IN-GRES`, National Compilation released `10.11.2022`, SG&SWRDC letters dated `21.11.2022` and `04.01.2023`).
+- **Totals & Category Breakdown (Page 4, Page 7 Abstract, Page 28 Total):** Assesses **1,166** Revenue Firkas (based on 2017 revenue records) across `37` districts (`360` Over Exploited, `78` Critical, `231` Semi-Critical, `463` Safe, `34` Saline / Poor Quality; **`1,166` total**), including `30` Chennai firkas across inner & outer Chennai taluks.
+- **Exact match to `2022` Tamil Nadu GEC labels:** Its category totals (`360 / 78 / 231 / 463 / 34 = 1,166`) match the `1,166` Tamil Nadu `2022` (`assessment_unit_type` blank/`UNSPECIFIED`) rows in `official_labels_corrected.csv` identically, providing official proof that all `1,166` `2022` rows are Revenue Firkas, their parent `District -> Taluk -> Firka` hierarchy (pages `9–28`), and the formal state G.O. approval date (`28.03.2023`).
+- **Why it does NOT finish Level 8B firka boundary collection:** `wrd_e_15_2023.pdf` is a scanned G.O. assessment table (District → Taluk → Firka → GEC category). It contains **no GIS polygon boundaries** and **no village-to-firka mappings**. Level 8B remains **BLOCKED** at Requirement 1 waiting on legally downloadable official Tamil Nadu village/firka polygon boundaries (and a complete village-to-firka table covering the urban Chennai/Coimbatore/Trichy taluks missing from `firka_master.xlsx`).
+
+---
+
 ## 4. Files Created
 
 ### Committed code & handoff docs
 | Path | Purpose |
 |---|---|
 | [__init__.py](file:///e:/classification/level8b_tn_firkas/__init__.py) | Package marker for Level 8B source search and audit tooling |
-| [source_search.py](file:///e:/classification/level8b_tn_firkas/source_search.py) | Paced HTTPS source search strictly allowlisted to `mapservice.gov.in`, `tngis.tn.gov.in`, `www.cra.tn.gov.in`, `letsencrypt.org`; non-overwriting raw archival with SHA-256 + `.meta.json` |
+| [source_search.py](file:///e:/classification/level8b_tn_firkas/source_search.py) | Paced HTTPS source search strictly allowlisted to `mapservice.gov.in`, `tngis.tn.gov.in`, `www.cra.tn.gov.in`, `letsencrypt.org`, `cms.tn.gov.in`; non-overwriting raw archival with SHA-256 + `.meta.json` |
 | [audit_summary.py](file:///e:/classification/level8b_tn_firkas/audit_summary.py) | Offline deterministic audit summary builder producing `source_search_inventory.json` from archived probe responses and `official_labels_corrected.csv` |
 | [tngis_tables.py](file:///e:/classification/level8b_tn_firkas/tngis_tables.py) | Read-only stdlib `.xlsx` parser inspecting TNGIS `firka_master.xlsx`, `Taluk.xlsx`, and `revenue_village.xlsx` into `tngis_master_tables_summary.json` |
 | [test_level8b.py](file:///e:/classification/level8b_tn_firkas/tests/test_level8b.py) | Unit tests for host allowlist enforcement, non-overwrite guarantees, archived source search inventory, and TNGIS Excel master-table metrics |
@@ -78,6 +90,7 @@ Because none of these spreadsheets contain polygon geometries and `Revenue_Villa
 - `data/raw/geography/tamil_nadu/cra/` — archived `tn_gvillages.pdf.http_404.bin`, `cra_home.html`, `cra_index_php.html`, `firka_adm_t.html`, `village_admn_t.html`, `taluk_level_t.html` + `.meta.json`
 - `data/raw/geography/tamil_nadu/source_search/` — archived Bharat Maps REST catalog/layer JSONs (`gismapservice`, `mapserviceserv176`, `AdminGPHierarchy/3` TN count, `Matribhoomi`, etc.) and TNGIS HTML/JS/catalog JSON responses + `.meta.json`
 - `data/raw/geography/tamil_nadu/tngis_tables/` — archived `firka_master.xlsx`, `Taluk.xlsx`, `revenue_village.xlsx` + `.meta.json`
+- `data/raw/geography/tamil_nadu/cms_go/` — archived `wrd_e_15_2023.pdf` + `.meta.json`
 - `data/audit/level8b_tn_firkas/` — `source_search_probes*.json`, `source_search_inventory.json`, and `tngis_master_tables_summary.json`
 
 ## 5. Files Modified
@@ -92,9 +105,10 @@ Because none of these spreadsheets contain polygon geometries and `Revenue_Villa
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase inspect4      ->  exit 0 (TNGIS catalog p20..p120 + swaas/PMAYG/VibrantVillage/REC JSONs archived)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase inspect5      ->  exit 0 (TNGIS dataView/AdminCount + BM GP TN count=14456 archived)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase admin_tables  ->  exit 0 (TNGIS firka_master.xlsx, revenue_village.xlsx, Taluk.xlsx archived)
+.\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase cms_go        ->  exit 0 (wrd_e_15_2023.pdf 1957945 bytes archived)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\audit_summary.py                       ->  exit 0 (GATE: STOPPED_AT_STEP_1_NO_LEGAL_DOWNLOADABLE_VILLAGE_OR_FIRKA_LAYER; Offline TN rows: 4509)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\tngis_tables.py                        ->  exit 0 (firka_master: rows=17312 dists=38 taluks=302 firkas=1155 villages=17276; Taluk.xlsx rows=315, missing_in_fm=14)
-.\.venv\Scripts\python.exe -m unittest level8b_tn_firkas.tests.test_level8b -v        ->  exit 0 (Ran 4 tests in 18.269s, OK)
+.\.venv\Scripts\python.exe -m unittest level8b_tn_firkas.tests.test_level8b -v        ->  exit 0 (Ran 4 tests, OK)
 ```
 
 ## 7. Tests Performed and Actual Results

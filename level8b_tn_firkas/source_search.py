@@ -24,7 +24,13 @@ if str(ROOT) not in sys.path:
 from level4_geography.src.georef_registry import GeoRegistry, utcnow  # noqa: E402
 from level4_geography.src.official_boundary_sources import AccessRefused, Fetcher, sha256_bytes  # noqa: E402
 
-ALLOWED_HOSTS = ["mapservice.gov.in", "tngis.tn.gov.in", "www.cra.tn.gov.in", "letsencrypt.org"]
+ALLOWED_HOSTS = [
+    "mapservice.gov.in",
+    "tngis.tn.gov.in",
+    "www.cra.tn.gov.in",
+    "letsencrypt.org",
+    "cms.tn.gov.in",  # user-provided TN WRD G.O. (2026-12-11)
+]
 CHAIN_CERT_URL = "https://letsencrypt.org/certs/gen-y/root-yr-by-x1.pem"
 CHAIN_CERT_SHA256_DER = "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"
 
@@ -243,6 +249,10 @@ def run_source_search(root: Path = ROOT, phase: str = "initial") -> dict[str, An
         ("TNGIS:revenue_village_xlsx", "https://tngis.tn.gov.in/apps/tngis-redesign/assets/download/excel/revenue_village.xlsx", "tamil_nadu/tngis_tables/revenue_village.xlsx", None),
         ("TNGIS:taluk_xlsx", "https://tngis.tn.gov.in/apps/tngis-redesign/assets/download/excel/Taluk.xlsx", "tamil_nadu/tngis_tables/Taluk.xlsx", None),
     ]
+    cms_go_probes = [
+        # User-supplied Tamil Nadu WRD G.O.(Ms) No. 15 / 2023 PDF
+        ("CMS:wrd_e_15_2023_pdf", "https://cms.tn.gov.in/cms_migrated/document/GO/wrd_e_15_2023.pdf", "tamil_nadu/cms_go/wrd_e_15_2023.pdf", None),
+    ]
     if phase == "initial":
         probes = initial_probes
     elif phase == "followups":
@@ -257,8 +267,19 @@ def run_source_search(root: Path = ROOT, phase: str = "initial") -> dict[str, An
         probes = inspect5_probes
     elif phase == "admin_tables":
         probes = admin_tables_probes
+    elif phase == "cms_go":
+        probes = cms_go_probes
     else:
-        probes = initial_probes + followup_probes + inspect2_probes + inspect3_probes + inspect4_probes + inspect5_probes + admin_tables_probes
+        probes = (
+            initial_probes
+            + followup_probes
+            + inspect2_probes
+            + inspect3_probes
+            + inspect4_probes
+            + inspect5_probes
+            + admin_tables_probes
+            + cms_go_probes
+        )
 
     results = []
     for item in probes:
@@ -277,7 +298,7 @@ def run_source_search(root: Path = ROOT, phase: str = "initial") -> dict[str, An
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Level 8B Tamil Nadu boundary source search")
-    parser.add_argument("--phase", choices=("initial", "followups", "inspect2", "inspect3", "inspect4", "inspect5", "admin_tables", "all"), default="initial")
+    parser.add_argument("--phase", choices=("initial", "followups", "inspect2", "inspect3", "inspect4", "inspect5", "admin_tables", "cms_go", "all"), default="initial")
     args = parser.parse_args()
     run_source_search(ROOT, phase=args.phase)
     return 0

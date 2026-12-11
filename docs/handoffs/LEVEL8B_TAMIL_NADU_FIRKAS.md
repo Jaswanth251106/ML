@@ -41,6 +41,26 @@ Note also the slight official firka count divergence across state registries: `1
 
 ---
 
+## 3b. Read-Only Inspection of Public TNGIS Master Excel Tables (Operator Follow-Up)
+
+Per operator confirmation, the public unauthenticated Excel master links exposed on the TNGIS homepage carousel (`#admin_owl`, `tngis_main.js` L1390–1398 — no `check_download_auth` gate) were archived under `data/raw/geography/tamil_nadu/tngis_tables/` and inspected read-only via [tngis_tables.py](file:///e:/classification/level8b_tn_firkas/tngis_tables.py) into `data/audit/level8b_tn_firkas/tngis_master_tables_summary.json` (kept strictly local/offline; no raw tables exported or pushed):
+
+| File | SHA-256 | Data Rows & Scope | Key Schema & Observations | Geometry Included? |
+|---|---|---|---|---|
+| `firka_master.xlsx` | `be7dd163f1855a96366542973ba47d9ad07025e5aab535f7002f939c16be6cb0` | `17,312` rows on sheet `firkha_master202402210743` (`38` districts, `302` taluks, **`1,155` firkas**, `17,276` unique village LGD codes, `0` empty firka rows) | Maps District (Rev + LGD + Name) → Taluk (Rev + LGD + Name) → Village (Rev + LGD + Name) → Firka (Rev + Name) → Zone → Division. Explains why CRA `tn_gvillages.pdf` (`404`) was partially superseded by TNGIS tabular data, **but** omits `14` LGD taluk entries vs `Taluk.xlsx`: `11` urban Chennai taluks (`AMBATTUR`, `AMINJIKARAI`, `AYANAVARAM`, `EGMORE`, `GUINDY`, `MAMBALAM`, `MYLAPORE`, `PERAMBUR`, `PURASAIVAKKAM`, `TONDIARPET`, `VELACHERI`), `COIMBATORE SOUTH`, `VALPARAI` (`5900`), and `THIRUCHIRAPALLI - WEST` (accounting for the `1,155` vs `1,195`/`1,197` firka gap), while using temporary taluk codes `9997`–`9999` for `VALPARAI`, `MUTHPETTAI`, and `VANAPURAM`. | **No** |
+| `Taluk.xlsx` | `92d82001797d641c218c692ceba6d117f7f47f24b34ec3d7f61b8ea78ea8d382` | `315` rows on `Sheet1` | Official District & Taluk Revenue + LGD codes and English/Tamil names. | **No** |
+| `revenue_village.xlsx` | `ac849099da992214f6b8d6ce323621f3d5fc50f577e8f4efc7e624a232f4ad35` | `17,277` rows on `Sheet1` + `25` updated-code rows on `Sheet2` | District, Taluk, Village Revenue + LGD codes and English/Tamil names (no firka column; `firka_master.xlsx` holds the firka hierarchy). | **No** |
+
+**Baseline exact uppercase string overlap `(district, unit_name)` against TN GEC labels (before normalization):**
+- `2024 FIRKA` (`1,202` rows): `986` match `firka_master.xlsx` firka names within district (`82.0%`) before spelling/Chennai-zone normalization.
+- `2025 FIRKA` (`1,202` rows): `993` match `firka_master.xlsx` firka names within district (`82.6%`).
+- `2022 UNSPECIFIED` (`1,166` rows): `633` match `firka_master.xlsx` firkas (`54.3%`).
+- `2023` / `2024` / `2025 UNSPECIFIED` (`313` rows each): `224` of `313` (`71.6%`) match `Taluk.xlsx` taluk names within district before normalization.
+
+Because none of these spreadsheets contain polygon geometries and `Revenue_Villages_Boundary.zip` / `Taluk.zip` remain login-gated and TNeGA-restricted, the Requirement 1 **BLOCKED** stop gate remains unchanged.
+
+---
+
 ## 4. Files Created
 
 ### Committed code & handoff docs
@@ -49,14 +69,16 @@ Note also the slight official firka count divergence across state registries: `1
 | [__init__.py](file:///e:/classification/level8b_tn_firkas/__init__.py) | Package marker for Level 8B source search and audit tooling |
 | [source_search.py](file:///e:/classification/level8b_tn_firkas/source_search.py) | Paced HTTPS source search strictly allowlisted to `mapservice.gov.in`, `tngis.tn.gov.in`, `www.cra.tn.gov.in`, `letsencrypt.org`; non-overwriting raw archival with SHA-256 + `.meta.json` |
 | [audit_summary.py](file:///e:/classification/level8b_tn_firkas/audit_summary.py) | Offline deterministic audit summary builder producing `source_search_inventory.json` from archived probe responses and `official_labels_corrected.csv` |
-| [test_level8b.py](file:///e:/classification/level8b_tn_firkas/tests/test_level8b.py) | Unit tests for host allowlist enforcement, non-overwrite guarantees, and archived source search inventory verification |
+| [tngis_tables.py](file:///e:/classification/level8b_tn_firkas/tngis_tables.py) | Read-only stdlib `.xlsx` parser inspecting TNGIS `firka_master.xlsx`, `Taluk.xlsx`, and `revenue_village.xlsx` into `tngis_master_tables_summary.json` |
+| [test_level8b.py](file:///e:/classification/level8b_tn_firkas/tests/test_level8b.py) | Unit tests for host allowlist enforcement, non-overwrite guarantees, archived source search inventory, and TNGIS Excel master-table metrics |
 | [LEVEL8B_TAMIL_NADU_FIRKAS.md](file:///e:/classification/docs/handoffs/LEVEL8B_TAMIL_NADU_FIRKAS.md) | This Level 8B handoff report |
 
 ### Local raw archives & audit artifacts (not committed if gitignored/local data)
 - `data/checkpoints/level8b_tn_firkas.sqlite` — separate Level 8B `GeoRegistry` SQLite checkpoint tracking probe statuses and request ledger
 - `data/raw/geography/tamil_nadu/cra/` — archived `tn_gvillages.pdf.http_404.bin`, `cra_home.html`, `cra_index_php.html`, `firka_adm_t.html`, `village_admn_t.html`, `taluk_level_t.html` + `.meta.json`
 - `data/raw/geography/tamil_nadu/source_search/` — archived Bharat Maps REST catalog/layer JSONs (`gismapservice`, `mapserviceserv176`, `AdminGPHierarchy/3` TN count, `Matribhoomi`, etc.) and TNGIS HTML/JS/catalog JSON responses + `.meta.json`
-- `data/audit/level8b_tn_firkas/` — `source_search_probes*.json` and `source_search_inventory.json`
+- `data/raw/geography/tamil_nadu/tngis_tables/` — archived `firka_master.xlsx`, `Taluk.xlsx`, `revenue_village.xlsx` + `.meta.json`
+- `data/audit/level8b_tn_firkas/` — `source_search_probes*.json`, `source_search_inventory.json`, and `tngis_master_tables_summary.json`
 
 ## 5. Files Modified
 - None outside `level8b_tn_firkas/` and `docs/handoffs/LEVEL8B_TAMIL_NADU_FIRKAS.md`. Existing `MILESTONES.md`, `config/project.json`, checkpoints, environmental exports, `E:\Aqua`, and parallel workspace folders (`level7b_more_data/`, `level7c_features/`, etc.) were left untouched.
@@ -69,15 +91,17 @@ Note also the slight official firka count divergence across state registries: `1
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase inspect3      ->  exit 0 (TNGIS download/API catalog p0, CRA index.php, remaining BM serv176 folders archived)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase inspect4      ->  exit 0 (TNGIS catalog p20..p120 + swaas/PMAYG/VibrantVillage/REC JSONs archived)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase inspect5      ->  exit 0 (TNGIS dataView/AdminCount + BM GP TN count=14456 archived)
+.\.venv\Scripts\python.exe -B level8b_tn_firkas\source_search.py --phase admin_tables  ->  exit 0 (TNGIS firka_master.xlsx, revenue_village.xlsx, Taluk.xlsx archived)
 .\.venv\Scripts\python.exe -B level8b_tn_firkas\audit_summary.py                       ->  exit 0 (GATE: STOPPED_AT_STEP_1_NO_LEGAL_DOWNLOADABLE_VILLAGE_OR_FIRKA_LAYER; Offline TN rows: 4509)
-.\.venv\Scripts\python.exe -m unittest level8b_tn_firkas.tests.test_level8b -v        ->  exit 0 (Ran 3 tests in 1.464s, OK)
+.\.venv\Scripts\python.exe -B level8b_tn_firkas\tngis_tables.py                        ->  exit 0 (firka_master: rows=17312 dists=38 taluks=302 firkas=1155 villages=17276; Taluk.xlsx rows=315, missing_in_fm=14)
+.\.venv\Scripts\python.exe -m unittest level8b_tn_firkas.tests.test_level8b -v        ->  exit 0 (Ran 4 tests in 18.269s, OK)
 ```
 
 ## 7. Tests Performed and Actual Results
 | Test / check | Command | Result | Notes |
 |---|---|---|---|
-| Level 8B unit suite (`3` tests: allowlist enforcement, non-overwrite guard, archived source-search inventory) | `.\.venv\Scripts\python.exe -m unittest level8b_tn_firkas.tests.test_level8b -v` | **PASS** | `3` passed, `0` failed, `0` skipped (`1.464s`) |
-| Offline audit inventory rebuild | `.\.venv\Scripts\python.exe -B level8b_tn_firkas\audit_summary.py` | **PASS** | Emitted `source_search_inventory.json` deterministically |
+| Level 8B unit suite (`4` tests: allowlist enforcement, non-overwrite guard, archived source-search inventory, TNGIS Excel summary) | `.\.venv\Scripts\python.exe -m unittest level8b_tn_firkas.tests.test_level8b -v` | **PASS** | `4` passed, `0` failed, `0` skipped (`18.269s`) |
+| Offline audit inventory & TNGIS table rebuild | `.\.venv\Scripts\python.exe -B level8b_tn_firkas\audit_summary.py` and `tngis_tables.py` | **PASS** | Emitted `source_search_inventory.json` and `tngis_master_tables_summary.json` deterministically |
 
 ## 8. Blockers
 1. **No legally downloadable official Tamil Nadu village or firka polygon layer:**

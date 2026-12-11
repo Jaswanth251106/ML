@@ -237,6 +237,12 @@ def run_source_search(root: Path = ROOT, phase: str = "initial") -> dict[str, An
         # Bharat Maps Layer 3 (Gram Panchayat) TN count check (confirm GP != 16,744 Revenue Villages)
         ("BM:gp_tn_count", "https://mapservice.gov.in/mapserviceserv176/rest/services/Panchayat/AdminGPHierarchy/MapServer/3/query?where=STNAME%3D%27TAMIL%20NADU%27&returnCountOnly=true&f=json", "tamil_nadu/source_search/bm_gp_tn_count.json", None),
     ]
+    admin_tables_probes = [
+        # Public homepage carousel links (#admin_owl in tngis_main.js L1390-1398; no auth gate)
+        ("TNGIS:firka_master_xlsx", "https://tngis.tn.gov.in/apps/tngis-redesign/assets/download/excel/firka_master.xlsx", "tamil_nadu/tngis_tables/firka_master.xlsx", None),
+        ("TNGIS:revenue_village_xlsx", "https://tngis.tn.gov.in/apps/tngis-redesign/assets/download/excel/revenue_village.xlsx", "tamil_nadu/tngis_tables/revenue_village.xlsx", None),
+        ("TNGIS:taluk_xlsx", "https://tngis.tn.gov.in/apps/tngis-redesign/assets/download/excel/Taluk.xlsx", "tamil_nadu/tngis_tables/Taluk.xlsx", None),
+    ]
     if phase == "initial":
         probes = initial_probes
     elif phase == "followups":
@@ -249,8 +255,10 @@ def run_source_search(root: Path = ROOT, phase: str = "initial") -> dict[str, An
         probes = inspect4_probes
     elif phase == "inspect5":
         probes = inspect5_probes
+    elif phase == "admin_tables":
+        probes = admin_tables_probes
     else:
-        probes = initial_probes + followup_probes + inspect2_probes + inspect3_probes + inspect4_probes + inspect5_probes
+        probes = initial_probes + followup_probes + inspect2_probes + inspect3_probes + inspect4_probes + inspect5_probes + admin_tables_probes
 
     results = []
     for item in probes:
@@ -269,7 +277,7 @@ def run_source_search(root: Path = ROOT, phase: str = "initial") -> dict[str, An
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Level 8B Tamil Nadu boundary source search")
-    parser.add_argument("--phase", choices=("initial", "followups", "inspect2", "inspect3", "inspect4", "inspect5", "all"), default="initial")
+    parser.add_argument("--phase", choices=("initial", "followups", "inspect2", "inspect3", "inspect4", "inspect5", "admin_tables", "all"), default="initial")
     args = parser.parse_args()
     run_source_search(ROOT, phase=args.phase)
     return 0

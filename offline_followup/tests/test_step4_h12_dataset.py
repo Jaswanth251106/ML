@@ -173,11 +173,14 @@ class Fixture:
                              blocks="geo/blocks.geojson", states="geo/states.geojson", raw_rainfall="raw",
                              pins=pins, pilot_states=STATES2)
 
-    def approvals(self, approve=True) -> Path:
+    def approvals(self, approve=True, variants=False, name="decisions.json") -> Path:
+        opts = dict(s4.IMPLEMENTED_OPTIONS)
+        if variants:
+            opts.update({k: v for k, v in s4.VARIANT_OPTIONS.values()})
         dec = {"decisions": {k: ({"status": "APPROVED", "approved_option": v, "approved_by": "fixture operator",
                                   "approved_on": "2026-12-10T12:00:00+05:30"} if approve else {"status": "PENDING"})
-                             for k, v in s4.IMPLEMENTED_OPTIONS.items()}}
-        p = self.root / "decisions.json"
+                             for k, v in opts.items()}}
+        p = self.root / name
         p.write_text(json.dumps(dec), encoding="utf-8")
         return p
 
@@ -507,8 +510,9 @@ class FixtureEndToEndTests(unittest.TestCase):
         dec = self.fx.approvals(approve=True)
         m1 = s4.build_feature_table(self.fx.inp, self.fx.root / "feat1", dec, log=lambda *a: None)
         m2 = s4.build_feature_table(self.fx.inp, self.fx.root / "feat2", dec, log=lambda *a: None)
-        self.assertEqual(m1["sha256"], m2["sha256"])
-        rows = read_csv(self.fx.root / "feat1" / "h12_feature_table_gwl_rf_primary.csv.gz")
+        self.assertEqual(m1["datasets"]["PRIMARY"]["sha256"], m2["datasets"]["PRIMARY"]["sha256"])
+        self.assertTrue(m1["inputs_unchanged"])
+        rows = read_csv(self.fx.root / "feat1" / "PRIMARY" / "h12_feature_table_gwl_rf_primary.csv.gz")
         self.assertEqual([(r["block_lgd"], r["target_year"]) for r in rows], [("1001", "2023")])
         r = rows[0]
         self.assertEqual(r["gwl_manual_n_stations"], "1")
@@ -523,6 +527,106 @@ class FixtureEndToEndTests(unittest.TestCase):
         feats = [c["column"] for c in s4.feature_dictionary() if c["role"] == "FEATURE"]
         s4.check_predictor_columns(feats)
         self.assertNotIn("official_category", feats)
+
+    # ---------------------------------------------------------------- Level 2: separate variant datasets
+    def test_variants_not_built_without_their_own_decisions(self):
+        m = s4.build_feature_table(self.fx.inp, self.fx.root / "feat_novar", self.fx.approvals(approve=True),
+                                   log=lambda *a: None)
+        self.assertEqual(m["datasets"]["PRIMARY"]["status"], "BUILT_PENDING_INDEPENDENT_VERIFICATION")
+        for name in ("GWL_ONLY", "MANUAL_GE2"):
+            self.assertEqual(m["datasets"][name]["status"], "NOT_AUTHORIZED")
+            self.assertFalse((self.fx.root / "feat_novar" / name).exists())
+
+    def test_three_datasets_are_separate_files_with_own_manifests(self):
+        dec = self.fx.approvals(approve=True, variants=True, name="decisions_var.json")
+        out = self.fx.root / "feat_var"
+        m = s4.build_feature_table(self.fx.inp, out, dec, log=lambda *a: None)
+        self.assertTrue(m["inputs_unchanged"])
+        feats = [c["column"] for c in s4.feature_dictionary() if c["role"] == "FEATURE"]
+        self.assertEqual(len(feats), 16)
+        for name, spec in s4.DATASETS.items():
+            d = out / name
+            dm = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(dm["dataset"], name)
+            self.assertEqual(sorted(dm["never_pool_with"]), sorted(k for k in s4.DATASETS if k != name))
+            self.assertEqual(dm["sha256"], sha(d / spec["file"]))
+            self.assertEqual(sorted(p.name for p in d.iterdir()),
+                             sorted([spec["file"], "manifest.json", "feature_observation_dates.csv"]))
+            rows = read_csv(d / spec["file"])
+            self.assertEqual(len(rows), dm["rows"])
+            for col in ("block_lgd", "district_lgd_code", "state", "target_year", "official_category",
+                        "baseline_persistence_prior_category", *feats):
+                self.assertIn(col, rows[0])
+            for o in read_csv(d / "feature_observation_dates.csv"):
+                for k in ("gwl_obs_last_date", "rf_obs_last_date"):
+                    if o[k]:
+                        self.assertLessEqual(o[k], o["prediction_cutoff"])
+        self.assertEqual(m["datasets"]["GWL_ONLY"]["rows"], 1)
+        self.assertEqual(m["datasets"]["MANUAL_GE2"]["rows"], 1)
+        dm = json.loads((out / "GWL_ONLY" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(c.startswith("gwl_") for c in dm["design_predictors"]))
+        self.assertEqual(len(dm["design_predictors"]), 12)
+
+
+def _cand(block="9", t=2023, cat="Safe"):
+    c = {k: "" for k in ("state", "district_lgd_code", "label_publication_date", "earliest_verified_availability",
+                         "prediction_cutoff", "fit_eligible_when_heldout_2023", "fit_eligible_when_heldout_2024",
+                         "fit_eligible_when_heldout_2025", "baseline_persistence_prior_category",
+                         "baseline_persistence_prior_year", "source_record_id", "source_document_sha256")}
+    c.update({"candidate_id": f"{block}|{t}|x", "block_lgd": block, "target_year": t, "official_category": cat})
+    return c
+
+
+def _gwf(pre, post, dmin=date(2021, 4, 10), dmax=date(2021, 11, 20)):
+    return {"pre": pre, "post": post, "fluct": pre - post, "window": (pre + post) / 2, "march": None,
+            "dmin": dmin, "dmax": dmax}
+
+
+class Level2FeatureRowTests(unittest.TestCase):
+    ID_COLS = list(_cand().keys())
+    FEATS = [c["column"] for c in s4.feature_dictionary() if c["role"] == "FEATURE"]
+    RF = {"mean": 2.0, "jjas": 5.0, "wet": 0.2, "completeness": 0.95, "dmin": date(2021, 4, 1),
+          "dmax": date(2022, 3, 31)}
+
+    def _gw(self, primary=(), ge2=()):
+        return {"primary": {("9", 2023, "Manual"): list(primary)} if primary else {},
+                "ge2": {("9", 2023, "Manual"): list(ge2)} if ge2 else {}}
+
+    def test_ge2_gate_uses_two_reading_manual_stations(self):
+        gw = self._gw(primary=[_gwf(6, 2)], ge2=[_gwf(6, 2), _gwf(10, 4)])
+        rf = {("9", 2023): [self.RF]}
+        p, _ = s4._feature_row(_cand(), self.ID_COLS, gw, rf, "primary", True, self.FEATS)
+        g, _ = s4._feature_row(_cand(), self.ID_COLS, gw, rf, "ge2", True, self.FEATS)
+        self.assertEqual((p["gwl_manual_n_stations"], p["gwl_manual_pre_monsoon_depth_m"]), (1, "6.0000"))
+        self.assertEqual((g["gwl_manual_n_stations"], g["gwl_manual_pre_monsoon_depth_m"]), (2, "8.0000"))
+
+    def test_observation_after_cutoff_refused(self):
+        gw = self._gw(primary=[_gwf(6, 2, dmax=date(2022, 4, 1))])           # one day after C(2023)
+        with self.assertRaises(ValueError):
+            s4._feature_row(_cand(), self.ID_COLS, gw, {("9", 2023): [self.RF]}, "primary", True, self.FEATS)
+
+    def test_observation_before_window_refused(self):
+        gw = self._gw(primary=[_gwf(6, 2, dmin=date(2021, 3, 31))])
+        with self.assertRaises(RuntimeError):
+            s4._feature_row(_cand(), self.ID_COLS, gw, {("9", 2023): [self.RF]}, "primary", True, self.FEATS)
+
+    def test_gwl_only_rainfall_missing_is_never_zero_filled(self):
+        gw = self._gw(primary=[_gwf(6, 2)])
+        r, o = s4._feature_row(_cand(), self.ID_COLS, gw, {}, "primary", False, self.FEATS)
+        self.assertEqual(r["rf_n_stations"], 0)
+        for c in ("rf_mean_daily_mm", "rf_monsoon_jjas_mean_daily_mm", "rf_wet_day_fraction"):
+            self.assertEqual(r[c], "")
+        self.assertEqual(o["rf_obs_last_date"], "")
+        with self.assertRaises(RuntimeError):                                  # PRIMARY needs rainfall
+            s4._feature_row(_cand(), self.ID_COLS, gw, {}, "primary", True, self.FEATS)
+
+    def test_variant_authorization_requires_exact_option(self):
+        ok = {"status": "APPROVED", "approved_by": "op", "approved_on": "2026-12-10T12:00:00+05:30"}
+        dec = {"decisions": {"V3-D4": dict(ok, approved_option="GE4_PRIMARY_ONLY"),
+                             "S4-D4": dict(ok, approved_option="AUTHORIZE_SEPARATE_GWL_ONLY_SENSITIVITY")}}
+        v = s4.authorized_variants(dec)
+        self.assertTrue(v["MANUAL_GE2"])
+        self.assertEqual(v["GWL_ONLY"], [])
 
 
 if __name__ == "__main__":

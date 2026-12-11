@@ -1,0 +1,377 @@
+{
+ "build_manifest_sha256": "b40664699a044dffa3cbae81c6a73229916b4868443185e9baf7f60f116d1a45",
+ "inputs_unchanged": true,
+ "statistics_target_years": [
+  2022,
+  2023,
+  2024
+ ],
+ "datasets": {
+  "PRIMARY": {
+   "file": "h12_feature_table_gwl_rf_primary.csv.gz",
+   "sha256": "b5de29869dc664a7c877ecdd73c7899663c2d6ebe6c28a17e2d54828f4fcf13a",
+   "rows": 233,
+   "development_rows": 181,
+   "problems": [],
+   "leakage_checked_rows": 233,
+   "class_counts": {
+    "Safe": 78,
+    "Semi-Critical": 17,
+    "Over-Exploited": 126,
+    "Critical": 12
+   },
+   "rows_by_target_year": {
+    "2022": 35,
+    "2023": 46,
+    "2024": 100,
+    "2025": 52
+   },
+   "persistence": {
+    "overall": {
+     "rows": 181,
+     "rows_with_prior": 0,
+     "same_as_prior": 0,
+     "persistence_rate": null,
+     "prior_coverage": 0.0
+    },
+    "by_state": {
+     "Madhya Pradesh": {
+      "rows": 48,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Odisha": {
+      "rows": 18,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Rajasthan": {
+      "rows": 115,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     }
+    },
+    "by_class": {
+     "Safe": {
+      "rows": 64,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Semi-Critical": {
+      "rows": 12,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Critical": {
+      "rows": 10,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Over-Exploited": {
+      "rows": 95,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     }
+    },
+    "by_target_year": {
+     "2022": {
+      "rows": 35,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2023": {
+      "rows": 46,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2024": {
+      "rows": 100,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2025": {
+      "rows": 0,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": null
+     }
+    }
+   },
+   "dry_run": {
+    "dry_run_rows": 233,
+    "built_rows": 233,
+    "only_in_build": 0,
+    "only_in_dry_run": 0,
+    "label_differences": 0
+   },
+   "published_dry_run_total": 233,
+   "heldout_2025_rows": 52,
+   "heldout_2025_rows_with_prior_label_match_NOT_COMPUTED": 52
+  },
+  "GWL_ONLY": {
+   "file": "h12_feature_table_gwl_only_sensitivity.csv.gz",
+   "sha256": "73de7f08a60ce66134ed36aee5023d0f85453b4eae0e5646bf70af59ddb31a9f",
+   "rows": 1165,
+   "development_rows": 803,
+   "problems": [],
+   "leakage_checked_rows": 1165,
+   "class_counts": {
+    "Over-Exploited": 189,
+    "Safe": 854,
+    "Semi-Critical": 100,
+    "Critical": 22
+   },
+   "rows_by_target_year": {
+    "2022": 146,
+    "2023": 180,
+    "2024": 477,
+    "2025": 362
+   },
+   "persistence": {
+    "overall": {
+     "rows": 803,
+     "rows_with_prior": 0,
+     "same_as_prior": 0,
+     "persistence_rate": null,
+     "prior_coverage": 0.0
+    },
+    "by_state": {
+     "Madhya Pradesh": {
+      "rows": 249,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Odisha": {
+      "rows": 430,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Rajasthan": {
+      "rows": 124,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     }
+    },
+    "by_class": {
+     "Safe": {
+      "rows": 602,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Semi-Critical": {
+      "rows": 59,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Critical": {
+      "rows": 14,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Over-Exploited": {
+      "rows": 128,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     }
+    },
+    "by_target_year": {
+     "2022": {
+      "rows": 146,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2023": {
+      "rows": 180,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2024": {
+      "rows": 477,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2025": {
+      "rows": 0,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": null
+     }
+    }
+   },
+   "dry_run": {
+    "dry_run_rows": 1165,
+    "built_rows": 1165,
+    "only_in_build": 0,
+    "only_in_dry_run": 0,
+    "label_differences": 0
+   },
+   "published_dry_run_total": 1165,
+   "heldout_2025_rows": 362,
+   "heldout_2025_rows_with_prior_label_match_NOT_COMPUTED": 362
+  },
+  "MANUAL_GE2": {
+   "file": "h12_feature_table_manual_ge2_variant.csv.gz",
+   "sha256": "2209fc56d2640abda857ed96d9819515c9d8a0e58ea0138f0c7750f71163af7b",
+   "rows": 367,
+   "development_rows": 303,
+   "problems": [],
+   "leakage_checked_rows": 367,
+   "class_counts": {
+    "Safe": 90,
+    "Semi-Critical": 26,
+    "Over-Exploited": 228,
+    "Critical": 23
+   },
+   "rows_by_target_year": {
+    "2022": 93,
+    "2023": 88,
+    "2024": 122,
+    "2025": 64
+   },
+   "persistence": {
+    "overall": {
+     "rows": 303,
+     "rows_with_prior": 0,
+     "same_as_prior": 0,
+     "persistence_rate": null,
+     "prior_coverage": 0.0
+    },
+    "by_state": {
+     "Madhya Pradesh": {
+      "rows": 49,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Odisha": {
+      "rows": 18,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Rajasthan": {
+      "rows": 236,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     }
+    },
+    "by_class": {
+     "Safe": {
+      "rows": 76,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Semi-Critical": {
+      "rows": 20,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Critical": {
+      "rows": 19,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "Over-Exploited": {
+      "rows": 188,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     }
+    },
+    "by_target_year": {
+     "2022": {
+      "rows": 93,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2023": {
+      "rows": 88,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2024": {
+      "rows": 122,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": 0.0
+     },
+     "2025": {
+      "rows": 0,
+      "rows_with_prior": 0,
+      "same_as_prior": 0,
+      "persistence_rate": null,
+      "prior_coverage": null
+     }
+    }
+   },
+   "dry_run": {
+    "dry_run_rows": 367,
+    "built_rows": 367,
+    "only_in_build": 0,
+    "only_in_dry_run": 0,
+    "label_differences": 0
+   },
+   "published_dry_run_total": 367,
+   "heldout_2025_rows": 64,
+   "heldout_2025_rows_with_prior_label_match_NOT_COMPUTED": 64
+  }
+ }
+}

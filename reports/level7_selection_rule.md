@@ -6,8 +6,9 @@
 - **Authority:** the operator's Level 7D brief (2026-12-11).
   - The brief states the evaluation design. It replaces the "rolling-origin backtest on 2023 and 2024" in ADR-0019 decision 4, because a 2023 backtest has 0 fit rows (Level 7B §2.6).
   - The ADR text itself still needs that amendment from its owner.
-- **Code pinned:** `level7d_model/model_v2.py` together with the modelling code it reuses (`h12_level4.py`, `h12_level3.py`, `offline_preparation/modeling/metrics.py`, `splits.py`). The code hash (CRLF normalised, see `model_v2.code_sha`) is `7fb0dcdf985ad97ee38806f3fff2d45a0ae78aea849fdf66dfafb67ae4d53efb`.
+- **Code pinned:** `level7d_model/model_v2.py` together with the modelling code it reuses (`h12_level4.py`, `h12_level3.py`, `offline_preparation/modeling/metrics.py`, `splits.py`). The code hash (CRLF normalised, see `model_v2.code_sha`) is `81ccf0eda7d3d82a95691969979ec0b8861d3a7630e039089c45de7bb54bb5b3`.
 - **Data pinned:** Level 7C release `level7c_features_v2_20261211`, table `GWL_IMD_PRIMARY/h12_v2_feature_table_gwl_imd_primary.csv.gz`, sha256 `ec566ff2df01bd738b66a43850595d4544d2df2d2c2d831350b0c256822c508b`.
+- **Amendment (before any training):** the first commit of this file (f163fb3) pinned code `7fb0dcdf…`. Its guard decoded `git show` output as cp1252, so it could never match this UTF-8 file. Only the guard's decoding changed (`encoding="utf-8"`). The code hash was re-pinned. No model had been trained.
 - **Enforcement:** the `cv`, `select` and `backtest` commands refuse to run unless all of these hold:
   - this file is committed in `HEAD`;
   - the working copy is identical to `HEAD`;

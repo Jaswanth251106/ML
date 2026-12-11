@@ -1,0 +1,657 @@
+{
+ "model_version": "classification-h12-v1",
+ "model_file": "model.joblib",
+ "model_sha256": "816469d8b4e87110d41932994f357d993715920715713114ed33baf2a4bda58b",
+ "model_bytes": 193770,
+ "estimator": {
+  "level4_candidate": "hist_gradient_boosting|none|ordinal",
+  "hyperparameters": {
+   "estimator__clf__min_samples_leaf": 5,
+   "estimator__clf__max_leaf_nodes": 7,
+   "estimator__clf__max_iter": 200,
+   "estimator__clf__max_depth": null,
+   "estimator__clf__learning_rate": 0.1,
+   "estimator__clf__l2_regularization": 1.0
+  },
+  "hyperparameter_source": "reports/level4_test2025.json (tuned in Level 4 on the 2025 fit rows; not re-tuned)",
+  "description": "Ordinal (Frank & Hall cumulative binary) HistGradientBoostingClassifier, no class weights, no resampling; missing values handled natively.",
+  "code": "model3_classification/src/h12_level4.py (OrdinalClassifier, build)",
+  "code_sha256": "e414356a04b0b1ff48138aadf1507726cd29c9442389218c965773c7a78596c6"
+ },
+ "feature_names": [
+  "gwl_manual_n_stations",
+  "gwl_manual_pre_monsoon_depth_m",
+  "gwl_manual_post_monsoon_depth_m",
+  "gwl_manual_fluctuation_m",
+  "gwl_manual_window_median_depth_m",
+  "gwl_manual_march_recession_depth_m",
+  "gwl_telemetric_n_stations",
+  "gwl_telemetric_pre_monsoon_depth_m",
+  "gwl_telemetric_post_monsoon_depth_m",
+  "gwl_telemetric_fluctuation_m",
+  "gwl_telemetric_window_median_depth_m",
+  "gwl_telemetric_march_recession_depth_m",
+  "rf_n_stations",
+  "rf_mean_daily_mm",
+  "rf_monsoon_jjas_mean_daily_mm",
+  "rf_wet_day_fraction"
+ ],
+ "count_features": [
+  "gwl_manual_n_stations",
+  "gwl_telemetric_n_stations",
+  "rf_n_stations"
+ ],
+ "class_order": [
+  "Safe",
+  "Semi-Critical",
+  "Critical",
+  "Over-Exploited"
+ ],
+ "feature_ranges": {
+  "gwl_manual_n_stations": [
+   0.0,
+   73.0
+  ],
+  "gwl_manual_pre_monsoon_depth_m": [
+   1.5,
+   94.9
+  ],
+  "gwl_manual_post_monsoon_depth_m": [
+   0.89,
+   94.8
+  ],
+  "gwl_manual_fluctuation_m": [
+   -4.4,
+   19.95
+  ],
+  "gwl_manual_window_median_depth_m": [
+   1.19,
+   94.85
+  ],
+  "gwl_manual_march_recession_depth_m": [
+   0.995,
+   70.7515
+  ],
+  "gwl_telemetric_n_stations": [
+   0.0,
+   6.0
+  ],
+  "gwl_telemetric_pre_monsoon_depth_m": [
+   1.5005,
+   89.214
+  ],
+  "gwl_telemetric_post_monsoon_depth_m": [
+   0.25,
+   89.603
+  ],
+  "gwl_telemetric_fluctuation_m": [
+   -6.7557,
+   45.666
+  ],
+  "gwl_telemetric_window_median_depth_m": [
+   1.0842,
+   89.333
+  ],
+  "gwl_telemetric_march_recession_depth_m": [
+   1.205,
+   89.375
+  ],
+  "rf_n_stations": [
+   1.0,
+   3.0
+  ],
+  "rf_mean_daily_mm": [
+   0.0685,
+   6.6722
+  ],
+  "rf_monsoon_jjas_mean_daily_mm": [
+   0.0,
+   19.4083
+  ],
+  "rf_wet_day_fraction": [
+   0.0027,
+   0.2877
+  ]
+ },
+ "minimum_input": {
+  "description": "Same gate the MANUAL_GE2 training rows passed (offline_followup/step4_h12_dataset.py _feature_row): >= 1 groundwater group with >= 1 station and its four seasonal depth features, and >= 1 rainfall station with mean daily rainfall and wet-day fraction.",
+  "gwl_groups": [
+   {
+    "name": "Manual",
+    "count": "gwl_manual_n_stations",
+    "required": [
+     "gwl_manual_pre_monsoon_depth_m",
+     "gwl_manual_post_monsoon_depth_m",
+     "gwl_manual_fluctuation_m",
+     "gwl_manual_window_median_depth_m"
+    ]
+   },
+   {
+    "name": "Telemetric",
+    "count": "gwl_telemetric_n_stations",
+    "required": [
+     "gwl_telemetric_pre_monsoon_depth_m",
+     "gwl_telemetric_post_monsoon_depth_m",
+     "gwl_telemetric_fluctuation_m",
+     "gwl_telemetric_window_median_depth_m"
+    ]
+   }
+  ],
+  "rainfall": {
+   "count": "rf_n_stations",
+   "required": [
+    "rf_mean_daily_mm",
+    "rf_wet_day_fraction"
+   ]
+  }
+ },
+ "dataset": {
+  "name": "MANUAL_GE2",
+  "release": "step4_h12_20261210",
+  "file": "data/processed/h12/step4_h12_20261210/MANUAL_GE2/h12_feature_table_manual_ge2_variant.csv.gz",
+  "sha256": "2209fc56d2640abda857ed96d9819515c9d8a0e58ea0138f0c7750f71163af7b",
+  "manifest_sha256": "3fe0d188423e9730a0f1462d6ea0f1a55f3bce086b2d19f8c8d5e93fe77a686f",
+  "design": "V3-D4 sensitivity: as PRIMARY, but the Manual GWL group uses stations with >= 2 same-cycle readings (pre Apr-May T-2 before post Oct-Dec T-2); Telemetric keeps the >= 4 gate.",
+  "status": "BUILT_PENDING_INDEPENDENT_VERIFICATION"
+ },
+ "label_source": {
+  "authority": "Official CGWB/GEC Dynamic Ground Water Resources assessments",
+  "snapshot": "step2_v2_20261210 (offline_followup/step2_v2_publication.py)",
+  "column": "official_category",
+  "unit": "BLOCK",
+  "polygons": "Bharat Maps BLOCK 2017 (applied to 2022-2025 labels; vintage equivalence unverified)"
+ },
+ "label_basis": "Trained on official CGWB/GEC Dynamic Ground Water Resources assessment categories (BLOCK units; label snapshot step2_v2_20261210, publication-gated). The prediction is a model estimate of the category for 31 March of target_year, not the official category.",
+ "cutoff_rule": {
+  "contract": "ADR-0017 H12",
+  "target_reference_date": "31 March T",
+  "prediction_cutoff": "C(T) = 31 March T-1",
+  "feature_window": "1 April T-2 .. 31 March T-1",
+  "fit_rule": "a label is used for fitting only once published (earliest_verified_availability <= training date)"
+ },
+ "scope": {
+  "states": [
+   "Madhya Pradesh",
+   "Odisha",
+   "Rajasthan"
+  ],
+  "unit": "BLOCK",
+  "horizon": "H12"
+ },
+ "training": {
+  "timestamp": "2026-12-11T14:12:03+05:30",
+  "rows": 367,
+  "rows_total_in_dataset": 367,
+  "eligibility": "official category present and earliest_verified_availability <= 2026-12-11; rows excluded: 0",
+  "target_years": [
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "rows_by_year": {
+   "2022": 93,
+   "2023": 88,
+   "2024": 122,
+   "2025": 64
+  },
+  "rows_by_state": {
+   "Madhya Pradesh": 64,
+   "Odisha": 18,
+   "Rajasthan": 285
+  },
+  "class_counts": {
+   "Safe": 90,
+   "Semi-Critical": 26,
+   "Critical": 23,
+   "Over-Exploited": 228
+  },
+  "rows_by_state_year": {
+   "Madhya Pradesh": {
+    "2022": 7,
+    "2023": 8,
+    "2024": 34,
+    "2025": 15
+   },
+   "Odisha": {
+    "2022": 7,
+    "2023": 2,
+    "2024": 9
+   },
+   "Rajasthan": {
+    "2022": 79,
+    "2023": 78,
+    "2024": 79,
+    "2025": 49
+   }
+  },
+  "classes_by_state": {
+   "Madhya Pradesh": {
+    "Safe": 59,
+    "Semi-Critical": 5,
+    "Critical": 0,
+    "Over-Exploited": 0
+   },
+   "Odisha": {
+    "Safe": 18,
+    "Semi-Critical": 0,
+    "Critical": 0,
+    "Over-Exploited": 0
+   },
+   "Rajasthan": {
+    "Safe": 13,
+    "Semi-Critical": 21,
+    "Critical": 23,
+    "Over-Exploited": 228
+   }
+  },
+  "distinct_blocks": 146,
+  "distinct_districts": 62,
+  "note": "Includes the 2025 rows that Level 4 used as its one-shot test, so this model has no untouched test set. The Level 4 metrics below describe the same configuration fitted without 2025, not this file."
+ },
+ "environment": {
+  "python": "3.13.14",
+  "scikit_learn": "1.10.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "joblib": "1.6.0",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "level4_test_metrics": {
+  "source": [
+   "reports/level4_test2025.json",
+   "reports/level4_results.md"
+  ],
+  "source_sha256": {
+   "reports/level4_test2025.json": "0a4482968907b99d6bdaaaf05df6c70129d83ea168fd751ef28faec424a0fe7b",
+   "reports/level4_results.md": "3282ecefae4bf48764990db2b374427e08dc36648b289812bef334a214ead6c2"
+  },
+  "what": "One-shot 2025 test of the same configuration fitted on 2022-2023 rows whose labels were available by 2024-03-31 (181 rows); scored once on 64 rows in Level 4.",
+  "fit_rows": 181,
+  "test_rows": 64,
+  "test_classes": {
+   "Safe": 14,
+   "Semi-Critical": 6,
+   "Over-Exploited": 40,
+   "Critical": 4
+  },
+  "test_by_state": {
+   "Madhya Pradesh": 15,
+   "Rajasthan": 49
+  },
+  "scores": {
+   "model": {
+    "overall": {
+     "n": 64,
+     "macro_f1": 0.5583333333333333,
+     "balanced_accuracy": 0.5666666666666667,
+     "critical_recall": 0.25,
+     "over_exploited_recall": 0.85,
+     "precision|Safe": 0.875,
+     "recall|Safe": 1.0,
+     "support|Safe": 14,
+     "precision|Semi-Critical": 0.25,
+     "recall|Semi-Critical": 0.16666666666666666,
+     "support|Semi-Critical": 6,
+     "precision|Critical": 0.25,
+     "recall|Critical": 0.25,
+     "support|Critical": 4,
+     "precision|Over-Exploited": 0.85,
+     "recall|Over-Exploited": 0.85,
+     "support|Over-Exploited": 40
+    },
+    "confusion": [
+     [
+      14,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      3
+     ],
+     [
+      1,
+      3,
+      2,
+      34
+     ]
+    ],
+    "per_state": {
+     "Madhya Pradesh": {
+      "n": 15,
+      "macro_f1": 0.4827586206896552,
+      "balanced_accuracy": 0.5,
+      "critical_recall": null,
+      "over_exploited_recall": null,
+      "precision|Safe": 0.9333333333333333,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 1,
+      "precision|Critical": null,
+      "recall|Critical": null,
+      "support|Critical": 0,
+      "precision|Over-Exploited": null,
+      "recall|Over-Exploited": null,
+      "support|Over-Exploited": 0
+     },
+     "Rajasthan": {
+      "n": 49,
+      "macro_f1": 0.4407407407407407,
+      "balanced_accuracy": 0.43333333333333335,
+      "critical_recall": 0.25,
+      "over_exploited_recall": 0.85,
+      "precision|Safe": 0.0,
+      "recall|Safe": null,
+      "support|Safe": 0,
+      "precision|Semi-Critical": 0.25,
+      "recall|Semi-Critical": 0.2,
+      "support|Semi-Critical": 5,
+      "precision|Critical": 0.25,
+      "recall|Critical": 0.25,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 0.85,
+      "recall|Over-Exploited": 0.85,
+      "support|Over-Exploited": 40
+     }
+    }
+   },
+   "majority": {
+    "overall": {
+     "n": 64,
+     "macro_f1": 0.19230769230769232,
+     "balanced_accuracy": 0.25,
+     "critical_recall": 0.0,
+     "over_exploited_recall": 1.0,
+     "precision|Safe": null,
+     "recall|Safe": 0.0,
+     "support|Safe": 14,
+     "precision|Semi-Critical": null,
+     "recall|Semi-Critical": 0.0,
+     "support|Semi-Critical": 6,
+     "precision|Critical": null,
+     "recall|Critical": 0.0,
+     "support|Critical": 4,
+     "precision|Over-Exploited": 0.625,
+     "recall|Over-Exploited": 1.0,
+     "support|Over-Exploited": 40
+    },
+    "confusion": [
+     [
+      0,
+      0,
+      0,
+      14
+     ],
+     [
+      0,
+      0,
+      0,
+      6
+     ],
+     [
+      0,
+      0,
+      0,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      40
+     ]
+    ],
+    "per_state": {
+     "Madhya Pradesh": {
+      "n": 15,
+      "macro_f1": 0.0,
+      "balanced_accuracy": 0.0,
+      "critical_recall": null,
+      "over_exploited_recall": null,
+      "precision|Safe": null,
+      "recall|Safe": 0.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 1,
+      "precision|Critical": null,
+      "recall|Critical": null,
+      "support|Critical": 0,
+      "precision|Over-Exploited": 0.0,
+      "recall|Over-Exploited": null,
+      "support|Over-Exploited": 0
+     },
+     "Rajasthan": {
+      "n": 49,
+      "macro_f1": 0.299625468164794,
+      "balanced_accuracy": 0.3333333333333333,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": null,
+      "recall|Safe": null,
+      "support|Safe": 0,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 5,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 0.8163265306122449,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 40
+     }
+    }
+   },
+   "state_majority": {
+    "overall": {
+     "n": 64,
+     "macro_f1": 0.4660984114684231,
+     "balanced_accuracy": 0.5,
+     "critical_recall": 0.0,
+     "over_exploited_recall": 1.0,
+     "precision|Safe": 0.9333333333333333,
+     "recall|Safe": 1.0,
+     "support|Safe": 14,
+     "precision|Semi-Critical": null,
+     "recall|Semi-Critical": 0.0,
+     "support|Semi-Critical": 6,
+     "precision|Critical": null,
+     "recall|Critical": 0.0,
+     "support|Critical": 4,
+     "precision|Over-Exploited": 0.8163265306122449,
+     "recall|Over-Exploited": 1.0,
+     "support|Over-Exploited": 40
+    },
+    "confusion": [
+     [
+      14,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      4
+     ],
+     [
+      0,
+      0,
+      0,
+      40
+     ]
+    ],
+    "per_state": {
+     "Madhya Pradesh": {
+      "n": 15,
+      "macro_f1": 0.4827586206896552,
+      "balanced_accuracy": 0.5,
+      "critical_recall": null,
+      "over_exploited_recall": null,
+      "precision|Safe": 0.9333333333333333,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 1,
+      "precision|Critical": null,
+      "recall|Critical": null,
+      "support|Critical": 0,
+      "precision|Over-Exploited": null,
+      "recall|Over-Exploited": null,
+      "support|Over-Exploited": 0
+     },
+     "Rajasthan": {
+      "n": 49,
+      "macro_f1": 0.299625468164794,
+      "balanced_accuracy": 0.3333333333333333,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": null,
+      "recall|Safe": null,
+      "support|Safe": 0,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 5,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 0.8163265306122449,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 40
+     }
+    }
+   },
+   "persistence": {
+    "overall": {
+     "n": 64,
+     "macro_f1": 0.8606974921630094,
+     "balanced_accuracy": 0.8541666666666666,
+     "critical_recall": 0.75,
+     "over_exploited_recall": 1.0,
+     "precision|Safe": 0.9333333333333333,
+     "recall|Safe": 1.0,
+     "support|Safe": 14,
+     "precision|Semi-Critical": 0.8,
+     "recall|Semi-Critical": 0.6666666666666666,
+     "support|Semi-Critical": 6,
+     "precision|Critical": 0.75,
+     "recall|Critical": 0.75,
+     "support|Critical": 4,
+     "precision|Over-Exploited": 1.0,
+     "recall|Over-Exploited": 1.0,
+     "support|Over-Exploited": 40
+    },
+    "confusion": [
+     [
+      14,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      4,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      40
+     ]
+    ],
+    "per_state": {
+     "Madhya Pradesh": {
+      "n": 15,
+      "macro_f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "critical_recall": null,
+      "over_exploited_recall": null,
+      "precision|Safe": 1.0,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": 1.0,
+      "recall|Semi-Critical": 1.0,
+      "support|Semi-Critical": 1,
+      "precision|Critical": null,
+      "recall|Critical": null,
+      "support|Critical": 0,
+      "precision|Over-Exploited": null,
+      "recall|Over-Exploited": null,
+      "support|Over-Exploited": 0
+     },
+     "Rajasthan": {
+      "n": 49,
+      "macro_f1": 0.8055555555555555,
+      "balanced_accuracy": 0.7833333333333333,
+      "critical_recall": 0.75,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": 0.0,
+      "recall|Safe": null,
+      "support|Safe": 0,
+      "precision|Semi-Critical": 0.75,
+      "recall|Semi-Critical": 0.6,
+      "support|Semi-Critical": 5,
+      "precision|Critical": 0.75,
+      "recall|Critical": 0.75,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 1.0,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 40
+     }
+    }
+   }
+  }
+ },
+ "level4_reproduction": {
+  "rows": 64,
+  "equal": 64,
+  "file": "data/processed/h12_level4/test2025_predictions_manual_ge2.csv",
+  "sha256": "be215916f147ba14ba8352888f49f7e5c5da8ac708d6f4dbe51ae5440ddfbc84"
+ },
+ "forbidden_feature_check": {
+  "prefixes": [
+   "official_",
+   "stage",
+   "extraction",
+   "resource",
+   "recharge",
+   "category",
+   "label",
+   "future_",
+   "baseline_",
+   "fit_eligible",
+   "earliest_verified"
+  ],
+  "violations": []
+ },
+ "disclaimer": "Screening estimate from environmental data only. It is not an official CGWB/GEC groundwater assessment and must not be used in place of one.",
+ "git_head_at_training": "c8dffe9b77d9cbe249c0974ffcb229302e278bca"
+}

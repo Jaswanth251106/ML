@@ -146,6 +146,7 @@ E:\classification
 ### Environments
 - **Primary runtime (`.venv`):** Python `3.13.14` (64-bit) backed by workspace-local `.python313/` ([ADR-0002](docs/decisions/ADR-0002-workspace-local-python.md)).
 - **Geometry runtime (`.venv_geo`):** Isolated environment with `shapely` and `pyproj` for polygon validation.
+- **ML runtime (`.venv_ml`):** Isolated environment for training and serving Model 3 (scikit-learn, pandas, NumPy, matplotlib, joblib, FastAPI, uvicorn); pinned in [`config/requirements_ml.txt`](config/requirements_ml.txt).
 
 ### Verification Playbook
 ```powershell
@@ -187,9 +188,29 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 - **Labels and geography** (Step 2) and **environmental QA** (Step 3) passed independent review with conditions.
 - **H12 dataset** (Step 4): builder implemented; operator approvals recorded on 2026-12-10; the feature table
   has not been built yet, and Step 4 still needs independent verification.
-- **No model has been trained.** No performance figure exists for this project.
+- **Models:** trained and evaluated in Levels 3–5 (2026-12-11); see *Model 3 classifier* below.
 - Details: [`docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md`](docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md) and
   [`docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md`](docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md).
+
+### Model 3 classifier (Levels 2–5, 2026-12-11)
+- **Packaged model:** [`models/model3_h12_v1/`](models/model3_h12_v1/MODEL_CARD.md), `classification-h12-v1`:
+  an ordinal gradient-boosting classifier on the `MANUAL_GE2` H12 dataset (16 groundwater-level and rainfall
+  features, 367 BLOCK-years 2022–2025, Madhya Pradesh / Odisha / Rajasthan). Read the
+  [model card](models/model3_h12_v1/MODEL_CARD.md) before using it.
+- **Honest result:** on the one-shot 2025 test, the model's macro-F1 was 0.558. Simply repeating the last published official
+  category (persistence) scored 0.861. Use the model as a screening aid beside the published category, never
+  instead of it. **It is not an official CGWB/GEC assessment.** Numbers: [`reports/FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md).
+- **Inference:** `model3_classification/src/predict.py` (Python), or the HTTP API:
+  ```powershell
+  .venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
+  # POST /classify {"geography": {...}, "target_year": 2026, "features": {...16 names...}}; GET /health
+  ```
+  Requests with too little data return `ABSTAIN_INSUFFICIENT_DATA`; states outside the pilot return
+  `ABSTAIN_OUT_OF_SCOPE`.
+- **Rebuild / test:** `.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level5_package train|card|report`;
+  `.venv_ml\Scripts\python.exe -m unittest discover -s model3_classification/tests -t . -v`.
+- Handoffs: [`LEVEL2_DATASET`](docs/handoffs/LEVEL2_DATASET.md), [`LEVEL3_BASELINES`](docs/handoffs/LEVEL3_BASELINES.md),
+  [`LEVEL4_IMPROVE_VALIDATE`](docs/handoffs/LEVEL4_IMPROVE_VALIDATE.md), [`LEVEL5_PACKAGING`](docs/handoffs/LEVEL5_PACKAGING.md).
 
 ### Milestone Register (`MILESTONES.md`)
 | Milestone | Status | Notes |
@@ -203,7 +224,7 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 | **M6** — Official GEC Label Collection | `REVIEW PENDING` | Step 2 v2 labels; independent review CONDITIONAL PASS |
 | **M7** — Geographic & Assessment-Unit Matching | `REVIEW PENDING` | 2017 BLOCK polygons, strict point-in-polygon (S4-D2) |
 | **M8** — Cleaning & Feature Engineering | `IN PROGRESS` | Step 3 QA done; Step 4 H12 builder approved, not yet built |
-| **M9–M12** — Training, Improvement, Validation, Packaging | `NOT STARTED` | Training not authorized |
+| **M9–M12** — Training, Improvement, Validation, Packaging | `NOT STARTED` | Work done in Levels 3–5 (operator-authorized); status lines held until `project.json` / `verify_m0.py` are updated (see `MILESTONES.md`) |
 
 REVIEW PENDING means implemented and awaiting independent verification plus the user's authorization.
 

@@ -1,0 +1,1120 @@
+{
+ "head": "ebf96af43959f60c5c75d4838efcbfd612b12e17",
+ "datasets": {
+  "GWL_ONLY": {
+   "fit_rows": 326,
+   "fit_classes": {
+    "Over-Exploited": 59,
+    "Safe": 255,
+    "Semi-Critical": 8,
+    "Critical": 4
+   },
+   "test_rows": 362,
+   "test_classes": {
+    "Safe": 252,
+    "Over-Exploited": 61,
+    "Semi-Critical": 41,
+    "Critical": 8
+   },
+   "test_by_state": {
+    "Madhya Pradesh": 131,
+    "Odisha": 169,
+    "Rajasthan": 62
+   },
+   "fit_majority": "Safe",
+   "state_majority_fallback_rows": 0,
+   "persistence_rows_with_prior": 362,
+   "model": {
+    "chosen": "NO_MODEL_SELECTED"
+   },
+   "scores": {
+    "majority": {
+     "overall": {
+      "n": 362,
+      "macro_f1": 0.20521172638436483,
+      "balanced_accuracy": 0.25,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 0.0,
+      "precision|Safe": 0.6961325966850829,
+      "recall|Safe": 1.0,
+      "support|Safe": 252,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 41,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 8,
+      "precision|Over-Exploited": null,
+      "recall|Over-Exploited": 0.0,
+      "support|Over-Exploited": 61
+     },
+     "confusion": [
+      [
+       252,
+       0,
+       0,
+       0
+      ],
+      [
+       41,
+       0,
+       0,
+       0
+      ],
+      [
+       8,
+       0,
+       0,
+       0
+      ],
+      [
+       61,
+       0,
+       0,
+       0
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 131,
+       "macro_f1": 0.19954128440366975,
+       "balanced_accuracy": 0.25,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 0.0,
+       "precision|Safe": 0.6641221374045801,
+       "recall|Safe": 1.0,
+       "support|Safe": 87,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 26,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 3,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": 0.0,
+       "support|Over-Exploited": 15
+      },
+      "Odisha": {
+       "n": 169,
+       "macro_f1": 0.49096385542168675,
+       "balanced_accuracy": 0.5,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.9644970414201184,
+       "recall|Safe": 1.0,
+       "support|Safe": 163,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 6,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 62,
+       "macro_f1": 0.015625,
+       "balanced_accuracy": 0.25,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 0.0,
+       "precision|Safe": 0.03225806451612903,
+       "recall|Safe": 1.0,
+       "support|Safe": 2,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 9,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 5,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": 0.0,
+       "support|Over-Exploited": 46
+      }
+     }
+    },
+    "state_majority": {
+     "overall": {
+      "n": 362,
+      "macro_f1": 0.413441145281018,
+      "balanced_accuracy": 0.43654046317980744,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 0.7540983606557377,
+      "precision|Safe": 0.8333333333333334,
+      "recall|Safe": 0.9920634920634921,
+      "support|Safe": 252,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 41,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 8,
+      "precision|Over-Exploited": 0.7419354838709677,
+      "recall|Over-Exploited": 0.7540983606557377,
+      "support|Over-Exploited": 61
+     },
+     "confusion": [
+      [
+       250,
+       0,
+       0,
+       2
+      ],
+      [
+       32,
+       0,
+       0,
+       9
+      ],
+      [
+       3,
+       0,
+       0,
+       5
+      ],
+      [
+       15,
+       0,
+       0,
+       46
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 131,
+       "macro_f1": 0.19954128440366975,
+       "balanced_accuracy": 0.25,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 0.0,
+       "precision|Safe": 0.6641221374045801,
+       "recall|Safe": 1.0,
+       "support|Safe": 87,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 26,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 3,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": 0.0,
+       "support|Over-Exploited": 15
+      },
+      "Odisha": {
+       "n": 169,
+       "macro_f1": 0.49096385542168675,
+       "balanced_accuracy": 0.5,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.9644970414201184,
+       "recall|Safe": 1.0,
+       "support|Safe": 163,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 6,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 62,
+       "macro_f1": 0.21296296296296297,
+       "balanced_accuracy": 0.25,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": null,
+       "recall|Safe": 0.0,
+       "support|Safe": 2,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 9,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 5,
+       "precision|Over-Exploited": 0.7419354838709677,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 46
+      }
+     }
+    },
+    "persistence": {
+     "overall": {
+      "n": 362,
+      "macro_f1": 0.8673545011563707,
+      "balanced_accuracy": 0.8574695121951219,
+      "critical_recall": 0.625,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": 0.984375,
+      "recall|Safe": 1.0,
+      "support|Safe": 252,
+      "precision|Semi-Critical": 0.9428571428571428,
+      "recall|Semi-Critical": 0.8048780487804879,
+      "support|Semi-Critical": 41,
+      "precision|Critical": 0.625,
+      "recall|Critical": 0.625,
+      "support|Critical": 8,
+      "precision|Over-Exploited": 0.9682539682539683,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 61
+     },
+     "confusion": [
+      [
+       252,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       33,
+       3,
+       1
+      ],
+      [
+       0,
+       2,
+       5,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       61
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 131,
+       "macro_f1": 0.9257627118644067,
+       "balanced_accuracy": 0.8878205128205128,
+       "critical_recall": 0.6666666666666666,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": 0.9666666666666667,
+       "recall|Safe": 1.0,
+       "support|Safe": 87,
+       "precision|Semi-Critical": 0.9583333333333334,
+       "recall|Semi-Critical": 0.8846153846153846,
+       "support|Semi-Critical": 26,
+       "precision|Critical": 1.0,
+       "recall|Critical": 0.6666666666666666,
+       "support|Critical": 3,
+       "precision|Over-Exploited": 1.0,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 15
+      },
+      "Odisha": {
+       "n": 169,
+       "macro_f1": 0.9530164025576869,
+       "balanced_accuracy": 0.9166666666666667,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.9939024390243902,
+       "recall|Safe": 1.0,
+       "support|Safe": 163,
+       "precision|Semi-Critical": 1.0,
+       "recall|Semi-Critical": 0.8333333333333334,
+       "support|Semi-Critical": 6,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 62,
+       "macro_f1": 0.7977111540941328,
+       "balanced_accuracy": 0.7888888888888889,
+       "critical_recall": 0.6,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": 1.0,
+       "recall|Safe": 1.0,
+       "support|Safe": 2,
+       "precision|Semi-Critical": 0.8333333333333334,
+       "recall|Semi-Critical": 0.5555555555555556,
+       "support|Semi-Critical": 9,
+       "precision|Critical": 0.5,
+       "recall|Critical": 0.6,
+       "support|Critical": 5,
+       "precision|Over-Exploited": 0.9583333333333334,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 46
+      }
+     }
+    }
+   }
+  },
+  "PRIMARY": {
+   "fit_rows": 81,
+   "fit_classes": {
+    "Safe": 24,
+    "Over-Exploited": 51,
+    "Critical": 4,
+    "Semi-Critical": 2
+   },
+   "test_rows": 52,
+   "test_classes": {
+    "Safe": 14,
+    "Semi-Critical": 5,
+    "Over-Exploited": 31,
+    "Critical": 2
+   },
+   "test_by_state": {
+    "Madhya Pradesh": 15,
+    "Rajasthan": 37
+   },
+   "fit_majority": "Over-Exploited",
+   "state_majority_fallback_rows": 0,
+   "persistence_rows_with_prior": 52,
+   "model": {
+    "chosen": "random_forest|oversample|ordinal",
+    "best_params": {
+     "estimator__estimator__clf__n_estimators": 100,
+     "estimator__estimator__clf__min_samples_leaf": 4,
+     "estimator__estimator__clf__max_features": 0.5,
+     "estimator__estimator__clf__max_depth": 12
+    },
+    "inner_best_f1_macro": 0.3598620598620599
+   },
+   "scores": {
+    "majority": {
+     "overall": {
+      "n": 52,
+      "macro_f1": 0.18674698795180722,
+      "balanced_accuracy": 0.25,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": null,
+      "recall|Safe": 0.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 5,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 2,
+      "precision|Over-Exploited": 0.5961538461538461,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 31
+     },
+     "confusion": [
+      [
+       0,
+       0,
+       0,
+       14
+      ],
+      [
+       0,
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       31
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 0.0,
+       "balanced_accuracy": 0.0,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": null,
+       "recall|Safe": 0.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": 0.0,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 37,
+       "macro_f1": 0.303921568627451,
+       "balanced_accuracy": 0.3333333333333333,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": null,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 4,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 2,
+       "precision|Over-Exploited": 0.8378378378378378,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 31
+      }
+     }
+    },
+    "state_majority": {
+     "overall": {
+      "n": 52,
+      "macro_f1": 0.4693204868154158,
+      "balanced_accuracy": 0.5,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": 0.9333333333333333,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 5,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 2,
+      "precision|Over-Exploited": 0.8378378378378378,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 31
+     },
+     "confusion": [
+      [
+       14,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       31
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 0.4827586206896552,
+       "balanced_accuracy": 0.5,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.9333333333333333,
+       "recall|Safe": 1.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 37,
+       "macro_f1": 0.303921568627451,
+       "balanced_accuracy": 0.3333333333333333,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": null,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 4,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 2,
+       "precision|Over-Exploited": 0.8378378378378378,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 31
+      }
+     }
+    },
+    "persistence": {
+     "overall": {
+      "n": 52,
+      "macro_f1": 0.8250000000000001,
+      "balanced_accuracy": 0.825,
+      "critical_recall": 0.5,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": 1.0,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": 0.8,
+      "recall|Semi-Critical": 0.8,
+      "support|Semi-Critical": 5,
+      "precision|Critical": 0.5,
+      "recall|Critical": 0.5,
+      "support|Critical": 2,
+      "precision|Over-Exploited": 1.0,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 31
+     },
+     "confusion": [
+      [
+       14,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       31
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 1.0,
+       "balanced_accuracy": 1.0,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 1.0,
+       "recall|Safe": 1.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": 1.0,
+       "recall|Semi-Critical": 1.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 37,
+       "macro_f1": 0.75,
+       "balanced_accuracy": 0.75,
+       "critical_recall": 0.5,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": null,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": 0.75,
+       "recall|Semi-Critical": 0.75,
+       "support|Semi-Critical": 4,
+       "precision|Critical": 0.5,
+       "recall|Critical": 0.5,
+       "support|Critical": 2,
+       "precision|Over-Exploited": 1.0,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 31
+      }
+     }
+    },
+    "model": {
+     "overall": {
+      "n": 52,
+      "macro_f1": 0.2980769230769231,
+      "balanced_accuracy": 0.27004608294930876,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 0.45161290322580644,
+      "precision|Safe": 0.6,
+      "recall|Safe": 0.42857142857142855,
+      "support|Safe": 14,
+      "precision|Semi-Critical": 0.125,
+      "recall|Semi-Critical": 0.2,
+      "support|Semi-Critical": 5,
+      "precision|Critical": 0.0,
+      "recall|Critical": 0.0,
+      "support|Critical": 2,
+      "precision|Over-Exploited": 0.6666666666666666,
+      "recall|Over-Exploited": 0.45161290322580644,
+      "support|Over-Exploited": 31
+     },
+     "confusion": [
+      [
+       6,
+       2,
+       1,
+       5
+      ],
+      [
+       1,
+       1,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      [
+       3,
+       4,
+       10,
+       14
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 0.2857142857142857,
+       "balanced_accuracy": 0.21428571428571427,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.8571428571428571,
+       "recall|Safe": 0.42857142857142855,
+       "support|Safe": 14,
+       "precision|Semi-Critical": 0.0,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": 0.0,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": 0.0,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 37,
+       "macro_f1": 0.2652482269503546,
+       "balanced_accuracy": 0.2338709677419355,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 0.45161290322580644,
+       "precision|Safe": 0.0,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": 0.16666666666666666,
+       "recall|Semi-Critical": 0.25,
+       "support|Semi-Critical": 4,
+       "precision|Critical": 0.0,
+       "recall|Critical": 0.0,
+       "support|Critical": 2,
+       "precision|Over-Exploited": 0.875,
+       "recall|Over-Exploited": 0.45161290322580644,
+       "support|Over-Exploited": 31
+      }
+     }
+    }
+   }
+  },
+  "MANUAL_GE2": {
+   "fit_rows": 181,
+   "fit_classes": {
+    "Safe": 33,
+    "Over-Exploited": 126,
+    "Semi-Critical": 10,
+    "Critical": 12
+   },
+   "test_rows": 64,
+   "test_classes": {
+    "Safe": 14,
+    "Semi-Critical": 6,
+    "Over-Exploited": 40,
+    "Critical": 4
+   },
+   "test_by_state": {
+    "Madhya Pradesh": 15,
+    "Rajasthan": 49
+   },
+   "fit_majority": "Over-Exploited",
+   "state_majority_fallback_rows": 0,
+   "persistence_rows_with_prior": 64,
+   "model": {
+    "chosen": "hist_gradient_boosting|none|ordinal",
+    "best_params": {
+     "estimator__clf__min_samples_leaf": 5,
+     "estimator__clf__max_leaf_nodes": 7,
+     "estimator__clf__max_iter": 200,
+     "estimator__clf__max_depth": null,
+     "estimator__clf__learning_rate": 0.1,
+     "estimator__clf__l2_regularization": 1.0
+    },
+    "inner_best_f1_macro": 0.44042424763154514
+   },
+   "scores": {
+    "majority": {
+     "overall": {
+      "n": 64,
+      "macro_f1": 0.19230769230769232,
+      "balanced_accuracy": 0.25,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": null,
+      "recall|Safe": 0.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 6,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 0.625,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 40
+     },
+     "confusion": [
+      [
+       0,
+       0,
+       0,
+       14
+      ],
+      [
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       0,
+       0,
+       40
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 0.0,
+       "balanced_accuracy": 0.0,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": null,
+       "recall|Safe": 0.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": 0.0,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 49,
+       "macro_f1": 0.299625468164794,
+       "balanced_accuracy": 0.3333333333333333,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": null,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 5,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 4,
+       "precision|Over-Exploited": 0.8163265306122449,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 40
+      }
+     }
+    },
+    "state_majority": {
+     "overall": {
+      "n": 64,
+      "macro_f1": 0.4660984114684231,
+      "balanced_accuracy": 0.5,
+      "critical_recall": 0.0,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": 0.9333333333333333,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": null,
+      "recall|Semi-Critical": 0.0,
+      "support|Semi-Critical": 6,
+      "precision|Critical": null,
+      "recall|Critical": 0.0,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 0.8163265306122449,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 40
+     },
+     "confusion": [
+      [
+       14,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       0,
+       0,
+       40
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 0.4827586206896552,
+       "balanced_accuracy": 0.5,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.9333333333333333,
+       "recall|Safe": 1.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 49,
+       "macro_f1": 0.299625468164794,
+       "balanced_accuracy": 0.3333333333333333,
+       "critical_recall": 0.0,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": null,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 5,
+       "precision|Critical": null,
+       "recall|Critical": 0.0,
+       "support|Critical": 4,
+       "precision|Over-Exploited": 0.8163265306122449,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 40
+      }
+     }
+    },
+    "persistence": {
+     "overall": {
+      "n": 64,
+      "macro_f1": 0.8606974921630094,
+      "balanced_accuracy": 0.8541666666666666,
+      "critical_recall": 0.75,
+      "over_exploited_recall": 1.0,
+      "precision|Safe": 0.9333333333333333,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": 0.8,
+      "recall|Semi-Critical": 0.6666666666666666,
+      "support|Semi-Critical": 6,
+      "precision|Critical": 0.75,
+      "recall|Critical": 0.75,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 1.0,
+      "recall|Over-Exploited": 1.0,
+      "support|Over-Exploited": 40
+     },
+     "confusion": [
+      [
+       14,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       4,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       3,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       40
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 1.0,
+       "balanced_accuracy": 1.0,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 1.0,
+       "recall|Safe": 1.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": 1.0,
+       "recall|Semi-Critical": 1.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 49,
+       "macro_f1": 0.8055555555555555,
+       "balanced_accuracy": 0.7833333333333333,
+       "critical_recall": 0.75,
+       "over_exploited_recall": 1.0,
+       "precision|Safe": 0.0,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": 0.75,
+       "recall|Semi-Critical": 0.6,
+       "support|Semi-Critical": 5,
+       "precision|Critical": 0.75,
+       "recall|Critical": 0.75,
+       "support|Critical": 4,
+       "precision|Over-Exploited": 1.0,
+       "recall|Over-Exploited": 1.0,
+       "support|Over-Exploited": 40
+      }
+     }
+    },
+    "model": {
+     "overall": {
+      "n": 64,
+      "macro_f1": 0.5583333333333333,
+      "balanced_accuracy": 0.5666666666666667,
+      "critical_recall": 0.25,
+      "over_exploited_recall": 0.85,
+      "precision|Safe": 0.875,
+      "recall|Safe": 1.0,
+      "support|Safe": 14,
+      "precision|Semi-Critical": 0.25,
+      "recall|Semi-Critical": 0.16666666666666666,
+      "support|Semi-Critical": 6,
+      "precision|Critical": 0.25,
+      "recall|Critical": 0.25,
+      "support|Critical": 4,
+      "precision|Over-Exploited": 0.85,
+      "recall|Over-Exploited": 0.85,
+      "support|Over-Exploited": 40
+     },
+     "confusion": [
+      [
+       14,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       1,
+       3
+      ],
+      [
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       3,
+       2,
+       34
+      ]
+     ],
+     "per_state": {
+      "Madhya Pradesh": {
+       "n": 15,
+       "macro_f1": 0.4827586206896552,
+       "balanced_accuracy": 0.5,
+       "critical_recall": null,
+       "over_exploited_recall": null,
+       "precision|Safe": 0.9333333333333333,
+       "recall|Safe": 1.0,
+       "support|Safe": 14,
+       "precision|Semi-Critical": null,
+       "recall|Semi-Critical": 0.0,
+       "support|Semi-Critical": 1,
+       "precision|Critical": null,
+       "recall|Critical": null,
+       "support|Critical": 0,
+       "precision|Over-Exploited": null,
+       "recall|Over-Exploited": null,
+       "support|Over-Exploited": 0
+      },
+      "Rajasthan": {
+       "n": 49,
+       "macro_f1": 0.4407407407407407,
+       "balanced_accuracy": 0.43333333333333335,
+       "critical_recall": 0.25,
+       "over_exploited_recall": 0.85,
+       "precision|Safe": 0.0,
+       "recall|Safe": null,
+       "support|Safe": 0,
+       "precision|Semi-Critical": 0.25,
+       "recall|Semi-Critical": 0.2,
+       "support|Semi-Critical": 5,
+       "precision|Critical": 0.25,
+       "recall|Critical": 0.25,
+       "support|Critical": 4,
+       "precision|Over-Exploited": 0.85,
+       "recall|Over-Exploited": 0.85,
+       "support|Over-Exploited": 40
+      }
+     }
+    }
+   }
+  }
+ }
+}

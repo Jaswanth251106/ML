@@ -305,7 +305,172 @@ Per-state confusion matrices (out-of-fold; rows = official, columns = predicted;
 | 19 | 3966 | 425 | Madhya Pradesh | 2022 | Safe | Over-Exploited | 3 | 0.024 | 0.787 |
 | 20 | 6824 | 113 | Rajasthan | 2024 | Over-Exploited | Safe | 3 | 0.032 | 0.857 |
 
-## One-shot 2025 test
+## One-shot 2025 test (scored once, after the rule and selection were committed)
 
-Not run yet.
+- Commit at scoring time: `ebf96af439`. Fit rows = `fit_eligible_when_heldout_2025` (label available by 2024-03-31); test rows = all 2025 rows. Baselines fitted on the same fit rows.
+
+### GWL_ONLY
+
+- Fit rows 326 (S 255, SC 8, C 4, OE 59); test rows 362 (S 252, SC 41, C 8, OE 61); by state Madhya Pradesh 131, Odisha 169, Rajasthan 62.
+- Model: `NO_MODEL_SELECTED`.
+- Persistence: 362 of 362 test rows have a publication-gated prior; the rest get the fit-row majority (Safe).
+
+| Method | Macro-F1 | Balanced acc. | Recall S / SC / C / OE | Precision S / SC / C / OE | Support S / SC / C / OE |
+|---|---|---|---|---|---|
+| majority | 0.205 | 0.250 | 1.00 / 0.00 / 0.00 / 0.00 | 0.70 / — / — / — | 252 / 41 / 8 / 61 |
+| state_majority | 0.413 | 0.437 | 0.99 / 0.00 / 0.00 / 0.75 | 0.83 / — / — / 0.74 | 252 / 41 / 8 / 61 |
+| persistence | 0.867 | 0.857 | 1.00 / 0.80 / 0.62 / 1.00 | 0.98 / 0.94 / 0.62 / 0.97 | 252 / 41 / 8 / 61 |
+
+Per state (macro-F1 / balanced accuracy):
+
+| Method | Madhya Pradesh | Odisha | Rajasthan |
+|---|---|---|---|
+| majority | 0.200 / 0.250 | 0.491 / 0.500 | 0.016 / 0.250 |
+| state_majority | 0.200 / 0.250 | 0.491 / 0.500 | 0.213 / 0.250 |
+| persistence | 0.926 / 0.888 | 0.953 / 0.917 | 0.798 / 0.789 |
+
+Confusion matrices (rows = official, columns = predicted; S / SC / C / OE):
+
+- **majority:** S: 252 / 0 / 0 / 0; SC: 41 / 0 / 0 / 0; C: 8 / 0 / 0 / 0; OE: 61 / 0 / 0 / 0 — [figure](figures/level4/test2025_gwl_only_majority.png)
+- **state_majority:** S: 250 / 0 / 0 / 2; SC: 32 / 0 / 0 / 9; C: 3 / 0 / 0 / 5; OE: 15 / 0 / 0 / 46 — [figure](figures/level4/test2025_gwl_only_state_majority.png)
+- **persistence:** S: 252 / 0 / 0 / 0; SC: 4 / 33 / 3 / 1; C: 0 / 2 / 5 / 1; OE: 0 / 0 / 0 / 61 — [figure](figures/level4/test2025_gwl_only_persistence.png)
+
+### PRIMARY
+
+- Fit rows 81 (S 24, SC 2, C 4, OE 51); test rows 52 (S 14, SC 5, C 2, OE 31); by state Madhya Pradesh 15, Rajasthan 37.
+- Model: `random_forest|oversample|ordinal`, tuned on the fit rows (inner best F1 0.360); parameters `{"estimator__estimator__clf__n_estimators": 100, "estimator__estimator__clf__min_samples_leaf": 4, "estimator__estimator__clf__max_features": 0.5, "estimator__estimator__clf__max_depth": 12}`.
+- Persistence: 52 of 52 test rows have a publication-gated prior; the rest get the fit-row majority (Over-Exploited).
+
+| Method | Macro-F1 | Balanced acc. | Recall S / SC / C / OE | Precision S / SC / C / OE | Support S / SC / C / OE |
+|---|---|---|---|---|---|
+| majority | 0.187 | 0.250 | 0.00 / 0.00 / 0.00 / 1.00 | — / — / — / 0.60 | 14 / 5 / 2 / 31 |
+| state_majority | 0.469 | 0.500 | 1.00 / 0.00 / 0.00 / 1.00 | 0.93 / — / — / 0.84 | 14 / 5 / 2 / 31 |
+| persistence | 0.825 | 0.825 | 1.00 / 0.80 / 0.50 / 1.00 | 1.00 / 0.80 / 0.50 / 1.00 | 14 / 5 / 2 / 31 |
+| model | 0.298 | 0.270 | 0.43 / 0.20 / 0.00 / 0.45 | 0.60 / 0.12 / 0.00 / 0.67 | 14 / 5 / 2 / 31 |
+
+Per state (macro-F1 / balanced accuracy):
+
+| Method | Madhya Pradesh | Rajasthan |
+|---|---|---|
+| majority | 0.000 / 0.000 | 0.304 / 0.333 |
+| state_majority | 0.483 / 0.500 | 0.304 / 0.333 |
+| persistence | 1.000 / 1.000 | 0.750 / 0.750 |
+| model | 0.286 / 0.214 | 0.265 / 0.234 |
+
+Confusion matrices (rows = official, columns = predicted; S / SC / C / OE):
+
+- **majority:** S: 0 / 0 / 0 / 14; SC: 0 / 0 / 0 / 5; C: 0 / 0 / 0 / 2; OE: 0 / 0 / 0 / 31 — [figure](figures/level4/test2025_primary_majority.png)
+- **state_majority:** S: 14 / 0 / 0 / 0; SC: 1 / 0 / 0 / 4; C: 0 / 0 / 0 / 2; OE: 0 / 0 / 0 / 31 — [figure](figures/level4/test2025_primary_state_majority.png)
+- **persistence:** S: 14 / 0 / 0 / 0; SC: 0 / 4 / 1 / 0; C: 0 / 1 / 1 / 0; OE: 0 / 0 / 0 / 31 — [figure](figures/level4/test2025_primary_persistence.png)
+- **model:** S: 6 / 2 / 1 / 5; SC: 1 / 1 / 2 / 1; C: 0 / 1 / 0 / 1; OE: 3 / 4 / 10 / 14 — [figure](figures/level4/test2025_primary_model.png)
+
+### MANUAL_GE2
+
+- Fit rows 181 (S 33, SC 10, C 12, OE 126); test rows 64 (S 14, SC 6, C 4, OE 40); by state Madhya Pradesh 15, Rajasthan 49.
+- Model: `hist_gradient_boosting|none|ordinal`, tuned on the fit rows (inner best F1 0.440); parameters `{"estimator__clf__min_samples_leaf": 5, "estimator__clf__max_leaf_nodes": 7, "estimator__clf__max_iter": 200, "estimator__clf__max_depth": null, "estimator__clf__learning_rate": 0.1, "estimator__clf__l2_regularization": 1.0}`.
+- Persistence: 64 of 64 test rows have a publication-gated prior; the rest get the fit-row majority (Over-Exploited).
+
+| Method | Macro-F1 | Balanced acc. | Recall S / SC / C / OE | Precision S / SC / C / OE | Support S / SC / C / OE |
+|---|---|---|---|---|---|
+| majority | 0.192 | 0.250 | 0.00 / 0.00 / 0.00 / 1.00 | — / — / — / 0.62 | 14 / 6 / 4 / 40 |
+| state_majority | 0.466 | 0.500 | 1.00 / 0.00 / 0.00 / 1.00 | 0.93 / — / — / 0.82 | 14 / 6 / 4 / 40 |
+| persistence | 0.861 | 0.854 | 1.00 / 0.67 / 0.75 / 1.00 | 0.93 / 0.80 / 0.75 / 1.00 | 14 / 6 / 4 / 40 |
+| model | 0.558 | 0.567 | 1.00 / 0.17 / 0.25 / 0.85 | 0.88 / 0.25 / 0.25 / 0.85 | 14 / 6 / 4 / 40 |
+
+Per state (macro-F1 / balanced accuracy):
+
+| Method | Madhya Pradesh | Rajasthan |
+|---|---|---|
+| majority | 0.000 / 0.000 | 0.300 / 0.333 |
+| state_majority | 0.483 / 0.500 | 0.300 / 0.333 |
+| persistence | 1.000 / 1.000 | 0.806 / 0.783 |
+| model | 0.483 / 0.500 | 0.441 / 0.433 |
+
+Confusion matrices (rows = official, columns = predicted; S / SC / C / OE):
+
+- **majority:** S: 0 / 0 / 0 / 14; SC: 0 / 0 / 0 / 6; C: 0 / 0 / 0 / 4; OE: 0 / 0 / 0 / 40 — [figure](figures/level4/test2025_manual_ge2_majority.png)
+- **state_majority:** S: 14 / 0 / 0 / 0; SC: 1 / 0 / 0 / 5; C: 0 / 0 / 0 / 4; OE: 0 / 0 / 0 / 40 — [figure](figures/level4/test2025_manual_ge2_state_majority.png)
+- **persistence:** S: 14 / 0 / 0 / 0; SC: 1 / 4 / 1 / 0; C: 0 / 1 / 3 / 0; OE: 0 / 0 / 0 / 40 — [figure](figures/level4/test2025_manual_ge2_persistence.png)
+- **model:** S: 14 / 0 / 0 / 0; SC: 1 / 1 / 1 / 3; C: 0 / 0 / 1 / 3; OE: 1 / 3 / 2 / 34 — [figure](figures/level4/test2025_manual_ge2_model.png)
+
+## Conclusion (written after the single 2025 scoring; no model, rule, feature or metric was changed after it)
+
+All numbers come from the tables above. Differences are exact, not rounded up. Scope: three pilot states and the 2025 H12 test. This is retrospective assembly, not an operational forecast.
+
+### 1. 2025 test: the publication-gated persistence baseline beats everything, by a wide margin
+Every 2025 test row has a prior, mostly the 2023 assessment. Carrying it forward gives:
+
+| Dataset | Persistence macro-F1 | Persistence balanced accuracy |
+|---|---:|---:|
+| GWL_ONLY | **0.8674** | 0.8575 |
+| PRIMARY | **0.8250** | 0.8250 |
+| MANUAL_GE2 | **0.8607** | 0.8542 |
+
+- It recovers Critical rows: 5/8, 1/2 and 3/4.
+- Its only errors are adjacent-class moves between Semi-Critical, Critical and Over-Exploited, and a few Semi-Critical → Safe changes.
+- **Categories changed little between the 2023 and 2025 assessments.** Any environmental model has to beat that, not majority or state-majority.
+
+### 2. Selected models on 2025
+- **MANUAL_GE2** (`hist_gradient_boosting|none|ordinal`):
+  - **Macro-F1 0.5583.** That is +0.3660 over majority and +0.0922 over state-majority, but **−0.3024 below persistence**.
+  - **Balanced accuracy 0.5667.** That is +0.0667 over state-majority and −0.2875 below persistence.
+  - It recovers 1/4 Critical, 1/6 Semi-Critical and 34/40 Over-Exploited, and all 14 Safe rows.
+  - Within Rajasthan its macro-F1 is 0.4407, against 0.2996 for state-majority and 0.8056 for persistence.
+- **PRIMARY** (`random_forest|oversample|ordinal`):
+  - **Macro-F1 0.2981.** That is +0.1114 over majority, but **−0.1712 below state-majority** and **−0.5269 below persistence**.
+  - **Balanced accuracy 0.2700.** That is only +0.0200 over majority.
+  - It recovers 0/2 Critical. It predicts 10 of the 31 Over-Exploited rows as Critical, and recovers 6/14 Safe.
+  - It was fitted on only 81 rows, 4 of them Critical.
+- **GWL_ONLY:** no candidate met the rule (0 pooled Critical hits in every candidate), so only baselines were scored.
+- **Size of the evidence:** the 2025 tests are small (52 and 64 rows, with 2 and 4 Critical rows), and one test year is one draw. These numbers are not stable estimates.
+
+### 3. The selection rule was weaker than the test
+- **Persistence was unmeasurable in development.** Rule (a) compared candidates with persistence on 2022–2024, where no row has a prior, so it was really a comparison with majority. On 2025, persistence is the strongest method.
+- **Rule (b) rested on single hits.** PRIMARY's choice (1 Critical hit out of 10) and MANUAL_GE2's choice (1 of 19) passed it on one row each.
+- Both weaknesses were visible in the rule before the test. The rule was applied as written and has not been changed.
+
+### 4. Development results (nested CV, 2022–2024)
+- **Tuning against Level 3:** tuning plus the imbalance and ordinal options moved the best mean outer macro-F1 a little:
+
+  | Dataset | Level 3 best | Level 4 best |
+  |---|---:|---:|
+  | GWL_ONLY | 0.372 | 0.3720 |
+  | PRIMARY | 0.373 | 0.4336 |
+  | MANUAL_GE2 | 0.421 | 0.4247 |
+
+  The PRIMARY gain is within its fold std (± 0.157).
+- **Against state-majority (dev):** no candidate beats it in any dataset (0.410, 0.494, 0.466).
+- **Imbalance strategies:** none dominates.
+  - Balanced weights and oversampling do not recover Critical. Pooled Critical hits are 0–2 for every candidate.
+  - Ordinal framing ranks first in GWL_ONLY and MANUAL_GE2 by macro-F1, and was the only framing with Critical hits.
+- **Binary Safe vs Stressed (dev):** state-majority again beats both models.
+
+  | Dataset | State-majority macro-F1 | Gradient boosting | Random forest |
+  |---|---:|---:|---:|
+  | GWL_ONLY | 0.799 | 0.726 | 0.713 |
+  | PRIMARY | 0.965 | 0.774 | 0.774 |
+  | MANUAL_GE2 | 0.923 | 0.826 | 0.829 |
+
+  The models have higher Stressed recall than state-majority only in GWL_ONLY: 0.635 and 0.623 against 0.542.
+
+### 5. What the models learn
+- **State is partly recoverable from the features.** From the features alone, a classifier predicts the state with balanced accuracy 0.697 (GWL_ONLY), 0.633 (PRIMARY) and 0.745 (MANUAL_GE2).
+- **The models largely follow the state rule.** Out-of-fold predictions agree with state-majority on 84.9 %, 60.2 % and 82.2 % of rows.
+- **Top permutation importances:**
+  - **MANUAL_GE2:** the Manual station count (`gwl_manual_n_stations`, +0.0994 macro-F1). That is monitoring density, not hydrology.
+  - **PRIMARY:** the wet-day fraction (a regional climate signal, +0.0834) and again the Manual station count.
+  - **GWL_ONLY:** the Manual pre-monsoon depth (+0.0552, 5/5 folds). This is the most hydrologically meaningful signal found.
+- **Within states, the models do not beat state-majority** in out-of-fold macro-F1, with one exception: Madhya Pradesh in GWL_ONLY (+0.0849, 4/5 folds). Rajasthan is lower in all three datasets.
+
+### 6. Bottom line
+- With dictionary-v1 features, the environmental models do not reach a usable H12 classifier for these three states.
+  - On the only chronological test, they lose clearly to carrying the last official category forward.
+  - In development they do not beat the state rule.
+- The one positive result (MANUAL_GE2 2025 above state-majority) rests on 64 rows and one draw. It is not evidence of skill beyond persistence.
+- **No nationwide, operational or Critical-recall claim can be made.**
+- **The 2025 rows are now used.** Any further experiment scored on them is post hoc and must be labelled so.
+- **Reasonable next directions** (each needs operator approval):
+  - treat persistence as the reference model;
+  - test whether environmental features predict *changes* of category relative to the prior, a much harder and more useful target;
+  - increase Critical support (more states or years) before any four-class claim.
 

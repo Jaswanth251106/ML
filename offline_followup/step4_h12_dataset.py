@@ -21,6 +21,12 @@ V3-D1/D3/D4/D5/D6 and S4-D2/D3 and are labelled `scenario_*`; they are a feasibi
 feature table (`build`) is refused unless config/step4_h12_operator_decisions.json records every mandatory decision
 as APPROVED with the implemented option, approver and timestamp.
 
+Level 2: `build` writes up to three separate datasets, each in its own folder with its own manifest and an
+observation-date sidecar: PRIMARY (always), GWL_ONLY (only if S4-D4 = AUTHORIZE_SEPARATE_GWL_ONLY_SENSITIVITY) and
+MANUAL_GE2 (only if V3-D4 = GE4_PRIMARY_PLUS_SEPARATE_GE2_MANUAL_VARIANT). They share the gates and feature dictionary
+v1 and must never be pooled. Every row passes check_predictor_columns and
+offline_preparation.features.leakage.assert_no_leakage with cutoff C(T).
+
 Read only: every input. No SQLite file is opened, no collector is started, no network is used.
 
 Usage:
@@ -579,8 +585,12 @@ def stream_gwl(inp: Inputs, collect_values: bool = False) -> dict:
                     if collect_values:
                         sv = vals.setdefault(k, {"all": array("d"), "pre_monsoon_AM": array("d"),
                                                  "post_monsoon_OND": array("d"),
-                                                 "late_window_march_recession": array("d")})
+                                                 "late_window_march_recession": array("d"), "dmin": d, "dmax": d})
                         sv["all"].append(depth)
+                        if d < sv["dmin"]:
+                            sv["dmin"] = d
+                        if d > sv["dmax"]:
+                            sv["dmax"] = d
                         sea = season_of(t, d)
                         if sea:
                             sv[sea].append(depth)
@@ -792,34 +802,46 @@ IMPLEMENTED_OPTIONS = {
     "S4-D3": "PER_MODE_STATION_MEDIAN_FEATURES_V1",
 }
 MANDATORY_FOR_BUILD = tuple(IMPLEMENTED_OPTIONS)
+# Optional sensitivity datasets (Level 2). Each is built only when its decision is APPROVED with exactly this option;
+# otherwise it is recorded as NOT_AUTHORIZED in the build manifest and no file is written. Never pooled with PRIMARY.
+VARIANT_OPTIONS = {
+    "MANUAL_GE2": ("V3-D4", "GE4_PRIMARY_PLUS_SEPARATE_GE2_MANUAL_VARIANT"),
+    "GWL_ONLY": ("S4-D4", "AUTHORIZE_SEPARATE_GWL_ONLY_SENSITIVITY"),
+}
 
 
 class ApprovalMissing(RuntimeError):
     pass
 
 
+def _record_problems(k: str, rec: dict | None, option: str) -> list[str]:
+    if not rec:
+        return [f"{k}: no decision record"]
+    if rec.get("status") != "APPROVED":
+        return [f"{k}: status {rec.get('status')!r}, not APPROVED"]
+    problems = []
+    if rec.get("approved_option") != option:
+        problems.append(f"{k}: approved option {rec.get('approved_option')!r} is not the implemented option "
+                        f"{option!r}")
+    if not (rec.get("approved_by") or "").strip():
+        problems.append(f"{k}: approved_by missing")
+    try:
+        datetime.fromisoformat(str(rec.get("approved_on")))
+    except ValueError:
+        problems.append(f"{k}: approved_on is not an ISO-8601 timestamp")
+    return problems
+
+
 def check_approvals(decisions: dict) -> list[str]:
     """Problems that block the feature build; empty when every mandatory decision is approved as implemented."""
-    problems = []
     d = (decisions or {}).get("decisions") or {}
-    for k in MANDATORY_FOR_BUILD:
-        rec = d.get(k)
-        if not rec:
-            problems.append(f"{k}: no decision record")
-            continue
-        if rec.get("status") != "APPROVED":
-            problems.append(f"{k}: status {rec.get('status')!r}, not APPROVED")
-            continue
-        if rec.get("approved_option") != IMPLEMENTED_OPTIONS[k]:
-            problems.append(f"{k}: approved option {rec.get('approved_option')!r} is not the implemented option "
-                            f"{IMPLEMENTED_OPTIONS[k]!r}")
-        if not (rec.get("approved_by") or "").strip():
-            problems.append(f"{k}: approved_by missing")
-        try:
-            datetime.fromisoformat(str(rec.get("approved_on")))
-        except ValueError:
-            problems.append(f"{k}: approved_on is not an ISO-8601 timestamp")
-    return problems
+    return [p for k in MANDATORY_FOR_BUILD for p in _record_problems(k, d.get(k), IMPLEMENTED_OPTIONS[k])]
+
+
+def authorized_variants(decisions: dict) -> dict[str, list[str]]:
+    """variant name -> problems (empty list = authorized)."""
+    d = (decisions or {}).get("decisions") or {}
+    return {name: _record_problems(k, d.get(k), opt) for name, (k, opt) in VARIANT_OPTIONS.items()}
 
 
 def require_approvals(path: Path) -> dict:
@@ -1451,7 +1473,8 @@ def _median(xs):
 def gwl_station_features(sv: dict) -> dict:
     pre, post = _median(sv["pre_monsoon_AM"]), _median(sv["post_monsoon_OND"])
     return {"pre": pre, "post": post, "fluct": (pre - post) if pre is not None and post is not None else None,
-            "window": _median(sv["all"]), "march": _median(sv["late_window_march_recession"])}
+            "window": _median(sv["all"]), "march": _median(sv["late_window_march_recession"]),
+            "dmin": sv.get("dmin"), "dmax": sv.get("dmax")}
 
 
 def rain_station_features(days: list, t: int, fraction: float = 0.90) -> dict | None:
@@ -1466,15 +1489,90 @@ def rain_station_features(days: list, t: int, fraction: float = 0.90) -> dict | 
     return {"mean": sum(mm for _, mm in days) / len(days),
             "jjas": (sum(jj) / len(jj)) if len(jj) >= jneed else None,
             "wet": sum(1 for _, mm in days if mm >= WET_DAY_MM) / len(days),
-            "completeness": len(days) / n}
+            "completeness": len(days) / n,
+            "dmin": min(d for d, _ in days), "dmax": max(d for d, _ in days)}
 
 
 def _fmt(x):
     return "" if x is None else f"{x:.4f}"
 
 
+# Level 2 datasets. Each is a separate file with its own manifest; they are never pooled.
+#   selector     candidate flag (from build_candidates) that admits a row
+#   manual_gate  "primary" = >= 4 same-cycle readings; "ge2" = V3-D4 two-reading same-cycle Manual variant
+#   needs_rf     the row must have >= 1 rainfall station with >= 90 % Tier A days (rainfall features always come
+#                only from such stations; in GWL_ONLY they are missing when none exists, never zero-filled)
+DATASETS = {
+    "PRIMARY": {"file": "h12_feature_table_gwl_rf_primary.csv.gz", "selector": "scenario_joint_gwl_rf_eligible",
+                "manual_gate": "primary", "needs_rf": True, "decision": None,
+                "design": "GWL (>= 4 same-cycle, sign-restricted, Manual and Telemetric) + Manual Tier A rainfall "
+                          ">= 90 %"},
+    "GWL_ONLY": {"file": "h12_feature_table_gwl_only_sensitivity.csv.gz",
+                 "selector": "sensitivity_gwl_only_eligible_NOT_AUTHORIZED", "manual_gate": "primary",
+                 "needs_rf": False, "decision": "S4-D4",
+                 "design": "S4-D4 sensitivity: GWL-eligible BLOCK-years without the rainfall requirement. The 12 GWL "
+                           "columns are the design predictors; rainfall columns are present only where a >= 90 % "
+                           "Tier A station exists and are otherwise missing."},
+    "MANUAL_GE2": {"file": "h12_feature_table_manual_ge2_variant.csv.gz",
+                   "selector": "sensitivity_joint_manual_ge2_variant", "manual_gate": "ge2", "needs_rf": True,
+                   "decision": "V3-D4",
+                   "design": "V3-D4 sensitivity: as PRIMARY, but the Manual GWL group uses stations with >= 2 "
+                             "same-cycle readings (pre Apr-May T-2 before post Oct-Dec T-2); Telemetric keeps the "
+                             ">= 4 gate."},
+}
+DATASET_RECOMMENDED_PREDICTORS = {"GWL_ONLY": "gwl_"}            # prefix of the design predictors, if restricted
+OBS_DATE_FIELDS = ["candidate_id", "target_year", "feature_window_start", "prediction_cutoff", "gwl_obs_first_date",
+                   "gwl_obs_last_date", "rf_obs_first_date", "rf_obs_last_date"]
+
+
+def _feature_row(c: dict, id_cols, gw_by_block, rf_by_block, manual_gate: str, needs_rf: bool, feat_cols):
+    """One feature row and its observation-date audit row. Raises if the row has no admissible source or any
+    contributing observation lies outside 1 Apr T-2 .. C(T)."""
+    from offline_preparation.features.leakage import assert_no_leakage
+    b, t = c["block_lgd"], c["target_year"]
+    r = {k: c[k] for k in id_cols}
+    gdates = []
+    for md in ("Manual", "Telemetric"):
+        gate = manual_gate if md == "Manual" else "primary"
+        fs = gw_by_block[gate].get((b, t, md), [])
+        m = md.lower()
+        r[f"gwl_{m}_n_stations"] = len(fs)
+        for col, key in (("pre_monsoon_depth_m", "pre"), ("post_monsoon_depth_m", "post"),
+                         ("fluctuation_m", "fluct"), ("window_median_depth_m", "window"),
+                         ("march_recession_depth_m", "march")):
+            r[f"gwl_{m}_{col}"] = _fmt(_median([f[key] for f in fs if f[key] is not None]))
+        gdates += [f["dmin"] for f in fs] + [f["dmax"] for f in fs]
+    rf = rf_by_block.get((b, t), [])
+    r["rf_n_stations"] = len(rf)
+    r["rf_mean_daily_mm"] = _fmt(statistics.fmean(f["mean"] for f in rf)) if rf else ""
+    jj = [f["jjas"] for f in rf if f["jjas"] is not None]
+    r["rf_monsoon_jjas_mean_daily_mm"] = _fmt(statistics.fmean(jj)) if jj else ""
+    r["rf_wet_day_fraction"] = _fmt(statistics.fmean(f["wet"] for f in rf)) if rf else ""
+    r["rf_min_station_completeness"] = _fmt(min(f["completeness"] for f in rf)) if rf else ""
+    r.update(STATUS_LABELS)
+    if r["gwl_manual_n_stations"] + r["gwl_telemetric_n_stations"] == 0 or (needs_rf and not rf):
+        raise RuntimeError(f"eligible row {c['candidate_id']} has no feature source; refusing")
+    rdates = [f["dmin"] for f in rf] + [f["dmax"] for f in rf]
+    ws, we = v3.h12_window(t)
+    alld = [d for d in gdates + rdates if d is not None]
+    if len(alld) != len(gdates) + len(rdates):
+        raise RuntimeError(f"{c['candidate_id']}: a contributing station has no observation dates")
+    assert_no_leakage(feat_cols, alld, cutoff(t))                    # nothing after C(T) = 31 March T-1
+    early = [d for d in alld if d < ws]
+    if early:
+        raise RuntimeError(f"{c['candidate_id']}: {len(early)} observations before the window start {ws}")
+    g = [d for d in gdates if d is not None]
+    obs = {"candidate_id": c["candidate_id"], "target_year": t, "feature_window_start": ws.isoformat(),
+           "prediction_cutoff": we.isoformat(),
+           "gwl_obs_first_date": min(g).isoformat() if g else "", "gwl_obs_last_date": max(g).isoformat() if g else "",
+           "rf_obs_first_date": min(rdates).isoformat() if rdates else "",
+           "rf_obs_last_date": max(rdates).isoformat() if rdates else ""}
+    return r, obs
+
+
 def build_feature_table(inp: Inputs, out_dir: Path, decisions_path: Path, log=print) -> dict:
-    require_approvals(decisions_path)                    # refuses before any data is read
+    dec = require_approvals(decisions_path)              # refuses before any data is read
+    variants = authorized_variants(dec)
     hashes_before = verify_inputs(inp)
     build = _fresh_dir(out_dir)
     states = load_state_layer(inp.p(inp.states), inp.pilot_states)
@@ -1486,13 +1584,19 @@ def build_feature_table(inp: Inputs, out_dir: Path, decisions_path: Path, log=pr
     gw_qa, rf_qa = run_station_qa(inp, gs, rs, states, blocks)
     gwb, rfb = block_index(gw_qa, gw_elig, rf_qa, rs)
     cands = build_candidates(inp, load_label_candidates(inp), blocks, gwb, rfb, gw_qa)
-    # per block-year station lists
-    gw_by_block = defaultdict(list)
+    # per block-year station lists, by gate
+    gw_by_block = {"primary": defaultdict(list), "ge2": defaultdict(list)}
     for k, e in gw_elig.items():
         st, t, md, ag, sc = k
         q = gw_qa[(st, ag, md, sc)]
-        if q["usable_for_block_matching"] and e["primary_ge4_same_cycle"] and e["sign_restricted"]:
-            gw_by_block[(q["block_lgd"], t, md)].append(gwl_station_features(gs["vals"][k]))
+        if not (q["usable_for_block_matching"] and e["sign_restricted"]):
+            continue
+        f = None
+        if e["primary_ge4_same_cycle"]:
+            f = gwl_station_features(gs["vals"][k])
+            gw_by_block["primary"][(q["block_lgd"], t, md)].append(f)
+        if md == "Manual" and (e["primary_ge4_same_cycle"] or e["experimental_manual_ge2_same_cycle"]):
+            gw_by_block["ge2"][(q["block_lgd"], t, md)].append(f or gwl_station_features(gs["vals"][k]))
     rf_by_block = defaultdict(list)
     for key, s in rs["stations"].items():
         q = rf_qa[key]
@@ -1510,37 +1614,46 @@ def build_feature_table(inp: Inputs, out_dir: Path, decisions_path: Path, log=pr
                "fit_eligible_when_heldout_2023", "fit_eligible_when_heldout_2024", "fit_eligible_when_heldout_2025",
                "baseline_persistence_prior_category", "baseline_persistence_prior_year", "source_record_id",
                "source_document_sha256"]
-    rows = []
-    for c in cands:
-        if not c["scenario_joint_gwl_rf_eligible"]:
-            continue
-        b, t = c["block_lgd"], c["target_year"]
-        r = {k: c[k] for k in id_cols}
-        for md in ("Manual", "Telemetric"):
-            fs = gw_by_block.get((b, t, md), [])
-            m = md.lower()
-            r[f"gwl_{m}_n_stations"] = len(fs)
-            for col, key in (("pre_monsoon_depth_m", "pre"), ("post_monsoon_depth_m", "post"),
-                             ("fluctuation_m", "fluct"), ("window_median_depth_m", "window"),
-                             ("march_recession_depth_m", "march")):
-                r[f"gwl_{m}_{col}"] = _fmt(_median([f[key] for f in fs if f[key] is not None]))
-        rf = rf_by_block.get((b, t), [])
-        r["rf_n_stations"] = len(rf)
-        r["rf_mean_daily_mm"] = _fmt(statistics.fmean(f["mean"] for f in rf)) if rf else ""
-        jj = [f["jjas"] for f in rf if f["jjas"] is not None]
-        r["rf_monsoon_jjas_mean_daily_mm"] = _fmt(statistics.fmean(jj)) if jj else ""
-        r["rf_wet_day_fraction"] = _fmt(statistics.fmean(f["wet"] for f in rf)) if rf else ""
-        r["rf_min_station_completeness"] = _fmt(min(f["completeness"] for f in rf)) if rf else ""
-        r.update(STATUS_LABELS)
-        if r["gwl_manual_n_stations"] + r["gwl_telemetric_n_stations"] == 0 or not rf:
-            raise RuntimeError(f"joint-eligible row {c['candidate_id']} has no feature source; refusing")
-        rows.append(r)
     fields = id_cols + feat_cols + ["rf_min_station_completeness"] + list(STATUS_LABELS)
-    n, sha = _write_csv_gz(build / "h12_feature_table_gwl_rf_primary.csv.gz", fields, rows)
     _write_csv(build / "h12_feature_dictionary.csv", fd)
+    built = {}
+    for name, spec in DATASETS.items():
+        if name in variants and variants[name]:
+            built[name] = {"status": "NOT_AUTHORIZED", "decision": spec["decision"], "problems": variants[name]}
+            continue
+        rows, obs = [], []
+        for c in cands:
+            if c[spec["selector"]] is True:
+                r, o = _feature_row(c, id_cols, gw_by_block, rf_by_block, spec["manual_gate"], spec["needs_rf"],
+                                    feat_cols)
+                rows.append(r); obs.append(o)
+        d = build / name
+        n, sha = _write_csv_gz(d / spec["file"], fields, rows)
+        _write_csv(d / "feature_observation_dates.csv", obs, OBS_DATE_FIELDS)
+        pref = DATASET_RECOMMENDED_PREDICTORS.get(name)
+        dm = {"schema": "aquaviz.step4.h12_feature_table", "release": RELEASE, "dataset": name,
+              "status": "BUILT_PENDING_INDEPENDENT_VERIFICATION", "design": spec["design"],
+              "authorizing_decision": spec["decision"] or "mandatory set " + ",".join(MANDATORY_FOR_BUILD),
+              "never_pool_with": [k for k in DATASETS if k != name],
+              "file": spec["file"], "rows": n, "sha256": sha,
+              "feature_observation_dates_sha256": sha256_file(d / "feature_observation_dates.csv"),
+              "target_column": "official_category", "group_column": "district_lgd_code",
+              "baseline_only_columns": ["baseline_persistence_prior_category", "baseline_persistence_prior_year"],
+              "feature_columns": feat_cols,
+              "design_predictors": [c for c in feat_cols if c.startswith(pref)] if pref else feat_cols,
+              "class_counts": dict(sorted(Counter(r["official_category"] for r in rows).items())),
+              "rows_by_target_year": dict(sorted(Counter(str(r["target_year"]) for r in rows).items())),
+              "distinct_blocks": len({r["block_lgd"] for r in rows}),
+              "distinct_districts": len({r["district_lgd_code"] for r in rows}),
+              "leakage_checks": "check_predictor_columns + offline_preparation.features.leakage.assert_no_leakage "
+                                "(cutoff C(T) = 31 March T-1) on every row; no observation before 1 April T-2"}
+        (d / "manifest.json").write_text(json.dumps(dm, indent=1), encoding="utf-8")
+        built[name] = {k: dm[k] for k in ("status", "file", "rows", "sha256", "class_counts")}
+        log(f"[{_now()}] {name}: {n} rows")
     hashes_after = verify_inputs(inp)
-    man = {"schema": "aquaviz.step4.h12_feature_table", "release": RELEASE, "generated_utc": _now(),
-           "status": "BUILT_PENDING_INDEPENDENT_VERIFICATION", "rows": n, "sha256": sha,
+    man = {"schema": "aquaviz.step4.h12_feature_build", "release": RELEASE, "generated_utc": _now(),
+           "status": "BUILT_PENDING_INDEPENDENT_VERIFICATION", "datasets": built,
+           "pooling": "FORBIDDEN: each dataset is a separate design; never concatenate them",
            "code_sha256": sha256_file(Path(__file__)), "decisions_sha256": sha256_file(decisions_path),
            "inputs_sha256": hashes_before, "inputs_unchanged": hashes_after == hashes_before,
            "training_blocked_until": "independent verification and acceptance of the Step 4 class-support report"}

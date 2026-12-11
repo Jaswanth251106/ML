@@ -1,0 +1,100 @@
+{
+  "job_id": "L7C-STATIC-LAYERS",
+  "milestone": "Level 7C (operator-approved 2026-12-11)",
+  "owner": "Claude Code Level 7C implementation session",
+  "authorization": "Operator, 2026-12-11: network downloads ONLY for the static layers named in the Level 7C brief (land use: ESA WorldCover or Bhuvan LULC; Minor Irrigation Census well density; population: Census 2011 or WorldPop of a year <= T-1; CGWB principal aquifer map), archived with SHA-256. No other network use; no India-WRIS time-series requests.",
+  "written_before_first_request": true,
+  "sources": {
+    "WORLDPOP_2020_1KM_UNADJ_IND": {
+      "name": "WorldPop Global 2000-2020 1 km UN-adjusted population counts, India, year 2020",
+      "issuing_body": "WorldPop, University of Southampton",
+      "doi": "10.5258/SOTON/WP00671",
+      "publication_date": "2020-06-20",
+      "publication_evidence": "University of Southampton ePrints record 441895 (published 20 June 2020) and WorldPop hub summary id=36808 (date of production 2020-06-22); found by web search on 2026-12-11",
+      "files": [
+        "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/IND/ind_ppp_2020_1km_Aggregated_UNadj.tif"
+      ],
+      "allowed_hosts": [
+        "data.worldpop.org"
+      ],
+      "expected_size": "tens of MB (single GeoTIFF)"
+    },
+    "ESA_WORLDCOVER_2020_V100": {
+      "name": "ESA WorldCover 10 m 2020 v100, cloud-optimized GeoTIFF tiles (3 x 3 degrees)",
+      "issuing_body": "European Space Agency / VITO consortium",
+      "doi": "10.5281/zenodo.5571936",
+      "publication_date": "2021-10-20",
+      "publication_evidence": "Zenodo record 5571936 'Published October 20, 2021'; AWS Open Data registry: v100 2020 map released October 2021",
+      "url_pattern": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_{tile}_Map.tif",
+      "allowed_hosts": [
+        "esa-worldcover.s3.eu-central-1.amazonaws.com"
+      ]
+    },
+    "ESA_WORLDCOVER_2021_V200": {
+      "name": "ESA WorldCover 10 m 2021 v200, cloud-optimized GeoTIFF tiles (3 x 3 degrees)",
+      "issuing_body": "European Space Agency / VITO consortium",
+      "doi": "10.5281/zenodo.7254221",
+      "publication_date": "2022-10-28",
+      "publication_evidence": "Zenodo record 7254221 'Published October 28, 2022 | Version v200'; AWS Open Data registry: 2021 map released October 2022",
+      "url_pattern": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif",
+      "allowed_hosts": [
+        "esa-worldcover.s3.eu-central-1.amazonaws.com"
+      ]
+    },
+    "CGWB_PRINCIPAL_AQUIFERS": {
+      "name": "CGWB Principal Aquifer Systems of India (2012, 1:250,000)",
+      "issuing_body": "Central Ground Water Board",
+      "plan": "one GetCapabilities probe of the India-WRIS map service; use only if a feature (vector or feature-info) service for principal aquifers is offered. The CGWB website no longer hosts the shapefile (GlobalWaters, Nov 2023). If no service: LEFT OUT.",
+      "allowed_hosts": [
+        "indiawris.gov.in",
+        "india-wris.nrsc.gov.in"
+      ],
+      "max_requests_for_probe": 2
+    },
+    "MINOR_IRRIGATION_CENSUS": {
+      "plan": "NOT REQUESTED. No block-level table was found for a census vintage published on or before C(T): the 5th census (reference 2013-14, report November 2017) is published only as district tables and village-wise tabulations; the 6th census (reference 2017-18, released August 2023) is published after C(T) for every target year except 2025. Brief rule: otherwise leave it out."
+    }
+  },
+  "scope": {
+    "geography": "Madhya Pradesh, Odisha, Rajasthan, Kerala BLOCK polygons (BM_BLOCK_2017); WorldCover tiles = 3-degree tiles intersecting those states' block bounding boxes",
+    "worldcover_read": "REVISED 2026-12-11 before any bulk request: whole tiles (one GET per tile, about 75 MB). A resampling check on tile N21E078 showed the COG overviews are MODE-resampled (99.7% of overview pixels equal the 8x8 block mode), which inflates the dominant class by about 4 points; full-resolution counts are exact. Superseded plan: range reads of one overview level.",
+    "worldcover_tiles": [
+      "N06E075",
+      "N09E075",
+      "N12E072",
+      "N12E075",
+      "N15E081",
+      "N18E081",
+      "N18E084",
+      "N18E087",
+      "N21E072",
+      "N21E075",
+      "N21E078",
+      "N21E081",
+      "N21E084",
+      "N21E087",
+      "N24E069",
+      "N24E072",
+      "N24E075",
+      "N24E078",
+      "N24E081",
+      "N27E069",
+      "N27E072",
+      "N27E075",
+      "N30E072"
+    ],
+    "worldcover_volume": "23 tiles x 2 vintages, about 3.5 GB; a tile missing at the source (sea only) is recorded, not retried"
+  },
+  "pacing": {
+    "min_seconds_between_requests": 1.0,
+    "parallel_requests": 1,
+    "max_attempts_per_request": 2
+  },
+  "archive": {
+    "raw_dir": "data/raw/static_layers",
+    "manifest": "data/raw/static_layers/download_manifest.jsonl",
+    "rule": "whole files: write .part, check, SHA-256, rename; range reads: the bytes as received are stored in one blob per tile with a JSON index of (offset, length, sha256); an existing final file is never overwritten",
+    "worldcover_dir": "data/raw/static_layers/worldcover/<v100_2020|v200_2021>/"
+  },
+  "separation": "Static covariates only. Never merged with the India-WRIS or IMD time-series releases."
+}

@@ -127,6 +127,8 @@ COLLECTION_MILESTONES = ("M3", "M4", "M5")
 # hold its copies, and small report tables may live under reports/. Everything else stays forbidden.
 TRAINING_MILESTONES = ("M9", "M10", "M11", "M12")
 MODEL_PACKAGE_DIR = "models/model3_h12_v1"
+# Level 7E: the v2 package (persistence + change-risk score) follows the same three-file rule.
+MODEL_PACKAGE_DIRS = ("models/model3_h12_v1", "models/model3_h12_v2")
 MODEL_PACKAGE_FILES = ("model.joblib", "metadata.json", "MODEL_CARD.md")
 DEMO_BUNDLE_ROOT = "demo_bundle"
 REPORT_TABLE_SUFFIXES = {".csv"}
@@ -484,22 +486,23 @@ def training_started(root: Path) -> bool:
 
 
 def model_package_problems(root: Path) -> list[str]:
-    """The packaged model's files must be exactly MODEL_PACKAGE_FILES, and model.joblib must match metadata.json."""
-    base = root / MODEL_PACKAGE_DIR
-    if not base.is_dir():
-        return []
+    """Each packaged model's files must be exactly MODEL_PACKAGE_FILES, and model.joblib must match metadata.json."""
     problems = []
-    names = sorted(p.name for p in base.iterdir() if p.is_file())
-    extra = [n for n in names if n not in MODEL_PACKAGE_FILES and n not in PLACEHOLDERS]
-    if extra:
-        problems.append(f"{MODEL_PACKAGE_DIR}: unexpected files {extra}")
-    try:
-        meta = json.loads((base / "metadata.json").read_text(encoding="utf-8"))
-        h = hashlib.sha256((base / meta["model_file"]).read_bytes()).hexdigest()
-        if meta.get("model_file") != "model.joblib" or h != meta.get("model_sha256"):
-            problems.append(f"{MODEL_PACKAGE_DIR}/model.joblib: SHA-256 differs from metadata.json")
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        problems.append(f"{MODEL_PACKAGE_DIR}: metadata/model unreadable ({type(exc).__name__}: {exc})")
+    for pkg in MODEL_PACKAGE_DIRS:
+        base = root / pkg
+        if not base.is_dir():
+            continue
+        names = sorted(p.name for p in base.iterdir() if p.is_file())
+        extra = [n for n in names if n not in MODEL_PACKAGE_FILES and n not in PLACEHOLDERS]
+        if extra:
+            problems.append(f"{pkg}: unexpected files {extra}")
+        try:
+            meta = json.loads((base / "metadata.json").read_text(encoding="utf-8"))
+            h = hashlib.sha256((base / meta["model_file"]).read_bytes()).hexdigest()
+            if meta.get("model_file") != "model.joblib" or h != meta.get("model_sha256"):
+                problems.append(f"{pkg}/model.joblib: SHA-256 differs from metadata.json")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            problems.append(f"{pkg}: metadata/model unreadable ({type(exc).__name__}: {exc})")
     return problems
 
 
@@ -616,7 +619,7 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
                 continue
             if post_ok and parts[0] == "models" and suffix in MODEL_PLAN_SUFFIXES and small:
                 continue
-            if train_ok and "/".join(parts[:-1]) == MODEL_PACKAGE_DIR and parts[-1] in MODEL_PACKAGE_FILES:
+            if train_ok and "/".join(parts[:-1]) in MODEL_PACKAGE_DIRS and parts[-1] in MODEL_PACKAGE_FILES:
                 continue                                    # integrity checked by model_package_problems
             found.append(rel)
     if m2_total > M2_SAMPLE_MAX_TOTAL_BYTES:

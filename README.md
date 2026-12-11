@@ -193,25 +193,35 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 - Details: [`docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md`](docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md) and
   [`docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md`](docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md).
 
-### Model 3 classifier (Levels 2–5, 2026-12-11)
-- **Packaged model:** [`models/model3_h12_v1/`](models/model3_h12_v1/MODEL_CARD.md), `classification-h12-v1`:
-  an ordinal gradient-boosting classifier on the `MANUAL_GE2` H12 dataset (16 groundwater-level and rainfall
-  features, 367 BLOCK-years 2022–2025, Madhya Pradesh / Odisha / Rajasthan). Read the
-  [model card](models/model3_h12_v1/MODEL_CARD.md) before using it.
-- **Honest result:** on the one-shot 2025 test, the model's macro-F1 was 0.558. Simply repeating the last published official
-  category (persistence) scored 0.861. Use the model as a screening aid beside the published category, never
-  instead of it. **It is not an official CGWB/GEC assessment.** Numbers: [`reports/FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md).
-- **Inference:** `model3_classification/src/predict.py` (Python), or the HTTP API:
+### Model 3 package (Levels 2–7E, 2026-12-11)
+- **Deployed package:** [`models/model3_h12_v2/`](models/model3_h12_v2/MODEL_CARD.md),
+  `classification-h12-v2-persistence-changerisk`. **It returns the last published official category
+  (persistence) plus a change-risk score.** No learned model beat persistence: the Level 7D selected model
+  (`random_forest|two_stage|none`, with the published prior as an input under ADR-0019) tied persistence in
+  development (macro-F1 0.847 vs 0.845) and lost the 2024 rolling backtest (0.001 vs 0.920, see the model card).
+  Scope: Madhya Pradesh / Odisha / Rajasthan BLOCKs; refit on 802 BLOCK-years 2022–2024. Without a published prior
+  it abstains. **It is not an official CGWB/GEC assessment.** Read the [model card](models/model3_h12_v2/MODEL_CARD.md).
+- **Superseded:** [`models/model3_h12_v1/`](models/model3_h12_v1/MODEL_CARD.md) (`classification-h12-v1`, environmental
+  features only; 2025 macro-F1 0.558 vs persistence 0.861). Kept unchanged for audit and still loadable.
+- **Numbers:** [`reports/FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md) (accuracy next to macro-F1 and
+  persistence in every table), [`reports/sih_slide_numbers.md`](reports/sih_slide_numbers.md),
+  [`reports/level7_results.md`](reports/level7_results.md).
+- **Inference:** `model3_classification/src/predict.py` (`load_classifier`; default v2), or the HTTP API:
   ```powershell
   .venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
-  # POST /classify {"geography": {...}, "target_year": 2026, "features": {...16 names...}}; GET /health
+  # POST /classify {"geography": {...}, "target_year": 2026,
+  #                 "prior": {"category": "Safe", "assessment_year": 2024, "available_date": "2025-01-15"} | null,
+  #                 "features": {...26 numeric v2 names...}}; GET /health
   ```
-  Requests with too little data return `ABSTAIN_INSUFFICIENT_DATA`; states outside the pilot return
-  `ABSTAIN_OUT_OF_SCOPE`.
-- **Rebuild / test:** `.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level5_package train|card|report`;
-  `.venv_ml\Scripts\python.exe -m unittest discover -s model3_classification/tests -t . -v`.
+  A prior published after the cutoff C(T) = 31 March T-1 is refused (HTTP 422); no prior returns
+  `ABSTAIN_NO_PUBLISHED_PRIOR`; states outside the pilot return `ABSTAIN_OUT_OF_SCOPE`. Set `AQUAVIZ_MODEL3_DIR`
+  to `models/model3_h12_v1` to serve v1.
+- **Rebuild / test:** v2 `.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level7e_package train|card|report`
+  (v1: `h12_level5_package`); `.venv_ml\Scripts\python.exe -m unittest discover -s model3_classification/tests -t . -v`.
 - Handoffs: [`LEVEL2_DATASET`](docs/handoffs/LEVEL2_DATASET.md), [`LEVEL3_BASELINES`](docs/handoffs/LEVEL3_BASELINES.md),
-  [`LEVEL4_IMPROVE_VALIDATE`](docs/handoffs/LEVEL4_IMPROVE_VALIDATE.md), [`LEVEL5_PACKAGING`](docs/handoffs/LEVEL5_PACKAGING.md).
+  [`LEVEL4_IMPROVE_VALIDATE`](docs/handoffs/LEVEL4_IMPROVE_VALIDATE.md), [`LEVEL5_PACKAGING`](docs/handoffs/LEVEL5_PACKAGING.md),
+  [`LEVEL7C_FEATURES_V2`](docs/handoffs/LEVEL7C_FEATURES_V2.md), [`LEVEL7D_MODEL_V2`](docs/handoffs/LEVEL7D_MODEL_V2.md),
+  [`LEVEL7E_PACKAGE_V2`](docs/handoffs/LEVEL7E_PACKAGE_V2.md).
 
 ### Milestone Register (`MILESTONES.md`)
 | Milestone | Status | Notes |
@@ -225,7 +235,7 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 | **M6** — Official GEC Label Collection | `REVIEW PENDING` | Step 2 v2 labels; independent review CONDITIONAL PASS |
 | **M7** — Geographic & Assessment-Unit Matching | `REVIEW PENDING` | 2017 BLOCK polygons, strict point-in-polygon (S4-D2) |
 | **M8** — Cleaning & Feature Engineering | `IN PROGRESS` | Step 3 QA done; Step 4 H12 builder approved, not yet built |
-| **M9–M12** — Training, Improvement, Validation, Packaging | `REVIEW PENDING` | Levels 3–5 verified CONDITIONAL PASS (Level 6 demo not yet verified); M11 independence criterion not met |
+| **M9–M12** — Training, Improvement, Validation, Packaging | `REVIEW PENDING` | Levels 3–5 verified CONDITIONAL PASS (Level 6 demo not yet verified); Levels 7C–7E (v2 features, v2 models, v2 package = persistence + change-risk) not yet verified; M11 independence criterion not met |
 
 REVIEW PENDING means implemented and awaiting independent verification plus the user's authorization.
 

@@ -1,9 +1,11 @@
-"""AquaViz Model 3 — HTTP API for the packaged H12 classifier (Level 5).
+"""AquaViz Model 3 — HTTP API for the packaged H12 BLOCK packages (Level 5; default v2 since Level 7E).
 
     .venv_ml\\Scripts\\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
 
-POST /classify  body: {"geography": {...}, "target_year": T, "features": {name: number | null, ...}}
-                200: the predict.py result (status OK / ABSTAIN_INSUFFICIENT_DATA / ABSTAIN_OUT_OF_SCOPE)
+POST /classify  v2 body: {"geography": {...}, "target_year": T, "prior": {category, assessment_year, available_date}
+                | null, "features": {name: number | null, ...}}  (v1 body: no "prior")
+                200: the predict.py result (v2 status OK / ABSTAIN_NO_PUBLISHED_PRIOR / ABSTAIN_OUT_OF_SCOPE;
+                v1 status OK / ABSTAIN_INSUFFICIENT_DATA / ABSTAIN_OUT_OF_SCOPE)
                 422: {"status": "INVALID_INPUT", "errors": [...]} for malformed JSON or invalid input
 GET  /health    200: model version, model SHA-256, feature count; 503 if the model failed to load
 
@@ -32,13 +34,13 @@ def create_app(model_dir: Path | None = None) -> FastAPI:
         app.state.classifier = None
         app.state.load_error = None
         try:
-            app.state.classifier = P.Classifier(model_dir)
+            app.state.classifier = P.load_classifier(model_dir)
         except Exception as e:                      # reported by /health; /classify answers 503
             app.state.load_error = f"{type(e).__name__}: {e}"
         yield
 
-    app = FastAPI(title="AquaViz Model 3 — H12 groundwater category screening", version="1",
-                  description=P.NOT_OFFICIAL, lifespan=lifespan)
+    app = FastAPI(title="AquaViz Model 3 — H12 groundwater category screening", version="2",
+                  description=P.NOT_OFFICIAL_V2, lifespan=lifespan)
 
     @app.get("/health")
     def health(request: Request):

@@ -23,6 +23,8 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 
 **Model-work update, 2026-12-11 (Levels 2–5, operator-authorized; statuses set in Level 7A):** models have been trained. Level 2 built the H12 datasets (`275a226`), Level 3 trained baselines and first models (`7399280`), Level 4 tuned, selected and ran the one-shot 2025 test (`708a366`, `ebf96af`, `c8dffe9`), Level 5 packaged `models/model3_h12_v1` with an inference API (`d619cf2`) and Level 6 added a Colab demo (`30ff016`). In Level 7A (operator brief, 2026-12-11) M9–M12 were set to REVIEW PENDING, `current_milestone` to M12 and `training_status` to IN PROGRESS, together with `tools/verify_m0.py` (ADR-0018 amendment: training status derived from M9–M12; the packaged model allowed). All four were verified CONDITIONAL PASS by the separate verification session; COMPLETED needs the user's authorization. M11's independence criterion is not met (see M11). Evidence: `docs/handoffs/LEVEL7A_CLEANUP_AND_RULES.md`.
 
+**Model-work update, Levels 7C–7E (2026-12-11, operator-authorized; statuses unchanged, all REVIEW PENDING):** Level 7C built the H12 feature set v2 (prior_published_category under ADR-0019, Sen's-slope trends, WorldCover/WorldPop; station counts demoted to QUALITY; IMD columns pending ADR-0019 D3), `docs/handoffs/LEVEL7C_FEATURES_V2.md`. Level 7D trained 12 v2 candidates under a rule committed before training (`f163fb3`, `e9ba3d4`): the selected model tied persistence in development and lost the 2024 backtest, `docs/handoffs/LEVEL7D_MODEL_V2.md`. Level 7E packaged `models/model3_h12_v2` = persistence + change-risk score and marked v1 SUPERSEDED, `docs/handoffs/LEVEL7E_PACKAGE_V2.md`. None of 7C–7E is independently verified yet.
+
 | ID | Milestone | Status |
 |---|---|---|
 | M0 | Project Foundation | REVIEW PENDING |
@@ -590,6 +592,7 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Status:** REVIEW PENDING
 - **Known blockers:** Prerequisite M9 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
 - **Work done (Level 4, 2026-12-11, commits `708a366`, `ebf96af`; verified CONDITIONAL PASS in `docs/milestone_reports/LEVEL4_VERIFICATION.md`):** nested CV (outer 5 / inner 3, district-grouped), imbalance strategies, ordinal and binary framings, explainability; selection rule committed before tuning (`reports/level4_selection_rule.md`). Improvement over majority is shown; over state-majority it is not. Open verification fixes: E14-1..E14-4 (wording) and G16-1/G16-2 (one-shot guard).
+- **Work done (Level 7D, 2026-12-11):** v2 candidates (HGB / RF × nominal / ordinal / two-stage × class weights) with `prior_published_category`, nested district-grouped CV, rule committed before training (`reports/level7_selection_rule.md`). Selected `random_forest|two_stage|none`: mean macro-F1 0.847 vs persistence 0.845 (a tie). Two-stage fallback defect found in the backtest, reported and not fixed. `reports/level7_results.md`; verification pending.
 
 ## M11 — Independent Model Validation
 - **Objective:** Validate the selected model independently on held-out data.
@@ -602,6 +605,7 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Status:** REVIEW PENDING
 - **Known blockers:** Prerequisite M10 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
 - **Work done (Level 4, 2026-12-11, commit `c8dffe9`):** the 2025 chronological test was scored once (`reports/level4_test2025.json`); the Level 4 verification session recomputed every score from the saved predictions. **Independence criterion not met:** the same session ran M9, M10 and the 2025 test. Result: persistence (last published category) beats every model on 2025. The 2025 rows are now used; a new untouched test needs the next official assessment.
+- **Work done (Level 7D one-shot held-out run, 2026-12-11):** 2024 backtest (fit rows 2022 only, all without a prior): persistence 0.920 macro-F1 / 0.981 accuracy, selected model 0.001 / 0.002. 2025 (previously seen once): model identical to persistence (0.867 / 0.970). Same session as the training: independence criterion still not met.
 
 ## M12 — Model Packaging and Integration
 - **Objective:** Package the validated model with metadata and an inference interface for
@@ -615,3 +619,4 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Status:** REVIEW PENDING
 - **Known blockers:** Prerequisite M11 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
 - **Work done (Level 5, 2026-12-11; operator authorized Level 5 although M11 is not COMPLETED):** `models/model3_h12_v1/` (`model.joblib`, `metadata.json`, `MODEL_CARD.md`), `model3_classification/src/predict.py`, FastAPI app `model3_classification/api/app.py`, `reports/FINAL_MODEL_REPORT.md`. The packaged file is refitted on 2022–2025, so it differs from the validated Level 4 fit; inference reproduces the Level 4 predictions when given the Level 4 fit (64/64, and 10/10 in the tests). Handoff `docs/handoffs/LEVEL5_PACKAGING.md`; independent verification pending.
+- **Work done (Level 7E, 2026-12-11):** `models/model3_h12_v2/` = persistence + change-risk score (the selected v2 model did not beat persistence in the rolling test); `predict.py` (`ClassifierV2`, `load_classifier`) and the API default to v2; v1 kept unchanged and marked SUPERSEDED in its card; `reports/FINAL_MODEL_REPORT.md` and `reports/sih_slide_numbers.md` regenerated from result files. Handoff `docs/handoffs/LEVEL7E_PACKAGE_V2.md`; independent verification pending.

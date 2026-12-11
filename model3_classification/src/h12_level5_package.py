@@ -35,7 +35,7 @@ from offline_preparation.features import leakage
 ROOT = L3.ROOT
 DATASET = "MANUAL_GE2"
 MODEL_VERSION = "classification-h12-v1"
-MODEL_DIR = P.MODEL_DIR
+MODEL_DIR = P.MODEL_DIR_V1          # Level 7E: the default package moved to v2
 MODEL_FILE = "model.joblib"
 CLASSES = list(L3.CLASSES)
 IST = timezone(timedelta(hours=5, minutes=30))

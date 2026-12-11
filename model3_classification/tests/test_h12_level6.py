@@ -29,8 +29,12 @@ class BundleTests(unittest.TestCase):
         cls.meta = json.loads((MODEL_DIR / "metadata.json").read_text(encoding="utf-8"))
 
     def test_model_files_identical_to_package(self):
-        for n in ("model.joblib", "metadata.json", "MODEL_CARD.md"):
+        for n in ("model.joblib", "metadata.json"):
             self.assertEqual((BUNDLE / n).read_bytes(), (MODEL_DIR / n).read_bytes(), n)
+        # Level 7E prepends only a SUPERSEDED banner to the v1 card; the rest stays byte-identical to the bundle
+        from model3_classification.src.h12_level7e_package import strip_banner
+        card = (MODEL_DIR / "MODEL_CARD.md").read_text(encoding="utf-8")
+        self.assertEqual(strip_banner(card), (BUNDLE / "MODEL_CARD.md").read_text(encoding="utf-8"))
         self.assertEqual(sha((BUNDLE / "model.joblib").read_bytes()), self.meta["model_sha256"])
 
     def test_zip_matches_manifest_and_is_small(self):
@@ -47,8 +51,15 @@ class BundleTests(unittest.TestCase):
                   "reports/final_model_metrics.csv", "figures/confusion_model.png", "figures/feature_importance.png",
                   "code/model3_classification/src/predict.py"):
             self.assertIn(n, self.man["files"])
-        self.assertEqual((BUNDLE / "code/model3_classification/src/predict.py").read_bytes(),
-                         (ROOT / "model3_classification/src/predict.py").read_bytes())
+        # the bundle ships the Level 6 (v1) predict.py; Level 7E extended the working copy for v2, so compare with
+        # the Level 6 commit instead of the working copy
+        import subprocess
+        lvl6 = subprocess.run(["git", "show", "30ff016:model3_classification/src/predict.py"], cwd=ROOT,
+                              capture_output=True).stdout
+        if not lvl6:
+            self.skipTest("git history not available")
+        self.assertEqual((BUNDLE / "code/model3_classification/src/predict.py").read_bytes().replace(b"\r\n", b"\n"),
+                         lvl6.replace(b"\r\n", b"\n"))
 
     def test_sample_rows_rules(self):
         with open(BUNDLE / "sample_rows.csv", encoding="utf-8", newline="") as f:

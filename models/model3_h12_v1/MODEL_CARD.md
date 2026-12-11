@@ -1,3 +1,7 @@
+<!-- SUPERSEDED-BANNER-BEGIN (Level 7E) -->
+> **SUPERSEDED (Level 7E, 2026-12-11)** by `classification-h12-v2-persistence-changerisk` in `models/model3_h12_v2/`. This v1 package is kept unchanged for audit (model.joblib and metadata.json are byte-identical); only this banner was added. Persistence beat v1 on 2025 (macro-F1 0.861 vs 0.558).
+<!-- SUPERSEDED-BANNER-END -->
+
 # Model card — AquaViz Model 3, `classification-h12-v1`
 
 > **Not an official assessment.** Screening estimate from environmental data only. It is not an official CGWB/GEC groundwater assessment and must not be used in place of one. Official categories come only from the CGWB/GEC Dynamic Ground Water Resources assessments.

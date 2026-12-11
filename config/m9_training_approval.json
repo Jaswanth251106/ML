@@ -1,0 +1,30 @@
+{
+ "schema": "aquaviz.m9.training_approval.v2",
+ "approved_by": "Jaswanth (operator)",
+ "date": "2026-12-11T11:06:05+05:30",
+ "label_snapshot_approved": true,
+ "mapping_snapshot_approved": true,
+ "cutoff_approved": true,
+ "scope": "Level 3 'Baselines and first models': majority, state-majority and persistence baselines; LogisticRegression, RandomForest, HistGradientBoosting; 5-fold district-grouped CV on target years 2022-2024 of each Level 2 dataset, evaluated separately.",
+ "sealed_test": "Rows with target_year 2025 must not be read by any training or evaluation code in Level 3 (operator instruction, Level 3 brief task 2).",
+ "environment": ".venv_ml (isolated; scikit-learn, pandas, numpy, matplotlib, joblib; pinned in config/requirements_ml.txt). .venv unchanged.",
+ "datasets": {
+  "PRIMARY": {
+   "file": "data/processed/h12/step4_h12_20261210/PRIMARY/h12_feature_table_gwl_rf_primary.csv.gz",
+   "sha256": "b5de29869dc664a7c877ecdd73c7899663c2d6ebe6c28a17e2d54828f4fcf13a",
+   "rows": 233
+  },
+  "GWL_ONLY": {
+   "file": "data/processed/h12/step4_h12_20261210/GWL_ONLY/h12_feature_table_gwl_only_sensitivity.csv.gz",
+   "sha256": "73de7f08a60ce66134ed36aee5023d0f85453b4eae0e5646bf70af59ddb31a9f",
+   "rows": 1165
+  },
+  "MANUAL_GE2": {
+   "file": "data/processed/h12/step4_h12_20261210/MANUAL_GE2/h12_feature_table_manual_ge2_variant.csv.gz",
+   "sha256": "2209fc56d2640abda857ed96d9819515c9d8a0e58ea0138f0c7750f71163af7b",
+   "rows": 367
+  }
+ },
+ "build_manifest_sha256": "b40664699a044dffa3cbae81c6a73229916b4868443185e9baf7f60f116d1a45",
+ "recorded_by": "Level 3 implementation session (Claude Code), entering the operator's explicit written instruction; the session made no decision of its own."
+}

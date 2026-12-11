@@ -110,3 +110,5 @@ desktop.ini
 
 # isolated geometry-validation environment (shapely, pyproj); separate from the collectors' .venv
 /.venv_geo/
+# isolated ML training environment (scikit-learn, pandas, numpy, matplotlib, joblib); Level 3, operator-approved 2026-12-11
+/.venv_ml/

@@ -87,9 +87,9 @@
   "read_only_reference_notes": {
     "E:/classification model": "Deleted before M1 began; found in the Recycle Bin at E:/$RECYCLE.BIN/S-1-5-21-1593589937-2219756072-1577501465-1001/$RKM3CNG and audited there read-only. Restoring it is the user's decision."
   },
-  "current_milestone": "M8",
+  "current_milestone": "M12",
   "collection_status": "IN PROGRESS",
-  "training_status": "NOT STARTED",
+  "training_status": "IN PROGRESS",
   "milestones": [
     {
       "id": "M0",
@@ -139,22 +139,22 @@
     {
       "id": "M9",
       "name": "Baseline Classification Training",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     },
     {
       "id": "M10",
       "name": "Model Improvement",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     },
     {
       "id": "M11",
       "name": "Independent Model Validation",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     },
     {
       "id": "M12",
       "name": "Model Packaging and Integration",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     }
   ]
 }

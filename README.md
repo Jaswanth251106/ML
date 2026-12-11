@@ -184,7 +184,7 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 - **Collection is closed.** The interrupted groundwater gap retry (run 477) is recorded ABANDONED by operator
   decision; no further collection is authorized, and all 42 M3 authorization records are CLOSED (ADR-0018).
 - **Backed up.** Every SQLite checkpoint has a validated online backup in `data_backup/<timestamp>/`
-  (git-ignored). A verified copy of that backup is in the user's OneDrive folder (`AquaViz_backup/`); `data\raw\`
+  (git-ignored). A verified copy of that backup is in the user's local OneDrive folder (`AquaViz_backup/`; cloud sync to be confirmed); `data\raw\`
   (about 41 GB) still has no copy off this physical disk.
 - **Labels and geography** (Step 2) and **environmental QA** (Step 3) passed independent review with conditions.
 - **H12 dataset** (Step 4): builder implemented; operator approvals recorded on 2026-12-10; the feature table
@@ -225,7 +225,7 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
 | **M6** — Official GEC Label Collection | `REVIEW PENDING` | Step 2 v2 labels; independent review CONDITIONAL PASS |
 | **M7** — Geographic & Assessment-Unit Matching | `REVIEW PENDING` | 2017 BLOCK polygons, strict point-in-polygon (S4-D2) |
 | **M8** — Cleaning & Feature Engineering | `IN PROGRESS` | Step 3 QA done; Step 4 H12 builder approved, not yet built |
-| **M9–M12** — Training, Improvement, Validation, Packaging | `NOT STARTED` | Work done in Levels 3–5 (operator-authorized); status lines held until `project.json` / `verify_m0.py` are updated (see `MILESTONES.md`) |
+| **M9–M12** — Training, Improvement, Validation, Packaging | `REVIEW PENDING` | Levels 3–5 verified CONDITIONAL PASS (Level 6 demo not yet verified); M11 independence criterion not met |
 
 REVIEW PENDING means implemented and awaiting independent verification plus the user's authorization.
 

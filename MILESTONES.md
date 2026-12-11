@@ -21,7 +21,7 @@ Evidence: `docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md`, `docs/hando
 `config/project.json` field `collection_status` still reads NOT STARTED because `tools/verify_m0.py` enforces that
 M0-era invariant; correcting it needs a verifier change and an ADR (open item in the Level 1 handoff).
 
-**Model-work update, 2026-12-11 (Levels 2–5, operator-authorized; status lines unchanged):** models *have* now been trained. Level 2 built the H12 datasets (`275a226`), Level 3 trained baselines and first models (`7399280`), Level 4 tuned, selected and ran the one-shot 2025 test (`708a366`, `ebf96af`, `c8dffe9`), and Level 5 packaged `models/model3_h12_v1` with an inference API (see the M9–M12 sections). The M9–M12 status lines and the table still read NOT STARTED on purpose: `tools/verify_m0.py` requires every milestone after `current_milestone` (M8) and `training_status` to stay NOT STARTED, and `config/project.json` / `tools/verify_m0.py` carry the uncommitted ADR-0018 remediation of another session. Moving M9–M12 to REVIEW PENDING needs that owner (or the operator) to change `current_milestone`, `training_status` and the verifier together. Evidence: `docs/handoffs/LEVEL5_PACKAGING.md`.
+**Model-work update, 2026-12-11 (Levels 2–5, operator-authorized; statuses set in Level 7A):** models have been trained. Level 2 built the H12 datasets (`275a226`), Level 3 trained baselines and first models (`7399280`), Level 4 tuned, selected and ran the one-shot 2025 test (`708a366`, `ebf96af`, `c8dffe9`), Level 5 packaged `models/model3_h12_v1` with an inference API (`d619cf2`) and Level 6 added a Colab demo (`30ff016`). In Level 7A (operator brief, 2026-12-11) M9–M12 were set to REVIEW PENDING, `current_milestone` to M12 and `training_status` to IN PROGRESS, together with `tools/verify_m0.py` (ADR-0018 amendment: training status derived from M9–M12; the packaged model allowed). All four were verified CONDITIONAL PASS by the separate verification session; COMPLETED needs the user's authorization. M11's independence criterion is not met (see M11). Evidence: `docs/handoffs/LEVEL7A_CLEANUP_AND_RULES.md`.
 
 | ID | Milestone | Status |
 |---|---|---|
@@ -34,10 +34,10 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 | M6 | Official GEC Label Collection | REVIEW PENDING |
 | M7 | Geographic and Assessment-Unit Matching | REVIEW PENDING |
 | M8 | Cleaning and Feature Engineering | IN PROGRESS |
-| M9 | Baseline Classification Training | NOT STARTED |
-| M10 | Model Improvement | NOT STARTED |
-| M11 | Independent Model Validation | NOT STARTED |
-| M12 | Model Packaging and Integration | NOT STARTED |
+| M9 | Baseline Classification Training | REVIEW PENDING |
+| M10 | Model Improvement | REVIEW PENDING |
+| M11 | Independent Model Validation | REVIEW PENDING |
+| M12 | Model Packaging and Integration | REVIEW PENDING |
 
 ---
 
@@ -574,9 +574,9 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Acceptance criteria:** The evaluation reports macro-F1, balanced accuracy, per-class
   precision and recall, Critical-class recall, confusion matrix, and geographic and
   chronological splits. No R².
-- **Status:** NOT STARTED
-- **Known blockers:** Depends on M8.
-- **Work done (Level 3, 2026-12-11, commit `7399280`; verified CONDITIONAL PASS in `docs/milestone_reports/LEVEL3_VERIFICATION.md`):** majority, state-majority and persistence baselines and logistic regression / random forest / gradient boosting, 5-fold district-grouped CV on 2022–2024 of three separate H12 datasets (`reports/level3_results.md`). No model beat state-majority. Deviation: baseline models were not saved to `models/` (out-of-fold predictions only, in `data/processed/h12_level3/`). Status left NOT STARTED (see the 2026-12-11 note at the top).
+- **Status:** REVIEW PENDING
+- **Known blockers:** Prerequisite M8 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
+- **Work done (Level 3, 2026-12-11, commit `7399280`; verified CONDITIONAL PASS in `docs/milestone_reports/LEVEL3_VERIFICATION.md`):** majority, state-majority and persistence baselines and logistic regression / random forest / gradient boosting, 5-fold district-grouped CV on 2022–2024 of three separate H12 datasets (`reports/level3_results.md`). No model beat state-majority. Deviation: baseline models were not saved to `models/` (out-of-fold predictions only, in `data/processed/h12_level3/`).
 
 ## M10 — Model Improvement
 - **Objective:** Improve on the baselines, for example through feature selection, class
@@ -587,9 +587,9 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Expected outputs:** An improved candidate model with an experiment log.
 - **Acceptance criteria:** Improvement is shown on held-out geographic splits, with no
   leakage and a documented tuning protocol.
-- **Status:** NOT STARTED
-- **Known blockers:** Depends on M9.
-- **Work done (Level 4, 2026-12-11, commits `708a366`, `ebf96af`; verified CONDITIONAL PASS in `docs/milestone_reports/LEVEL4_VERIFICATION.md`):** nested CV (outer 5 / inner 3, district-grouped), imbalance strategies, ordinal and binary framings, explainability; selection rule committed before tuning (`reports/level4_selection_rule.md`). Improvement over majority is shown; over state-majority it is not. Open verification fixes: E14-1..E14-4 (wording) and G16-1/G16-2 (one-shot guard). Status left NOT STARTED.
+- **Status:** REVIEW PENDING
+- **Known blockers:** Prerequisite M9 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
+- **Work done (Level 4, 2026-12-11, commits `708a366`, `ebf96af`; verified CONDITIONAL PASS in `docs/milestone_reports/LEVEL4_VERIFICATION.md`):** nested CV (outer 5 / inner 3, district-grouped), imbalance strategies, ordinal and binary framings, explainability; selection rule committed before tuning (`reports/level4_selection_rule.md`). Improvement over majority is shown; over state-majority it is not. Open verification fixes: E14-1..E14-4 (wording) and G16-1/G16-2 (one-shot guard).
 
 ## M11 — Independent Model Validation
 - **Objective:** Validate the selected model independently on held-out data.
@@ -599,9 +599,9 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Expected outputs:** Validation report.
 - **Acceptance criteria:** The results reproduce. Limitations and failure regions are
   documented.
-- **Status:** NOT STARTED
-- **Known blockers:** Depends on M10.
-- **Work done (Level 4, 2026-12-11, commit `c8dffe9`):** the 2025 chronological test was scored once (`reports/level4_test2025.json`); the Level 4 verification session recomputed every score from the saved predictions. **Independence criterion not met:** the same session ran M9, M10 and the 2025 test. Result: persistence (last published category) beats every model on 2025. The 2025 rows are now used; a new untouched test needs the next official assessment. Status left NOT STARTED.
+- **Status:** REVIEW PENDING
+- **Known blockers:** Prerequisite M10 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
+- **Work done (Level 4, 2026-12-11, commit `c8dffe9`):** the 2025 chronological test was scored once (`reports/level4_test2025.json`); the Level 4 verification session recomputed every score from the saved predictions. **Independence criterion not met:** the same session ran M9, M10 and the 2025 test. Result: persistence (last published category) beats every model on 2025. The 2025 rows are now used; a new untouched test needs the next official assessment.
 
 ## M12 — Model Packaging and Integration
 - **Objective:** Package the validated model with metadata and an inference interface for
@@ -612,6 +612,6 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Expected outputs:** Packaged model, model card, inference example, integration notes.
 - **Acceptance criteria:** Inference reproduces the validated predictions. The model card
   states scope and limitations.
-- **Status:** NOT STARTED
-- **Known blockers:** Depends on M11.
-- **Work done (Level 5, 2026-12-11; operator authorized Level 5 although M11 is not COMPLETED):** `models/model3_h12_v1/` (`model.joblib`, `metadata.json`, `MODEL_CARD.md`), `model3_classification/src/predict.py`, FastAPI app `model3_classification/api/app.py`, `reports/FINAL_MODEL_REPORT.md`. The packaged file is refitted on 2022–2025, so it differs from the validated Level 4 fit; inference reproduces the Level 4 predictions when given the Level 4 fit (64/64, and 10/10 in the tests). Handoff `docs/handoffs/LEVEL5_PACKAGING.md`; independent verification pending. Status left NOT STARTED.
+- **Status:** REVIEW PENDING
+- **Known blockers:** Prerequisite M11 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
+- **Work done (Level 5, 2026-12-11; operator authorized Level 5 although M11 is not COMPLETED):** `models/model3_h12_v1/` (`model.joblib`, `metadata.json`, `MODEL_CARD.md`), `model3_classification/src/predict.py`, FastAPI app `model3_classification/api/app.py`, `reports/FINAL_MODEL_REPORT.md`. The packaged file is refitted on 2022–2025, so it differs from the validated Level 4 fit; inference reproduces the Level 4 predictions when given the Level 4 fit (64/64, and 10/10 in the tests). Handoff `docs/handoffs/LEVEL5_PACKAGING.md`; independent verification pending.

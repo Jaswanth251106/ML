@@ -6,7 +6,7 @@
 Why: the operator closed groundwater collection (V3-D7 Option C: "Do not attempt new groundwater collection"; run 477
 ABANDONED). The register config/m3_authorizations.json still held 42 ACTIVE records, including run 477's own
 M3-D-NAT-26-RAJASTHAN-C1, so a collector could still have been started under them. On 2026-12-10 the operator chose
-"Close all 42" (Level 1 verification follow-up). See docs/decisions/ADR-0018-level1-remediation-closures-and-m0-rules.md.
+"Close all 42" (Level 1 verification follow-up). See docs/decisions/ADR-0018-level1-remediation-and-post-collection-foundation-rules.md.
 
 What it changes: for each ACTIVE record, status ACTIVE -> CLOSED and record_sha256 recomputed with
 m3_gate.record_sha256 — exactly how level1_groundwater/nationwide_package.py closes a record. No other field, no

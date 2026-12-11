@@ -58,3 +58,28 @@ The independent Level 1 verification found one FAIL (no external backup) and sev
 - Pre-collection behaviour is unchanged for a workspace whose config says collection has not started.
 - Closing the authorizations does not alter any checkpoint, raw file or run. Restarting groundwater collection requires a new user authorization.
 - These changes do not change any milestone definition or status, and they do not authorize Level 2.
+
+## Amendment — training phase (Level 7A, 2026-12-11)
+
+- **Decided by:** the user (operator), Level 7A brief, step 1: "fix the milestone record (current_milestone,
+  training_status, M9-M12) together with tools/verify_m0.py (exempt .venv_ml, allow models/model3_h12_v1/)".
+- **Record:** `current_milestone` M8 → **M12**; `training_status` NOT STARTED → **IN PROGRESS**; M9–M12 NOT STARTED →
+  **REVIEW PENDING** (Levels 3–5, each verified CONDITIONAL PASS; COMPLETED still needs the user's authorization).
+  M11's "independent of the M9/M10 sessions" criterion is not met and stays recorded as such in `MILESTONES.md`.
+- **Rules added to `tools/verify_m0.py`** (mirroring decision 3 for collection):
+  - `training_status` must equal its value derived from M9–M12: NOT STARTED until M9 starts; COMPLETED only when
+    M9–M12 are all COMPLETED; IN PROGRESS otherwise. `verify_m1.py` applies the same rule.
+  - `.venv_ml` (isolated ML environment, operator-approved installs in Levels 3, 5 and 6) is skipped like `.venv`
+    and `.venv_geo`.
+  - Once training has started (consistent config and M12 started), model artifacts are allowed **only** as the
+    exact files of `models/model3_h12_v1/` (`model.joblib`, `metadata.json`, `MODEL_CARD.md`), and `model.joblib`
+    must match the SHA-256 recorded in `metadata.json`. The git-ignored Colab bundle `demo_bundle/` may hold its
+    copies (its `model.joblib` must be byte-identical to the package), and small `.csv` report tables may live
+    under `reports/` (e.g. `reports/level3_metrics.csv`). Every other model artifact, data file or executable is
+    still reported.
+- **`tools/verify_m1.py`:** a legacy root that no longer exists is reported as one clear FAIL ("every legacy root
+  still exists") and its files are skipped, instead of crashing. This concerns CLSMODEL, the Recycle Bin copy of
+  `E:\classification model` (`$RKM3CNG`), which vanished on 2026-12-11 from outside the project. How M1 should refer
+  to it is an open operator decision.
+- **Status of this ADR** is unchanged: PROPOSED until the user authorizes it.
+

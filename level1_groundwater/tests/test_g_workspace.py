@@ -354,15 +354,43 @@ class NoLegacyCodeTests(unittest.TestCase):
         for m in mods:
             Path(m.__file__).resolve().relative_to(PROJECT_ROOT.resolve())
 
+    # ADR-0018: collect_nationwide.py (collection-week runner) may use subprocess for exactly two calls and nothing
+    # else: its gated child `m3_collect.py` (one at a time, never a legacy script) and the read-only PowerShell
+    # process scan of its single-writer guard. Every other module keeps the original no-subprocess rule.
+    SUBPROCESS_ALLOWED = {"collect_nationwide.py": {"child", "other_collectors"}}
+
     def test_source_has_no_subprocess_or_legacy_execution(self):
         src = PROJECT_ROOT / "level1_groundwater"
         for f in src.rglob("*.py"):
             if "tests" in f.parts:
                 continue
             text = f.read_text(encoding="utf-8")
-            self.assertNotIn("subprocess", text, f)
             self.assertNotIn("os.system", text, f)
             self.assertNotIn("runpy", text, f)
+            if f.parent == src and f.name in self.SUBPROCESS_ALLOWED:
+                self.assert_only_allowed_subprocess_calls(f, text, self.SUBPROCESS_ALLOWED[f.name])
+            else:
+                self.assertNotIn("subprocess", text, f)
+
+    def assert_only_allowed_subprocess_calls(self, f: Path, text: str, allowed_functions: set[str]):
+        import ast
+        tree = ast.parse(text)
+        calls = {}
+        for fn in ast.walk(tree):
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            for n in ast.walk(fn):
+                if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                        and isinstance(n.func.value, ast.Name) and n.func.value.id == "subprocess"):
+                    calls.setdefault(fn.name, []).append(n.func.attr)
+        self.assertEqual(calls, {name: ["run"] for name in allowed_functions}, f)
+        # the child is always this project's gated operator command, run with the project interpreter
+        self.assertIn('cmd = [sys.executable, "-B", str(M3_COLLECT), *args]', text, f)
+        self.assertIn('M3_COLLECT = ROOT / "level1_groundwater" / "m3_collect.py"', text, f)
+        self.assertIn('subprocess.run(cmd, cwd=ROOT', text, f)
+        self.assertIn('subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps]', text, f)
+        self.assertEqual(text.count("subprocess.run("), 2, f)
+        self.assertNotIn("shell=True", text, f)
 
 
 if __name__ == "__main__":

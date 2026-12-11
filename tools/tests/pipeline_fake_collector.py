@@ -92,7 +92,9 @@ def main():
             if pacer is not None:
                 slot = pacer.acquire()
                 with (root / "fake_shared_requests.log").open("a", encoding="utf-8") as fh:
-                    fh.write(f"{ds} {slot:.6f} {time.time():.6f}" + "\n")
+                    # full float precision: 6 decimals rounded each slot by up to 0.5 us, which made the 1 us spacing
+                    # tolerance of test_rainfall_and_et_run_concurrently_and_share_the_pacer flaky (ADR-0018)
+                    fh.write(f"{ds} {slot!r} {time.time()!r}" + "\n")
             with ledger.open("a", encoding="utf-8") as fh:
                 fh.write(w + "\n")
             done.append(w)

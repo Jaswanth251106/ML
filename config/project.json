@@ -33,25 +33,25 @@
       "id": "level1_groundwater",
       "milestone": "M3",
       "data_dir": "data/raw/groundwater",
-      "status": "NOT STARTED"
+      "status": "IN PROGRESS"
     },
     {
       "id": "level2_rainfall",
       "milestone": "M4",
       "data_dir": "data/raw/rainfall",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     },
     {
       "id": "level3_evapotranspiration",
       "milestone": "M5",
       "data_dir": "data/raw/evapotranspiration",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     },
     {
       "id": "gec_labels",
       "milestone": "M6",
       "data_dir": "data/raw/gec_labels",
-      "status": "NOT STARTED"
+      "status": "REVIEW PENDING"
     }
   ],
   "paths": {
@@ -88,7 +88,7 @@
     "E:/classification model": "Deleted before M1 began; found in the Recycle Bin at E:/$RECYCLE.BIN/S-1-5-21-1593589937-2219756072-1577501465-1001/$RKM3CNG and audited there read-only. Restoring it is the user's decision."
   },
   "current_milestone": "M8",
-  "collection_status": "NOT STARTED",
+  "collection_status": "IN PROGRESS",
   "training_status": "NOT STARTED",
   "milestones": [
     {

@@ -44,11 +44,25 @@ class ConfigTests(unittest.TestCase):
                 self.assertTrue(v.is_within(resolved, ROOT), resolved)
                 self.assertTrue(resolved.is_dir(), f"{rel} does not exist")
 
-    def test_collection_and_training_not_started(self):
+    def test_collection_status_matches_milestones_and_training_not_started(self):
+        # ADR-0018: collection_status and each stage status follow the milestone register (they were
+        # NOT STARTED only while M3 had not begun); training has not started.
         cfg = load_config()
-        self.assertEqual(cfg["collection_status"], "NOT STARTED")
+        status = {m["id"]: m["status"] for m in cfg["milestones"]}
+        self.assertEqual(cfg["collection_status"], v.expected_collection_status(cfg["milestones"]))
         self.assertEqual(cfg["training_status"], "NOT STARTED")
-        self.assertTrue(all(s["status"] == "NOT STARTED" for s in cfg["collection_stages"]))
+        for stage in cfg["collection_stages"]:
+            self.assertEqual(stage["status"], status[stage["milestone"]], stage["id"])
+
+    def test_expected_collection_status(self):
+        def ms(m3, m4, m5):
+            return [{"id": "M3", "status": m3}, {"id": "M4", "status": m4}, {"id": "M5", "status": m5}]
+        self.assertEqual(v.expected_collection_status(ms("NOT STARTED", "NOT STARTED", "NOT STARTED")), "NOT STARTED")
+        self.assertEqual(v.expected_collection_status(ms("IN PROGRESS", "REVIEW PENDING", "NOT STARTED")),
+                         "IN PROGRESS")
+        self.assertEqual(v.expected_collection_status(ms("COMPLETED", "COMPLETED", "REVIEW PENDING")), "IN PROGRESS")
+        self.assertEqual(v.expected_collection_status(ms("COMPLETED", "COMPLETED", "COMPLETED")), "COMPLETED")
+        self.assertEqual(v.expected_collection_status(None), "NOT STARTED")
 
     def test_invalid_configs_are_rejected(self):
         base = load_config()
@@ -57,8 +71,12 @@ class ConfigTests(unittest.TestCase):
             "wrong classes": lambda c: c.__setitem__("target_classes", ["Safe", "Unsafe"]),
             "bad start date": lambda c: c["temporal_scope"].__setitem__("collection_start_date", "2020-13-01"),
             "assumed end date": lambda c: c["temporal_scope"].__setitem__("collection_end_date", "2025-12-31"),
-            "collection started": lambda c: c.__setitem__("collection_status", "IN PROGRESS"),
-            "stage started": lambda c: c["collection_stages"][0].__setitem__("status", "COMPLETED"),
+            # ADR-0018: collection_status / stage status must agree with the milestone register
+            "collection status reset": lambda c: c.__setitem__("collection_status", "NOT STARTED"),
+            "collection falsely completed": lambda c: c.__setitem__("collection_status", "COMPLETED"),
+            "stage status disagrees with milestone": lambda c: c["collection_stages"][0].__setitem__("status",
+                                                                                                    "COMPLETED"),
+            "stage reset": lambda c: c["collection_stages"][1].__setitem__("status", "NOT STARTED"),
             # 2026-12-03: M3 is now the current milestone, so the first milestone after it (M4) is "the future"
             "future milestone started": lambda c: c["milestones"][v.milestone_index(c["current_milestone"]) + 1]
             .__setitem__("status", "IN PROGRESS"),
@@ -262,6 +280,52 @@ class StructureTests(TempRootMixin, unittest.TestCase):
         (root / "config/project.json").write_text(json.dumps(cfg0), encoding="utf-8")
         self.assertEqual(v.allowed_report_areas(root), (set(), False))
 
+    def _post_collection_fixture(self):
+        root = self.make_temp_root()
+        files = {
+            # allowed once collection has started (git-ignored data areas)
+            "data/raw/rainfall/x.json.gz": b"x", "data/interim/a.csv": b"a", "data/checkpoints/rainfall.sqlite": b"",
+            "data/checkpoints/rainfall.sqlite-wal": b"", "logs/level1/big.json": b"{}",
+            "data_backup/s/checkpoints/rainfall.sqlite": b"", "data_backup/s/backup_manifest.json": b"{}",
+            "Manual/gw/export.csv": b"a", "models/m8_plan.json": b"{}",
+            # never allowed
+            "data/models/rf.joblib": b"x", "data_backup/s/model.pkl": b"x", "logs/tool.exe": b"x",
+            "level1_groundwater/stray.csv": b"a", "models/rf.joblib": b"x", "database_backup/x.csv": b"a",
+        }
+        for rel, data in files.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(data)
+        never = ["data/models/rf.joblib", "data_backup/s/model.pkl", "database_backup/x.csv",
+                 "level1_groundwater/stray.csv", "logs/tool.exe", "models/rf.joblib"]
+        return root, files, never
+
+    def test_post_collection_areas_allowed_but_models_and_strays_flagged(self):
+        root, files, never = self._post_collection_fixture()
+        args = ((set(), False), False, False)
+        self.assertEqual(v.find_unexpected_data_files(root, *args, post_collection=True), never)
+        strict = v.find_unexpected_data_files(root, *args, post_collection=False)
+        # M0 rule: outside data/, models/, logs/ only data-file suffixes are flagged (a .json manifest is not)
+        self.assertEqual(strict, sorted(f for f in files if f != "data_backup/s/backup_manifest.json"))
+
+    def test_post_collection_allowance_follows_config(self):
+        root, _files, _never = self._post_collection_fixture()
+        self.assertFalse(v.post_collection_allowed(root))          # no config: strict
+        (root / "config").mkdir()
+        cfg = load_config()
+        (root / "config/project.json").write_text(json.dumps(cfg), encoding="utf-8")
+        self.assertEqual(v.post_collection_allowed(root), v.m3_collection_allowed(root))
+        cfg_bad = copy.deepcopy(cfg)
+        cfg_bad["collection_status"] = "NOT STARTED"           # inconsistent with M3 IN PROGRESS: strict
+        (root / "config/project.json").write_text(json.dumps(cfg_bad), encoding="utf-8")
+        self.assertFalse(v.post_collection_allowed(root))
+        cfg0 = copy.deepcopy(cfg)
+        for m in cfg0["milestones"]:
+            if v.milestone_index(m["id"]) >= 3:
+                m["status"] = "NOT STARTED"
+        cfg0["current_milestone"], cfg0["collection_status"] = "M2", "NOT STARTED"
+        (root / "config/project.json").write_text(json.dumps(cfg0), encoding="utf-8")
+        self.assertFalse(v.post_collection_allowed(root))      # before M3: strict
+
     def test_data_area_prefix_collision_detected(self):
         # "database_backup" starts with "data" but is not the data area (Codex review finding).
         root = self.make_temp_root()
@@ -364,13 +428,29 @@ class VenvBaseTests(TempRootMixin, unittest.TestCase):
 
 @unittest.skipIf(shutil.which("git") is None, "git not installed")
 class GitTests(unittest.TestCase):
-    def test_repository_root_and_no_remotes(self):
+    def test_repository_root_and_only_recorded_remote(self):
+        # ADR-0018 replaces the M0 "no remotes" rule: only the recorded https origin, no credentials.
         top = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--show-toplevel"],
                              capture_output=True, text=True, check=True).stdout.strip()
         self.assertTrue(v.same_path(Path(top), ROOT))
-        remotes = subprocess.run(["git", "-C", str(ROOT), "remote"], capture_output=True,
-                                 text=True, check=True).stdout.strip()
-        self.assertEqual(remotes, "")
+        remotes = subprocess.run(["git", "-C", str(ROOT), "remote", "-v"], capture_output=True,
+                                 text=True, check=True).stdout
+        self.assertEqual(v.remote_problems(remotes), [])
+
+    def test_remote_problems_detected(self):
+        ok = "origin\thttps://example.org/a/b.git (fetch)\norigin\thttps://example.org/a/b.git (push)\n"
+        self.assertEqual(v.remote_problems(ok), [])
+        self.assertEqual(v.remote_problems(""), [])
+        bad = {
+            "second remote": ok + "backup\thttps://example.org/c.git (fetch)\n",
+            "ssh url": "origin\tgit@example.org:a/b.git (fetch)\n",
+            "credentials": "origin\thttps://user:tok@example.org/a.git (fetch)\n",
+            "fetch push differ": "origin\thttps://example.org/a.git (fetch)\norigin\thttps://example.org/b.git (push)\n",
+            "garbage": "origin\n",
+        }
+        for label, text in bad.items():
+            with self.subTest(case=label):
+                self.assertNotEqual(v.remote_problems(text), [], label)
 
     def test_gitignore_protects_data_and_secrets(self):
         self.assertEqual(v.check_gitignore(ROOT), [])

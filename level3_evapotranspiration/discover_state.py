@@ -2,7 +2,7 @@
 districts with no data in the first window), write the state's own registry and report, then append its rows to
 ``et_source_registry.csv`` (backup first; refuses if the state already has rows). Existing rows are never changed.
 
-    .venv\Scripts\python.exe -B level3_evapotranspiration\discover_state.py --state Kerala --parallel
+    .venv\\Scripts\\python.exe -B level3_evapotranspiration\\discover_state.py --state Kerala --parallel
 Needs the ET queue approval and the parallel source-safety gate; requests share the India-WRIS pacer.
 """
 from __future__ import annotations

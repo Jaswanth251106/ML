@@ -353,10 +353,10 @@ class M2CollectorBarrierTests(VCase):
 
 
 def assert_recorded_phase_a_authorization(tc: unittest.TestCase) -> None:
-    """The only live state the user has authorized: flag True, M2 COMPLETED, M3 IN PROGRESS, and a register
-    holding exactly the ACTIVE records the user approved, each identical to its reviewed draft except its
-    activation fields (status, authorized_by, authorized_date, record_sha256):
-    M3-A-0001 (2026-12-03, rev2 Phase A draft) and M3-B-0001 (2026-12-03, Phase B draft, handoff section 16)."""
+    """The recorded register state: flag True, M2 COMPLETED, M3 IN PROGRESS, and a register holding exactly the
+    records the user approved (M3-A-0001 rev2 Phase A, M3-B-0001, M3-C-*, the 32 M3-D-NAT-* package records, the
+    collection-week C1 and revisit records), each identical to its reviewed draft except its activation fields
+    (status, authorized_by, authorized_date, record_sha256). Since 2026-12-10 every record is CLOSED (ADR-0018)."""
     src = (PROJECT_ROOT / "level1_groundwater/src/m3_gate.py").read_text(encoding="utf-8").replace("\r\n", "\n")
     tc.assertIn("\nM2_GATE_INTEGRATION = True\n", src)
     st = {m["id"]: m["status"] for m in json.loads((PROJECT_ROOT / "config/project.json").read_text(
@@ -376,15 +376,33 @@ def assert_recorded_phase_a_authorization(tc: unittest.TestCase) -> None:
     pkg = json.loads((PROJECT_ROOT / "docs/architecture/m3_planning/nationwide/M3_phase_D_NAT_package_2026-10-31.json")
                      .read_text(encoding="utf-8"))
     package_drafts = {it["authorization_id"]: it["draft_record"] for it in pkg["items"] if "draft_record" in it}
-    tc.assertEqual([r["authorization_id"] for r in active], list(drafts) + list(package_drafts))
-    tc.assertEqual(sorted(r["authorization_id"] for r in records if r.get("status") == gate.CLOSED),
-                   ["M3-C-DIAG-0002", "M3-C-MAY-PILOT-0001", "M3-D-HIST-0001"])
+    # Collection week (5-9 Dec): the C1 gap retries were activated from docs/handoffs/
+    # GROUNDWATER_CONTINUATION_AUTHORIZATIONS_20261205.md (no draft file); the revisit rounds from their drafts.
+    later_drafts = {"M3-D-R01-PALAKKAD": "M3_D_R01_Palakkad_draft.json", "M3-D-R02-REVIEW": "M3_D_R02_review_draft.json"}
+    continuation_c1 = ("M3-D-NAT-23-ODISHA-C1", "M3-D-NAT-27-TAMIL-NADU-C1", "M3-D-NAT-26-RAJASTHAN-C1",
+                       "M3-D-NAT-18-MADHYA-PRADESH-C1")
+    historical_closed = ["M3-C-DIAG-0002", "M3-C-MAY-PILOT-0001", "M3-D-HIST-0001"]
+    # 2026-12-10 (Level 1 remediation, operator decision "Close all 42"; ADR-0018): groundwater collection is closed
+    # (V3-D7, run 477 ABANDONED), so no record may be ACTIVE and every record is CLOSED, still identical to its
+    # reviewed draft except its activation fields.
+    tc.assertEqual(active, [], "groundwater collection is closed (ADR-0018); no M3 authorization may be ACTIVE")
+    expected = historical_closed + list(drafts) + list(package_drafts) + list(continuation_c1) + list(later_drafts)
+    tc.assertEqual(sorted(r["authorization_id"] for r in records), sorted(expected))
+    tc.assertTrue(all(r.get("status") == gate.CLOSED for r in records))
+    cont = (PROJECT_ROOT / "docs/handoffs/GROUNDWATER_CONTINUATION_AUTHORIZATIONS_20261205.md").read_text(
+        encoding="utf-8")
     activation = {"status", "authorized_by", "authorized_date", "record_sha256"}
-    for rec in active:
+    for rec in records:
+        aid = rec["authorization_id"]
         tc.assertEqual(gate.validate_record(rec), [])
-        draft = package_drafts.get(rec["authorization_id"]) or json.loads(
-            (PROJECT_ROOT / "docs/architecture/m3_planning" / drafts[rec["authorization_id"]])
-            .read_text(encoding="utf-8"))["draft_record"]
+        if aid in historical_closed:
+            continue
+        if aid in continuation_c1:
+            tc.assertIn(aid, cont)
+            continue
+        draft_file = drafts.get(aid) or later_drafts.get(aid)
+        draft = package_drafts.get(aid) or json.loads(
+            (PROJECT_ROOT / "docs/architecture/m3_planning" / draft_file).read_text(encoding="utf-8"))["draft_record"]
         tc.assertEqual({k: v for k, v in rec.items() if k not in activation},
                        {k: v for k, v in draft.items() if k not in activation})
 

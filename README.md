@@ -182,9 +182,10 @@ python -B tools\level1_verify_rainfall_export.py --state Rajasthan
   evapotranspiration records (about 87 million in all), from about 186,000 API requests. Collection is finished;
   documented gaps remain (551 groundwater windows, 55 rainfall windows outside the pilot).
 - **Collection is closed.** The interrupted groundwater gap retry (run 477) is recorded ABANDONED by operator
-  decision; no further collection is authorized.
+  decision; no further collection is authorized, and all 42 M3 authorization records are CLOSED (ADR-0018).
 - **Backed up.** Every SQLite checkpoint has a validated online backup in `data_backup/<timestamp>/`
-  (git-ignored). It is on the same physical disk and must also be copied to another drive or cloud storage.
+  (git-ignored). A verified copy of that backup is in the user's OneDrive folder (`AquaViz_backup/`); `data\raw\`
+  (about 41 GB) still has no copy off this physical disk.
 - **Labels and geography** (Step 2) and **environmental QA** (Step 3) passed independent review with conditions.
 - **H12 dataset** (Step 4): builder implemented; operator approvals recorded on 2026-12-10; the feature table
   has not been built yet, and Step 4 still needs independent verification.

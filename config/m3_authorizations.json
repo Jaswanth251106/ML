@@ -12,7 +12,7 @@
    "max_requests": 37,
    "per_run_limit": 20,
    "phase": "A",
-   "record_sha256": "c9b0a81fcd9af25b3724935be78f3b09094c839c153514ad9b4e58509ab784a2",
+   "record_sha256": "17d7ce6eb6fc6e31507eb77fdb43c31cbf7512672b081bbdb8b877dd35fd0b94",
    "scope": {
     "expected_state_codes": [
      "01",
@@ -84,7 +84,7 @@
      "fa5d93478ce51d657e798dab"
     ]
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-B-0001",
@@ -97,7 +97,7 @@
    "max_requests": 1028,
    "per_run_limit": 200,
    "phase": "B",
-   "record_sha256": "b26346bdcd227f26903ed1e7895031f48455f082dab9b7cad60f5eab4632c5cd",
+   "record_sha256": "400d29453f447a0c206fbdeee744fe9ff85ce16e48256cba123fa36f53143cf5",
    "scope": {
     "task_ids": [
      "0358775e48457e1b8b76c0fa",
@@ -880,7 +880,7 @@
      "feefeaf7218ebdfea34fc12f"
     ]
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-C-0001",
@@ -893,7 +893,7 @@
    "max_requests": 7400,
    "per_run_limit": 1000,
    "phase": "C",
-   "record_sha256": "4a26f77ea2aedd1f08737aea66881c6b7570efd5240cc2c6ebadb55de989fb10",
+   "record_sha256": "e2ad73dd1c52ad945b13fbf2d8fa940e9fb2de07ad70122d22bff1f7e911a8b0",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -908,7 +908,7 @@
     },
     "scope_id": "767d39fb8f06ce2171f1c6f606ea06741a0ea0ebc71745a7fac9f3dd936d2286"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-C-DIAG-0001",
@@ -921,7 +921,7 @@
    "max_requests": 28,
    "per_run_limit": 10,
    "phase": "C",
-   "record_sha256": "7388d51cb33772e1788b45798e823b55048bfc86d95bb35ee6370e6788a21454",
+   "record_sha256": "8b2c35e30d5655f93045410e4bc15d2e0fe085af3b370574457498fc0c518092",
    "scope": {
     "manifest": {
      "district_ids": [
@@ -939,7 +939,7 @@
     },
     "scope_id": "59fc0070fa367eeac701dc68fab2008f61649276c0e2ed3d5463fa9b3b878f1f"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-C-DIAG-0002",
@@ -1050,7 +1050,7 @@
    "max_requests": 500,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "0d8514f51d79b337adab14bc7a0570f7909d8d27fa2abcc3cab61b0691ba8983",
+   "record_sha256": "7045553ad9cff2bcf267d7af483fc1b79f602accd543d111efee2d352b9cbe83",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1065,7 +1065,7 @@
     },
     "scope_id": "55a9222826df08a42d4b9a42f1834cda82c7e9e9d72b2dfe42f684b7ada9dd74"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-02-ANDHRA-PRADESH",
@@ -1078,7 +1078,7 @@
    "max_requests": 6000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "a89369d18b43b39fd639d2f8dfe6d5ac273ec87de9186a6757f01e2b8e73c3d3",
+   "record_sha256": "3ef81b73c11b53a00fe8eb257a9d45cdc59e43328735afdf65a1c03c0a767824",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1093,7 +1093,7 @@
     },
     "scope_id": "8965ea23c083aede8cb3e08def1d3c30699e6062efe5c980f246e42d2edffa45"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-03-ARUNACHAL-PRADESH",
@@ -1106,7 +1106,7 @@
    "max_requests": 900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "4baf5b937862226ebedb7f087858da35ad773b56851854dd1218dc7c06391956",
+   "record_sha256": "170e1ddc9d08677d5ed0d796671052e37911fa1aee7645416692eed6c894ca2c",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1121,7 +1121,7 @@
     },
     "scope_id": "764cbd84b47841f27a407a624417fe66b13809310e21d056eb85ed2f09be2f64"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-04-ASSAM",
@@ -1134,7 +1134,7 @@
    "max_requests": 5800,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "b27f13da12c814aeb8cf1e4fd0b938102ebf984021e64abafbcbcdfd82dd01f6",
+   "record_sha256": "3983416947bcbb8e769a2c8685aa9f8592f8117156cb215041074f3c7d0bfe8f",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1149,7 +1149,7 @@
     },
     "scope_id": "bb9e68003548dff975da54c173f60886f093b06b37d6a749314dffa22b0c2453"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-05-BIHAR",
@@ -1162,7 +1162,7 @@
    "max_requests": 16200,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "327d7b978fe0397fe51e05abbb4ec9818272ff48396d485f986306f17e76dae6",
+   "record_sha256": "142cfb97ee76124ca681565757d651d6258f70374250a029cbcf618401f38a75",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1177,7 +1177,7 @@
     },
     "scope_id": "4ae55062a4e9fb1a4da77d3134dd5c054140b54c88da8b14f78c54d466f00aa3"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-06-CHANDIGARH",
@@ -1190,7 +1190,7 @@
    "max_requests": 500,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "932b3526215694b92b5f408a74f06b4d52b1344e24cb9fea918cabc365f49eb1",
+   "record_sha256": "1da5ad90df1ab057e6263a615520a6d18198452194231f1472e10528a3acc06a",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1205,7 +1205,7 @@
     },
     "scope_id": "5d4bf3a7403c9be908f93ff83f85d7a8b3d1225089be254838acb9ae932bdb7f"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-07-CHHATTISGARH",
@@ -1218,7 +1218,7 @@
    "max_requests": 12800,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "e508a64fa90ced7d335ce32779a2ed662e4f3bb1ddcc5cb44c46af1b03ac9e35",
+   "record_sha256": "956e8c17ba7c5e4e1eef9d2eeb590ca3a0055531d4ad2cc203adf804218a08b7",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1233,7 +1233,7 @@
     },
     "scope_id": "369e14c7bed681de0e02c2188a04d45e3266098fccdd667726ebb111f7b6c74f"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-08-DADRA-NAGAR-HAVELI",
@@ -1246,7 +1246,7 @@
    "max_requests": 300,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "92e85d64e6975d47fc19b88da7dd791fc193c34828adb0b3520458b8ad194192",
+   "record_sha256": "2d70cfd7f5de5e843ceb9a9a5bc71d4d3acc371817ec51616bcb8e3879a69cd7",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1261,7 +1261,7 @@
     },
     "scope_id": "6c1a423f124f6aa7fdf5d4e333bb66b413df32ce635f920b0370d93be9fb2e18"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-09-DELHI",
@@ -1274,7 +1274,7 @@
    "max_requests": 3100,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "3a73ca465af471d6eca9967add65ab7ce3416e0df6190cd9f98604f952e4b522",
+   "record_sha256": "1e2336de9a83718fcd5b0b19f36556fba667b367a4282975b093e5385d499eb8",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1289,7 +1289,7 @@
     },
     "scope_id": "f2497960b62250f3877b87e10e95b6ca63a1f0415f5f9763fe2012ef6251fee0"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-10-GOA",
@@ -1302,7 +1302,7 @@
    "max_requests": 900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "ef699b21ef94eefde4ce2db79e818db310ae17b9ea01a79862e12223378f197b",
+   "record_sha256": "de5eb4992235e9f8d1d425786a1752c760d10764f363472402e4c2880cc2505b",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1317,7 +1317,7 @@
     },
     "scope_id": "c2c837b487ae5740a3f7ec3cd8002e5de354f745f169a938e350e2dbafdd25ed"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-11-GUJARAT",
@@ -1330,7 +1330,7 @@
    "max_requests": 6400,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "4ee9db8b4bb3f1811c33aeefa8588e15551d5fddbbeaab60936d697416a6d0a1",
+   "record_sha256": "b4465c4c33873e5bb4bf5e20509bc36f4b67f7da31912caaf3f52c9e1341ffa7",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1348,7 +1348,7 @@
     },
     "scope_id": "88951005ffc04ae299d7c95daae68833d1692bd15422337d6654957d85cda919"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-12-HARYANA",
@@ -1361,7 +1361,7 @@
    "max_requests": 15800,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "c4282887784c386c5921a2605a35f48e6c5c2b1f4b232d46d4e6a192d4b4c525",
+   "record_sha256": "c72ba92dc0bfb284ec877d0684286e6c76a69418a9029e25d2995d06aa21ea66",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1376,7 +1376,7 @@
     },
     "scope_id": "c1beb44d8abcb0b336d056a34ccf59cb7a7ebd6d59caaf3ca61ae14ee299e6b6"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-13-HIMACHAL-PRADESH",
@@ -1389,7 +1389,7 @@
    "max_requests": 2900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "63a9ce01899f20f7f6592bd648bbaf6d882aa5bb3d5aade8c61c0b6277219fcd",
+   "record_sha256": "80058a2a1b695f66ab09f38d091ec008b535dc962e9b996a55e87406f0e0dc9f",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1404,7 +1404,7 @@
     },
     "scope_id": "7765c8cb7e21a4ddbf55891699429fcbb6cefd6b973abf3c597233139c36e942"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-14-JAMMU-KASHMIR",
@@ -1417,7 +1417,7 @@
    "max_requests": 3300,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "0a18bddb9521246dc0e0643f7e65090c99c3aac4c601041689b59c46c3805ce8",
+   "record_sha256": "a780e231a469d2307bb8f3ea0c1ec37cc934012d32094d0b6dc1c5eb7a16aa76",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1432,7 +1432,7 @@
     },
     "scope_id": "919de95b916b4a507f8b93b1980f1b548bfc68b2ea82be654e7b0d19c895e246"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-15-JHARKHAND",
@@ -1445,7 +1445,7 @@
    "max_requests": 7400,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "f69100e2934b935bf2343d6c89ba2ae27697c7d5feb74d2c85664d2136f75709",
+   "record_sha256": "5494e391fd2fbf38b6031eef25001d74b977cfe6b22125f5817009b3ce8cace6",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1460,7 +1460,7 @@
     },
     "scope_id": "f4fca7e60f996cf1e4115c05dc1e600cc76d3345d451c2076ba2a45c8df6a305"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-16-KARNATAKA",
@@ -1473,7 +1473,7 @@
    "max_requests": 13200,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "3e54ea6aad08042893e77c5602d8b9bbac4c5f2f70af256be317a2b7aac12c4f",
+   "record_sha256": "df45681b4fc70164dfcb2e3be0b095f5fb5db74900a064c068fc86fa7be38af2",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1488,7 +1488,7 @@
     },
     "scope_id": "432121c0af317524153655578de25a5d9bf386deab982e34dfaf7f5759ec798e"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-17-KERALA",
@@ -1501,7 +1501,7 @@
    "max_requests": 6000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "56a4efd5218cf44c466d028b9387db59d522b2277861c138fa7957adccea7cb2",
+   "record_sha256": "5c317a999c15811891dc9176abc4f70bf9c73349eab265051043fdaa4a2a5ec3",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1516,7 +1516,7 @@
     },
     "scope_id": "086d5a6441bfc1710e3d2f6ce0f545a413326f776cc1c6c0880ab8408036cd19"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH",
@@ -1529,7 +1529,7 @@
    "max_requests": 21200,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "f5047d8ca2936be77c78dbe519faaaba142305e908a05510e5eea9486f73cc9f",
+   "record_sha256": "d1b06e5e8772ea1defaad32ee41ff28a2fb7e31971de586eee13f5c5eb85a384",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1544,7 +1544,7 @@
     },
     "scope_id": "e66998e335ecad9d1fd24ca7823bc40479713f572b568a0e8199fe16fe9a4b24"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-19-MAHARASHTRA",
@@ -1557,7 +1557,7 @@
    "max_requests": 13800,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "90e79718dea32d1da5fcd9d289a0756146b10ec581aec299e0bdcffa0bbbe8b0",
+   "record_sha256": "a8eff29f0dd8bb4b4839df8255125411bf1a6a4cba9852d70e7ebef2e061bb76",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1572,7 +1572,7 @@
     },
     "scope_id": "f604f121a5b6c2acd5bd2edf170e408e752f4ac4fbdee4e6b94fb539df1f85cb"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-20-MANIPUR",
@@ -1585,7 +1585,7 @@
    "max_requests": 1300,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "227698c72da1234dd2d4eb11d0c20721b313d5afcf9adb82f5ddfa2a7d356580",
+   "record_sha256": "70dfe9a517e6cb091cf514bfb8591bfeda9bd79a0fbb172cbf5fda3a847f18e2",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1600,7 +1600,7 @@
     },
     "scope_id": "90ce4eb3982fda26400afd4b642ba900aa598c8592520aa37ac6bbae6f32bae1"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-21-MEGHALAYA",
@@ -1613,7 +1613,7 @@
    "max_requests": 2900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "aabfb5c20b71b1c242dce11b4c476ef8caaca5e5b319f3c9649508f1c1ac9a6e",
+   "record_sha256": "41f0ddd2924b3d93feb57740a585b4a693809814c559e4ae7cae6d0ba89caa56",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1628,7 +1628,7 @@
     },
     "scope_id": "b51e197b573636c39f8df9ef8708f970d627036ebcde18263d1441a5d20d2d8f"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-22-NAGALAND",
@@ -1641,7 +1641,7 @@
    "max_requests": 2900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "f79806c7cc04956c5a94be9560b910aa1a25f827cb963697d40f67726bf71351",
+   "record_sha256": "3fedff26e28f3754e04c0d1280f4b74b00a9c8f677b490f97c9547252b045077",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1656,7 +1656,7 @@
     },
     "scope_id": "95a6fa47043dcabd781c9b5d8276d8d6428b0f5d8a73744d7f408841b00eb0f7"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-23-ODISHA",
@@ -1669,7 +1669,7 @@
    "max_requests": 13000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "20c7c664e8c054a9a04a4cea257c918f0e6c2d319b4e71a64ae56f4bfeee4966",
+   "record_sha256": "bade8415109e55ee92fbdb090222371fb8ec0f38468b6438ceffbf2371b7cca8",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1684,7 +1684,7 @@
     },
     "scope_id": "7e576b47647a1669e5e475f1aa4ab39ff973544509185fe416757f483c1d5160"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-24-PUDUCHERRY",
@@ -1697,7 +1697,7 @@
    "max_requests": 900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "fd0a8c14d16336c647619a0ba7c5bfae96494bc1c9f6f5255c2d4d4f95c09cae",
+   "record_sha256": "bcb64809322f9d382efe247d5dfa8be8d801c5f68bd1f017f173cf01eff865e8",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1712,7 +1712,7 @@
     },
     "scope_id": "a8531539ed09b6f11df0281f9fa6616aedaa4cfd96f2b015652515822259b3c9"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-25-PUNJAB",
@@ -1725,7 +1725,7 @@
    "max_requests": 11500,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "281d3c4f6c318e0e3122d512ed00027d056f030c9c37b031ccfd4915688ffd22",
+   "record_sha256": "abd932a4e9e9aa4c1b2e0568b65e669a719dcf2d7423ac031ba977803a868e78",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1740,7 +1740,7 @@
     },
     "scope_id": "74ff53d7a9e6847861ff5b2072458393e52d2fbe6498d8bcb6f354fdaebb957e"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-26-RAJASTHAN",
@@ -1753,7 +1753,7 @@
    "max_requests": 20100,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "7f5cde29181d90480dae442febf3302941853aabfb0b80173899508e52561993",
+   "record_sha256": "78e49a217e4985441d6d282fb2a745ed2f6471d5ae56480b15430e096dad203e",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1768,7 +1768,7 @@
     },
     "scope_id": "564b900179c107bebfb93bafe18172279e09058b6f5d9cfb020d7649119fd3eb"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-27-TAMIL-NADU",
@@ -1781,7 +1781,7 @@
    "max_requests": 13800,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "91d3a28fd48d8269ef5780d4255b504ea26c727e179bc627ad9213f3ffb44b9e",
+   "record_sha256": "90caf9168ed442e955ac542373b40ee8fb8a9efa318faadab4e47fc7f79fce2d",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1796,7 +1796,7 @@
     },
     "scope_id": "c9044ac21397a992d4163fd1570e95d88bcef79457d2a2eb23dc99ff0d6dbc86"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-28-TELANGANA",
@@ -1809,7 +1809,7 @@
    "max_requests": 13400,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "e27a509583cea9fc7a8ddeeed1242387e074afdcb181839426ddf0e7ad4efc13",
+   "record_sha256": "d6de5cf269784bafda0c5891d37895460e8c8e9547c00915a79bec1c7d349b5f",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1824,7 +1824,7 @@
     },
     "scope_id": "4da7382f7b79433b1d277b74de2dba57f1f79a992c9ff3d317eba6534203826e"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-29-TRIPURA",
@@ -1837,7 +1837,7 @@
    "max_requests": 1900,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "78e83ca71107d50ebc95209f6a6f3f13569e792e9bcd282db66f69726ec2fb91",
+   "record_sha256": "5372407aa07022e1f11c57e1fc52f44a1e6e9727cb46deb9a873495372c8cabe",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1852,7 +1852,7 @@
     },
     "scope_id": "ce727fea1cce65435d1546a364fdebf7ea342f13070eb823109f63827c896647"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-30-UTTAR-PRADESH",
@@ -1865,7 +1865,7 @@
    "max_requests": 30200,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "ab264c919b8930cae9ab3db1afe78ff50bcb797da8688d37bb275d84d67f0685",
+   "record_sha256": "a203c0661a012b2ae67ab71a988c49855b16680b691bb3ba0ef618042a2844ed",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1880,7 +1880,7 @@
     },
     "scope_id": "0ab987dc3a9a7c7d2281e0d6237e99c7d6578c7d21c41b5fd6f675d5c799b760"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-31-UTTARAKHAND",
@@ -1893,7 +1893,7 @@
    "max_requests": 2100,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "d5f70479d02f31ad74ec6ce4f288cdc265d5ffedfccc6b16d93c4ec208873187",
+   "record_sha256": "8a809006c59cca3556e40c339d57bf98e33745de5094ecf39bb28bd8c3c081a0",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1908,7 +1908,7 @@
     },
     "scope_id": "c6edce797e7a0ee58b2fc1c0cf032947321055e93c75a05f2a16c845306dfdff"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-32-WEST-BENGAL",
@@ -1921,7 +1921,7 @@
    "max_requests": 11300,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "4aeb20fa2ab6824a4c50af8e04239fef205f28c43da37fb238eed04a22023b6d",
+   "record_sha256": "5ecc7b11fc935124796353d9c65eabff58674c52b09d28bceaaf3e656cf82cce",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1936,7 +1936,7 @@
     },
     "scope_id": "8ff734024877287009d5ccef3f9383ee54761041f4aa6f586a80057a672bd3b5"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-23-ODISHA-C1",
@@ -1949,7 +1949,7 @@
    "max_requests": 5000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "e633cbaabdc97679bbadbc426306a40f89d7294beb203646fc04be0eeb07d2da",
+   "record_sha256": "c70b3dc8c8cbaf35f0f39767f9493c30923441d9716561e7f2c16aa2aff6f95e",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1964,7 +1964,7 @@
     },
     "scope_id": "7e576b47647a1669e5e475f1aa4ab39ff973544509185fe416757f483c1d5160"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-27-TAMIL-NADU-C1",
@@ -1977,7 +1977,7 @@
    "max_requests": 5000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "ef8094109023d0e58e379bfc53dcabcf36f9f60844e1b59477331917512d3658",
+   "record_sha256": "7dcabe6d922e2e17d7974ce9b591c868b90f187357cd0deadcfddec7b12c6309",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -1992,7 +1992,7 @@
     },
     "scope_id": "c9044ac21397a992d4163fd1570e95d88bcef79457d2a2eb23dc99ff0d6dbc86"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-26-RAJASTHAN-C1",
@@ -2005,7 +2005,7 @@
    "max_requests": 3000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "725d48e994357c864a7a0a4686473aadab2e30b6f9a167ef480c2424e74b0136",
+   "record_sha256": "fda0627e6948a53d4eceb1db214513f0168e4eb7cf62a5ffd90d76b3072fdb12",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -2020,7 +2020,7 @@
     },
     "scope_id": "564b900179c107bebfb93bafe18172279e09058b6f5d9cfb020d7649119fd3eb"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-NAT-18-MADHYA-PRADESH-C1",
@@ -2033,7 +2033,7 @@
    "max_requests": 2000,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "3e45d6d16a81194c3736b5dfceccd6c95bfc9607540d6342eb7c5168f753201d",
+   "record_sha256": "f2f58cb306925aeb7fe3ddd519d5f94ce023be0475f537811cccd9d435468c8f",
    "scope": {
     "manifest": {
      "district_ids": [],
@@ -2048,7 +2048,7 @@
     },
     "scope_id": "e66998e335ecad9d1fd24ca7823bc40479713f572b568a0e8199fe16fe9a4b24"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-R01-PALAKKAD",
@@ -2061,7 +2061,7 @@
    "max_requests": 20,
    "per_run_limit": 20,
    "phase": "D",
-   "record_sha256": "49d13726404b96c9bdda150073c861d0a8d31e1685731ab76f3d2e10997439e0",
+   "record_sha256": "049c9ee0146d52a24cb87f03ca8d71920fbd72f33c991807c72f515b2daa8089",
    "scope": {
     "manifest": {
      "evidence_sha256": "104fa201d0ed6c82053a77b8e09b2587df8c78c651e4305d7d62bab5e871f7c3",
@@ -2080,7 +2080,7 @@
     },
     "scope_id": "07b98f6d93a60138c72fe6d0bb2c67e050fef11b478d647aa663535641554cbd"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   },
   {
    "authorization_id": "M3-D-R02-REVIEW",
@@ -2093,7 +2093,7 @@
    "max_requests": 1500,
    "per_run_limit": 200,
    "phase": "D",
-   "record_sha256": "52c428022e0faefa3201104ab0d2afc379a8727d40752fb679eac6fc8b1fbf2b",
+   "record_sha256": "dd7e1ddf75c54cc99acada73d7c2f6a02c4c16dceedcd81592ab39f121d2d09a",
    "scope": {
     "manifest": {
      "evidence_sha256": "ad3185e5d0da014f3c50649351607469a4c0ce6596f0526ef32a426698816353",
@@ -6081,7 +6081,7 @@
     },
     "scope_id": "56baa94e7743be1128a58d1557b207818135c6f89ac7dd7a4ef6d6ee569281d3"
    },
-   "status": "ACTIVE"
+   "status": "CLOSED"
   }
  ],
  "schema": "aquaviz-m3-authorizations-1"

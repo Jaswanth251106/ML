@@ -377,7 +377,19 @@ class AuthorizedLivePathTests(Base):
 
 
 # ============================================================================ J: every route to the network
-SKIP_DIRS = {".venv", ".python313", "logs", "data", "__pycache__", ".git", "tests"}
+SKIP_DIRS = {".venv", ".venv_geo", ".python313", "logs", "data", "__pycache__", ".git", "tests"}
+# ADR-0018: the clients of the other sources, each built and gated under its own milestone (M4 rainfall, M5 ET,
+# ADR-0016 NWDP bulk, M6 labels, M7 geography). Pinned by path AND by the exact network modules they import, so any
+# new network import anywhere in the project, or a new library in one of these files, still fails group Y.
+# None of them may build the groundwater transport (test_j_every_live_transport_is_built_with_an_authorization).
+APPROVED_OTHER_SOURCE_CLIENTS = {
+    "level2_rainfall/src/rainfall_client.py": {"http.client", "ssl", "socket"},
+    "level3_evapotranspiration/src/et_client.py": {"http.client", "ssl", "socket"},
+    "level4_geography/src/official_boundary_sources.py": {"urllib.request", "ssl"},
+    "level4_labels/nationwide/download.py": {"urllib.request"},
+    "level4_labels/src/official_sources.py": {"urllib.request"},
+    "level_nwdp_bulk/download.py": {"http.client", "urllib.request", "ssl"},
+}
 NETWORK_MODULES = {"urllib.request", "http.client", "socket", "ssl", "requests", "httpx", "urllib3", "aiohttp",
                    "http", "ftplib", "smtplib", "asyncio"}
 
@@ -399,7 +411,11 @@ class StaticBoundaryTests(unittest.TestCase):
                 for name in names:
                     if name in NETWORK_MODULES or name.split(".")[0] in {"requests", "httpx", "urllib3", "aiohttp"}:
                         found.setdefault(p.relative_to(PROJECT_ROOT).as_posix(), set()).add(name)
-        self.assertEqual(set(found), {"level1_groundwater/src/transport.py"}, found)
+        others = {k: v for k, v in found.items() if k != "level1_groundwater/src/transport.py"}
+        self.assertIn("level1_groundwater/src/transport.py", found)
+        self.assertEqual(others, APPROVED_OTHER_SOURCE_CLIENTS, "a network import outside the reviewed clients")
+        self.assertFalse([k for k in others if k.startswith("level1_groundwater/")],
+                         "inside the groundwater package only the transport module may import a network library")
 
     def test_j_every_live_transport_is_built_with_an_authorization(self):
         calls = []

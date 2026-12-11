@@ -112,3 +112,9 @@ desktop.ini
 /.venv_geo/
 # isolated ML training environment (scikit-learn, pandas, numpy, matplotlib, joblib); Level 3, operator-approved 2026-12-11
 /.venv_ml/
+
+# Level 5 packaged model (operator brief 2026-12-11: commit the small model files, < 50 MB). Must stay after
+# the /models/** and *.joblib rules above.
+!/models/model3_h12_v1/model.joblib
+!/models/model3_h12_v1/metadata.json
+!/models/model3_h12_v1/MODEL_CARD.md

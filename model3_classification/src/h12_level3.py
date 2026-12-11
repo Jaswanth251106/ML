@@ -2,8 +2,9 @@
 
 What it does, per dataset (PRIMARY, GWL_ONLY, MANUAL_GE2; never pooled):
   * loads the table through load_dataset(), which verifies the operator approval and the dataset SHA-256 and DROPS
-    every target_year 2025 row at parse time: only the target_year field of such a row is looked at; its label and
-    features are never turned into a record, returned, counted by class or scored (sealed test);
+    every target_year 2025 row at parse time: the csv module tokenises the line, then only its target_year field is
+    accessed; its label and features are never accessed, turned into a record, returned, counted by class or
+    scored (sealed test);
   * builds 5 district-grouped folds (offline_preparation.modeling.splits.grouped_folds, seed 20261204) on target
     years 2022-2024 and checks that no district is in both train and test of any fold;
   * scores three baselines (majority, state-majority, publication-gated persistence) and three sklearn Pipelines
@@ -52,7 +53,7 @@ APPROVAL_FLAGS = ("label_snapshot_approved", "mapping_snapshot_approved", "cutof
 BASELINES = ("majority", "state_majority", "persistence")
 MODELS = ("logistic_regression", "random_forest", "hist_gradient_boosting")
 KEEP_COLS = ("candidate_id", "state", "target_year", "block_lgd", GROUP, TARGET, PRIOR,
-             "baseline_persistence_prior_year")
+             "baseline_persistence_prior_year", "fit_eligible_when_heldout_2025")
 
 
 class SealedTestViolation(RuntimeError):
@@ -92,8 +93,9 @@ def check_approval(approval_path: Path, name: str, table: Path) -> dict:
 def load_dataset(name: str, build: Path = BUILD, approval: Path = APPROVAL) -> tuple[list[dict], dict]:
     """Development rows (target years 2022-2024) of one dataset, and its info.
 
-    Sealed test: for each CSV record, target_year is read first; a 2025 record is discarded before any other field
-    is accessed (only the number of discarded records is kept). Any other year outside 2022-2024 is refused."""
+    Sealed test: each CSV line is tokenised by the csv module; target_year is accessed first and a 2025 record is
+    discarded before any other field is accessed (only the number of discarded records is kept). Any other year
+    outside 2022-2024 is refused."""
     man = json.loads((build / name / "manifest.json").read_text(encoding="utf-8"))
     table = build / name / man["file"]
     check_approval(approval, name, table)
@@ -111,7 +113,7 @@ def load_dataset(name: str, build: Path = BUILD, approval: Path = APPROVAL) -> t
             y = int(rec[iy])
             if y == SEALED_YEAR:
                 sealed += 1
-                continue                                     # sealed: nothing else of this record is read
+                continue                                     # sealed: no other field of this record is accessed
             if y not in DEV_YEARS:
                 raise ValueError(f"{name}: unexpected target_year {y}")
             rows.append({c: rec[ix[c]] for c in keep})
@@ -384,7 +386,7 @@ def write_markdown(path: Path, results, infos, conclusion: Path, skv: str) -> No
         cc = Counter(r[TARGET] for r in rows)
         L += [f"## {name}", "",
               f"- `{info['file']}` (SHA-256 `{info['sha256'][:16]}…`): **{info['dev_rows']}** development rows "
-              f"(2022–2024); {info['sealed_rows_discarded']} sealed 2025 rows discarded unread.",
+              f"(2022–2024); {info['sealed_rows_discarded']} sealed 2025 rows discarded before any field other than target_year was accessed.",
               f"- Classes (2022–2024): " + ", ".join(f"{c} {cc.get(c, 0)}" for c in CLASSES) +
               f"; districts {len({r[GROUP] for r in rows})}; predictors {len(info['predictors'])} "
               f"(`design_predictors`).",

@@ -4,7 +4,7 @@
 - **Milestone ID:** Level 3 (operator roadmap "Baselines and first models"). It builds on the Level 2 datasets of commit `275a226`.
 - **Responsible session:** Claude Code implementation session. It also implemented Level 2. It did not verify Level 2 and verifies nothing here.
 - **Role:** implementation
-- **Date and time:** 2026-12-11, about 11:00–11:55 IST (+05:30)
+- **Date and time:** 2026-12-11, about 11:00–11:21 IST (+05:30) (corrected, E13-4: the commit was at about 11:21)
 - **Authorization:** the operator (Jaswanth) approved Level 3 training and the isolated `.venv_ml` install on 2026-12-11.
 - **Resulting status:** **DONE — REVIEW PENDING.**
   - Baselines and three models were evaluated on target years 2022–2024 with 5-fold district-grouped CV, per dataset.
@@ -141,7 +141,7 @@ All runs used the `sitecustomize.py` network guard. Logs are in `logs/level3/`.
    - the missing `$RKM3CNG`;
    - the Level 1 §J items;
    - the upstream Step 4 verification.
-4. **Class support:** Critical has fewer than 30 rows in every training fold, and only 2–8 per test fold. Semi-Critical is also under 30 in PRIMARY and MANUAL_GE2. No Critical recall here is a reliable estimate.
+4. **Class support:** Critical has fewer than 30 rows in every training fold, and only 0–8 per test fold (corrected, E13-3). Semi-Critical is also under 30 in PRIMARY and MANUAL_GE2. No Critical recall here is a reliable estimate.
 
 ## 8. Pending tasks
 - An independent verification of Level 3 by a fresh session.

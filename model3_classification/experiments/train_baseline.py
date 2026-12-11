@@ -1,7 +1,16 @@
-"""Experimental baseline training for the real M8 cohort. GATED: refuses without a recorded operator approval.
+"""RETIRED (Level 7A, 2026-12-11). Experimental baseline training for the old M8 cohort.
 
-    python model3_classification/experiments/train_baseline.py --plan   # splits and class counts only, no fitting
-    python model3_classification/experiments/train_baseline.py --train  # needs the approval file and scikit-learn
+Do not use. Its temporal splits do not apply the ADR-0017 publication rule label_posted <= C(T*) (Level 1
+verification §E.3), and it reads the pre-ADR-0017 cohort data/processed/ml_features/real. Running it now exits with
+status 2 and does nothing. The ADR-0017 pipeline is model3_classification/src/h12_level3.py (baselines, grouped CV),
+h12_level4.py (tuning, one-shot test) and h12_level5_package.py (packaged model).
+
+The helper functions below (splits, metrics, state_majority, approval_problems) stay importable only so that the
+historical level4_features tests keep running; nothing in the current pipeline uses them.
+
+Historical usage (no longer works):
+    python model3_classification/experiments/train_baseline.py --plan
+    python model3_classification/experiments/train_baseline.py --train
 
 Approval file config/m9_training_approval.json (written by the operator, not by an agent):
     {"approved_by": "...", "date": "...", "label_snapshot_approved": true, "mapping_snapshot_approved": true,
@@ -132,7 +141,17 @@ def models():
                                                               max_depth=3, learning_rate=0.05)
 
 
+RETIRED_MESSAGE = ("train_baseline.py is RETIRED (Level 7A): it does not apply the ADR-0017 rule label_posted <= C(T*). "
+                   "Use model3_classification/src/h12_level3.py, h12_level4.py and h12_level5_package.py.")
+
+
 def main(argv=None) -> int:
+    print(RETIRED_MESSAGE, file=sys.stderr)
+    return 2
+
+
+def _historical_main(argv=None) -> int:
+    """The pre-retirement entry point, kept unreachable for reference."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--plan", action="store_true")

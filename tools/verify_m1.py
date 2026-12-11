@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -154,12 +155,24 @@ def run(full: bool = False) -> Results:
     leak = [row["asset_id"] for rows in coverages.values() for row in rows if row["asset_id"] in gec_ids]
     r.add(not leak, "GEC label assets kept out of environmental coverage", f"{leak[:5]}")
 
-    # source path validity
+    # legacy roots that no longer exist (Level 7A): reported once, clearly, and their files are skipped below
+    # instead of crashing. CLSMODEL is the Recycle Bin copy of E:\classification model ($RKM3CNG), which vanished
+    # on 2026-12-11 (about 09:25-10:09 IST) from outside the project. How M1 should refer to it is an operator decision.
     roots = legacy_roots(cfg)
+    gone = {rid: p for rid, p in roots.items() if not p.exists()}
+    def under_gone(path) -> bool:
+        norm = os.path.normcase(os.path.normpath(str(path)))
+        return any(norm == os.path.normcase(os.path.normpath(str(g))) or
+                   norm.startswith(os.path.normcase(os.path.normpath(str(g))) + os.sep) for g in gone.values())
+    gone_files = sum(1 for rows in manifests.values() for row in rows
+                     if row["verification_status"] != "NOT FOUND" and under_gone(row["source_path"]))
+    r.add(not gone, "every legacy root still exists",
+          "; ".join(f"{rid} missing: {p} ({gone_files} manifest assets cannot be re-verified; vanished outside the "
+                    "project; operator decision how M1 refers to it)" for rid, p in gone.items()))
     bad_paths = []
     for ds, rows in manifests.items():
         for row in rows:
-            if row["verification_status"] == "NOT FOUND":
+            if row["verification_status"] == "NOT FOUND" or under_gone(row["source_path"]):
                 continue
             if not Path(row["source_path"]).exists():
                 bad_paths.append(row["source_path"])
@@ -176,6 +189,8 @@ def run(full: bool = False) -> Results:
             if row["checksum_kind"] != "sha256 of file" or row["verification_status"] == "NOT FOUND":
                 continue
             p = Path(row["source_path"])
+            if under_gone(p):
+                continue                                   # reported by "every legacy root still exists"
             if full or p.stat().st_size <= SINGLE_FILE_REHASH_LIMIT:
                 checked += 1
                 if sha256_file(p) != row["sha256"]:
@@ -186,6 +201,8 @@ def run(full: bool = False) -> Results:
             if not row["checksum_kind"].startswith("sha256 of sorted"):
                 continue
             rid = row["source_root_id"]
+            if rid in gone:
+                continue
             base = str(roots[rid]).replace("\\", "/")
             asset = next((a for a in cfg["assets"] if a["id"] == row["asset_id"]), None)
             if asset is None:
@@ -198,6 +215,8 @@ def run(full: bool = False) -> Results:
                 mism.append(row["asset_id"] + " (tree)")
     population = sums if full else random.Random(20261202).sample(sums, min(SAMPLE_SIZE, len(sums)))
     for s in population:
+        if s["root_id"] in gone:
+            continue
         p = roots[s["root_id"]] / s["relpath"]
         if p.exists():
             checked += 1
@@ -206,10 +225,11 @@ def run(full: bool = False) -> Results:
     r.add(not mism, "checksums reproduce", f"checked={checked}{' (full)' if full else ' (sampled)'} mismatches={mism[:5]}")
 
     # legacy roots unchanged since the audit snapshot
-    before = read_csv(WORK_DIR / "legacy_snapshot_before.csv")
+    before = [row for row in read_csv(WORK_DIR / "legacy_snapshot_before.csv") if row["root_id"] not in gone]
     now, missing_roots = take_snapshot(cfg)
     diff = snapshot_diff(before, now)
     changed = {k: len(v) for k, v in diff.items()}
+    missing_roots = [m for m in missing_roots if m not in gone]   # vanished roots are reported once, above
     r.add(not any(changed.values()) and not missing_roots, "legacy roots unchanged since the M1 snapshot",
           f"{changed} missing_roots={missing_roots} examples={[x for v in diff.values() for x in v][:5]}")
 
@@ -230,12 +250,14 @@ def run(full: bool = False) -> Results:
     later = [m for m, s in status.items() if int(m[1:]) > max(current, 1) and s != "NOT STARTED"]
     # ADR-0018: collection_status must match the collection milestones (it was NOT STARTED only until M3 began)
     want_collection = v0.expected_collection_status(pcfg["milestones"])
+    want_training = v0.expected_training_status(pcfg["milestones"])        # ADR-0018 amendment (Level 7A)
     r.add(ok and not later and pcfg.get("collection_status") == want_collection
-          and pcfg.get("training_status") == "NOT STARTED",
+          and pcfg.get("training_status") == want_training,
           "milestone register consistent (M1 status, nothing after the current milestone started, "
-          "collection_status matches M3-M5, no training)",
+          "collection_status matches M3-M5, training_status matches M9-M12)",
           f"M1={status.get('M1')} current={pcfg.get('current_milestone')} later_started={later} "
-          f"collection_status={pcfg.get('collection_status')} (expected {want_collection})")
+          f"collection_status={pcfg.get('collection_status')} (expected {want_collection}) "
+          f"training_status={pcfg.get('training_status')} (expected {want_training})")
     return r
 
 

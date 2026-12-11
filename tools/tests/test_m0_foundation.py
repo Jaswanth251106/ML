@@ -7,6 +7,7 @@ Temporary fixtures are created under the project's git-ignored `logs/` folder an
 after each test, so nothing is written outside E:\\classification.
 """
 import copy
+import hashlib
 import json
 import shutil
 import subprocess
@@ -44,13 +45,13 @@ class ConfigTests(unittest.TestCase):
                 self.assertTrue(v.is_within(resolved, ROOT), resolved)
                 self.assertTrue(resolved.is_dir(), f"{rel} does not exist")
 
-    def test_collection_status_matches_milestones_and_training_not_started(self):
+    def test_collection_and_training_status_match_milestones(self):
         # ADR-0018: collection_status and each stage status follow the milestone register (they were
-        # NOT STARTED only while M3 had not begun); training has not started.
+        # NOT STARTED only while M3 had not begun). ADR-0018 amendment (Level 7A): training_status follows M9-M12.
         cfg = load_config()
         status = {m["id"]: m["status"] for m in cfg["milestones"]}
         self.assertEqual(cfg["collection_status"], v.expected_collection_status(cfg["milestones"]))
-        self.assertEqual(cfg["training_status"], "NOT STARTED")
+        self.assertEqual(cfg["training_status"], v.expected_training_status(cfg["milestones"]))
         for stage in cfg["collection_stages"]:
             self.assertEqual(stage["status"], status[stage["milestone"]], stage["id"])
 
@@ -63,6 +64,17 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(v.expected_collection_status(ms("COMPLETED", "COMPLETED", "REVIEW PENDING")), "IN PROGRESS")
         self.assertEqual(v.expected_collection_status(ms("COMPLETED", "COMPLETED", "COMPLETED")), "COMPLETED")
         self.assertEqual(v.expected_collection_status(None), "NOT STARTED")
+
+    def test_expected_training_status(self):
+        def ms(*st):
+            return [{"id": m, "status": s} for m, s in zip(v.TRAINING_MILESTONES, st)]
+        self.assertEqual(v.expected_training_status(ms(*["NOT STARTED"] * 4)), "NOT STARTED")
+        self.assertEqual(v.expected_training_status(ms("REVIEW PENDING", "IN PROGRESS", "NOT STARTED", "NOT STARTED")),
+                         "IN PROGRESS")
+        self.assertEqual(v.expected_training_status(ms("COMPLETED", "COMPLETED", "COMPLETED", "REVIEW PENDING")),
+                         "IN PROGRESS")
+        self.assertEqual(v.expected_training_status(ms(*["COMPLETED"] * 4)), "COMPLETED")
+        self.assertEqual(v.expected_training_status(None), "NOT STARTED")
 
     def test_invalid_configs_are_rejected(self):
         base = load_config()
@@ -77,9 +89,12 @@ class ConfigTests(unittest.TestCase):
             "stage status disagrees with milestone": lambda c: c["collection_stages"][0].__setitem__("status",
                                                                                                     "COMPLETED"),
             "stage reset": lambda c: c["collection_stages"][1].__setitem__("status", "NOT STARTED"),
-            # 2026-12-03: M3 is now the current milestone, so the first milestone after it (M4) is "the future"
-            "future milestone started": lambda c: c["milestones"][v.milestone_index(c["current_milestone"]) + 1]
-            .__setitem__("status", "IN PROGRESS"),
+            # 2026-12-11 (Level 7A): the current milestone is M12, the last one; moving it back to M8 makes the
+            # started M9-M12 "future" milestones
+            "future milestone started": lambda c: c.__setitem__("current_milestone", "M8"),
+            # ADR-0018 amendment: training_status must agree with M9-M12
+            "training status reset": lambda c: c.__setitem__("training_status", "NOT STARTED"),
+            "training falsely completed": lambda c: c.__setitem__("training_status", "COMPLETED"),
             "invalid status": lambda c: c["milestones"][0].__setitem__("status", "DONE"),
             "milestone missing": lambda c: c["milestones"].pop(),
             "path escapes root": lambda c: c["paths"].__setitem__("raw_groundwater", "../outside"),
@@ -171,8 +186,9 @@ class MilestoneTests(unittest.TestCase):
     def test_milestones_md_mismatch_detected(self):
         text = (ROOT / "MILESTONES.md").read_text(encoding="utf-8")
         # 2026-12-03: M3 is IN PROGRESS; the tampered row was M4, then NOT STARTED.
-        # 2026-12-10 (Level 1): M4-M8 have progressed; the tampered row is M9, which is still NOT STARTED
-        tampered = text.replace("| M9 | Baseline Classification Training | NOT STARTED |",
+        # 2026-12-10 (Level 1): M4-M8 have progressed; the tampered row was M9, then NOT STARTED
+        # 2026-12-11 (Level 7A): M9 is REVIEW PENDING
+        tampered = text.replace("| M9 | Baseline Classification Training | REVIEW PENDING |",
                                 "| M9 | Baseline Classification Training | COMPLETED |")
         self.assertNotEqual(tampered, text)
         self.assertNotEqual(v.compare_milestone_docs(tampered, load_config()["milestones"]), [])
@@ -325,6 +341,51 @@ class StructureTests(TempRootMixin, unittest.TestCase):
         cfg0["current_milestone"], cfg0["collection_status"] = "M2", "NOT STARTED"
         (root / "config/project.json").write_text(json.dumps(cfg0), encoding="utf-8")
         self.assertFalse(v.post_collection_allowed(root))      # before M3: strict
+
+    def _training_fixture(self):
+        root = self.make_temp_root()
+        model = b"model-bytes"
+        meta = {"model_file": "model.joblib", "model_sha256": hashlib.sha256(model).hexdigest()}
+        files = {"models/model3_h12_v1/model.joblib": model,
+                 "models/model3_h12_v1/metadata.json": json.dumps(meta).encode(),
+                 "models/model3_h12_v1/MODEL_CARD.md": b"# card",
+                 "reports/level3_metrics.csv": b"a,b\n",
+                 # never allowed, even after training started
+                 "models/other/rf.joblib": b"x", "models/model3_h12_v1/extra.pkl": b"x", "reports/big.parquet": b"x"}
+        for rel, data in files.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(data)
+        return root, files
+
+    def test_training_allows_only_the_packaged_model(self):
+        root, files = self._training_fixture()
+        args = ((set(), False), False, False)
+        got = v.find_unexpected_data_files(root, *args, post_collection=True, training=True)
+        self.assertEqual(got, ["models/model3_h12_v1/extra.pkl", "models/model3_h12_v1: unexpected files ['extra.pkl']",
+                               "models/other/rf.joblib", "reports/big.parquet"])
+        strict = v.find_unexpected_data_files(root, *args, post_collection=True, training=False)
+        for rel in ("models/model3_h12_v1/model.joblib", "reports/level3_metrics.csv"):
+            self.assertIn(rel, strict)
+
+    def test_packaged_model_hash_must_match_metadata(self):
+        root, _ = self._training_fixture()
+        (root / "models/model3_h12_v1/extra.pkl").unlink()
+        self.assertEqual(v.model_package_problems(root), [])
+        (root / "models/model3_h12_v1/model.joblib").write_bytes(b"changed")
+        self.assertEqual(v.model_package_problems(root),
+                         ["models/model3_h12_v1/model.joblib: SHA-256 differs from metadata.json"])
+
+    def test_training_allowance_follows_config(self):
+        root = self.make_temp_root()
+        self.assertFalse(v.training_started(root))              # no config: strict
+        (root / "config").mkdir()
+        cfg = load_config()
+        (root / "config/project.json").write_text(json.dumps(cfg), encoding="utf-8")
+        self.assertEqual(v.training_started(root), cfg["training_status"] != "NOT STARTED")
+        bad = copy.deepcopy(cfg)
+        bad["training_status"] = "NOT STARTED"                  # inconsistent: strict
+        (root / "config/project.json").write_text(json.dumps(bad), encoding="utf-8")
+        self.assertFalse(v.training_started(root))
 
     def test_data_area_prefix_collision_detected(self):
         # "database_backup" starts with "data" but is not the data area (Codex review finding).

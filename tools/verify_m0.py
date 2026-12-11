@@ -12,6 +12,7 @@ Exit codes: 0 = PASS, 1 = FAIL, 2 = BLOCKED.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -106,7 +107,10 @@ DATA_EXTENSIONS = {".sqlite", ".sqlite3", ".db", ".parquet", ".feather", ".jsonl
 LOCAL_PYTHON = ".python313"
 # .venv_geo is the isolated geometry environment (shapely/pyproj; git-ignored third-party packages, like .venv).
 GEO_VENV = ".venv_geo"
-SKIP_DIRS = {".venv", GEO_VENV, ".git", "__pycache__", LOCAL_PYTHON}
+# .venv_ml is the isolated ML environment (scikit-learn, FastAPI, nbconvert; git-ignored third-party packages,
+# operator-approved in Levels 3, 5 and 6). Exempt like .venv and .venv_geo (ADR-0018 amendment, Level 7A).
+ML_VENV = ".venv_ml"
+SKIP_DIRS = {".venv", GEO_VENV, ML_VENV, ".git", "__pycache__", LOCAL_PYTHON}
 # ADR-0018 (Level 1 remediation): once collection has started (collection_status not NOT STARTED and M3 started),
 # collected data may live anywhere under the git-ignored data/ and logs/ trees and in the git-ignored top-level
 # data_backup/ (validated checkpoint backups) and Manual/ (manual portal downloads). check_gitignore proves these
@@ -117,6 +121,15 @@ POST_COLLECTION_EXTRA_ROOTS = ("data_backup", "Manual")
 MODEL_ARTIFACT_SUFFIXES = {".joblib", ".pkl", ".pickle", ".pt", ".pth", ".onnx", ".ckpt", ".safetensors"}
 MODEL_PLAN_SUFFIXES = {".json", ".md", ".csv", ".txt"}
 COLLECTION_MILESTONES = ("M3", "M4", "M5")
+# ADR-0018 amendment (Level 7A, training phase): training_status is derived from M9-M12 like collection_status from
+# M3-M5. Once training has started (consistent config), model artifacts are allowed ONLY as the packaged model's
+# exact files (and model.joblib must match the SHA-256 in its metadata.json), the git-ignored Colab demo bundle may
+# hold its copies, and small report tables may live under reports/. Everything else stays forbidden.
+TRAINING_MILESTONES = ("M9", "M10", "M11", "M12")
+MODEL_PACKAGE_DIR = "models/model3_h12_v1"
+MODEL_PACKAGE_FILES = ("model.joblib", "metadata.json", "MODEL_CARD.md")
+DEMO_BUNDLE_ROOT = "demo_bundle"
+REPORT_TABLE_SUFFIXES = {".csv"}
 M0_VERIFICATION_REPORT = "docs/milestone_reports/M0_verification_report.md"
 # After M0 (decision recorded in docs/decisions/ADR-0003-milestone-aware-foundation-checks.md):
 # a milestone that has started may write small audit reports under data/audit/m<N>/, and
@@ -281,8 +294,10 @@ def _validate_config_fields(cfg: dict, root: Path) -> list[str]:
     if cfg["collection_status"] != expected_collection:
         errors.append(f"collection_status must be {expected_collection!r}, derived from the collection milestones "
                       f"{list(COLLECTION_MILESTONES)} (found {cfg['collection_status']!r}; ADR-0018)")
-    if cfg["training_status"] != "NOT STARTED":
-        errors.append(f"training_status must be NOT STARTED during M0 (found {cfg['training_status']!r})")
+    expected_training = expected_training_status(cfg["milestones"])
+    if cfg["training_status"] != expected_training:
+        errors.append(f"training_status must be {expected_training!r}, derived from the training milestones "
+                      f"{list(TRAINING_MILESTONES)} (found {cfg['training_status']!r}; ADR-0018 amendment)")
     if milestone_index(cfg["current_milestone"]) < 0:
         errors.append(f"current_milestone {cfg['current_milestone']!r} must be a registered milestone id")
     label = cfg["label_source"]
@@ -441,6 +456,53 @@ def expected_collection_status(milestones) -> str:
     return "IN PROGRESS"
 
 
+def expected_training_status(milestones) -> str:
+    """ADR-0018 amendment (Level 7A): NOT STARTED until M9 has started; COMPLETED only when M9-M12 are all
+    COMPLETED; otherwise IN PROGRESS. Malformed milestones give NOT STARTED."""
+    try:
+        st = {m["id"]: m.get("status") for m in milestones}
+    except (TypeError, KeyError, AttributeError):
+        return "NOT STARTED"
+    if st.get("M9") in (None, "NOT STARTED"):
+        return "NOT STARTED"
+    if all(st.get(m) == "COMPLETED" for m in TRAINING_MILESTONES):
+        return "COMPLETED"
+    return "IN PROGRESS"
+
+
+def training_started(root: Path) -> bool:
+    """True once training is recorded as started: training_status consistent with M9-M12 and not NOT STARTED,
+    and M12 (packaging) started. Strict otherwise (model artifacts forbidden everywhere)."""
+    try:
+        cfg = json.loads((root / "config" / "project.json").read_text(encoding="utf-8"))
+        status = {m["id"]: m.get("status") for m in cfg["milestones"]}
+        expected = expected_training_status(cfg["milestones"])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return False
+    return (cfg.get("training_status") == expected != "NOT STARTED"
+            and status.get("M12") not in (None, "NOT STARTED"))
+
+
+def model_package_problems(root: Path) -> list[str]:
+    """The packaged model's files must be exactly MODEL_PACKAGE_FILES, and model.joblib must match metadata.json."""
+    base = root / MODEL_PACKAGE_DIR
+    if not base.is_dir():
+        return []
+    problems = []
+    names = sorted(p.name for p in base.iterdir() if p.is_file())
+    extra = [n for n in names if n not in MODEL_PACKAGE_FILES and n not in PLACEHOLDERS]
+    if extra:
+        problems.append(f"{MODEL_PACKAGE_DIR}: unexpected files {extra}")
+    try:
+        meta = json.loads((base / "metadata.json").read_text(encoding="utf-8"))
+        h = hashlib.sha256((base / meta["model_file"]).read_bytes()).hexdigest()
+        if meta.get("model_file") != "model.joblib" or h != meta.get("model_sha256"):
+            problems.append(f"{MODEL_PACKAGE_DIR}/model.joblib: SHA-256 differs from metadata.json")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        problems.append(f"{MODEL_PACKAGE_DIR}: metadata/model unreadable ({type(exc).__name__}: {exc})")
+    return problems
+
+
 def post_collection_allowed(root: Path) -> bool:
     """True once collection is recorded as started (ADR-0018): config/project.json readable, M3 started and
     collection_status consistent with the collection milestones and not NOT STARTED. Strict otherwise."""
@@ -504,7 +566,7 @@ def generated_bundle_problems(root: Path) -> list[tuple[str, str]]:
 
 def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] | None = None,
                                sample_allowed: bool | None = None, m3_allowed: bool | None = None,
-                               post_collection: bool | None = None) -> list[str]:
+                               post_collection: bool | None = None, training: bool | None = None) -> list[str]:
     """Files that look like collected data, checkpoints or model artifacts, or do not belong at all.
 
     Placeholders and data/audit/*.schema.json are always allowed. After M0, small report files
@@ -520,6 +582,7 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
     m2_ok = m2_sample_allowed(root) if sample_allowed is None else sample_allowed
     m3_ok = m3_collection_allowed(root) if m3_allowed is None else m3_allowed
     post_ok = post_collection_allowed(root) if post_collection is None else post_collection
+    train_ok = training_started(root) if training is None else training
     m2_total = 0
     found = []
     for area in DATA_AREAS:
@@ -553,6 +616,8 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
                 continue
             if post_ok and parts[0] == "models" and suffix in MODEL_PLAN_SUFFIXES and small:
                 continue
+            if train_ok and "/".join(parts[:-1]) == MODEL_PACKAGE_DIR and parts[-1] in MODEL_PACKAGE_FILES:
+                continue                                    # integrity checked by model_package_problems
             found.append(rel)
     if m2_total > M2_SAMPLE_MAX_TOTAL_BYTES:
         found.append(f"M2 sample outputs total {m2_total} bytes > cap {M2_SAMPLE_MAX_TOTAL_BYTES}")
@@ -561,13 +626,31 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
         # Compare the exact first path component, not a string prefix
         # (e.g. "database_backup/x.csv" is NOT inside "data").
         if path.suffix.lower() in DATA_EXTENSIONS and rel.parts[0] not in DATA_AREAS:
-            if not (post_ok and rel.parts[0] in POST_COLLECTION_EXTRA_ROOTS
-                    and path.suffix.lower() not in MODEL_ARTIFACT_SUFFIXES):
+            suffix = path.suffix.lower()
+            small = path.stat().st_size <= REPORT_FILE_MAX_BYTES
+            if post_ok and rel.parts[0] in POST_COLLECTION_EXTRA_ROOTS and suffix not in MODEL_ARTIFACT_SUFFIXES:
+                pass
+            elif train_ok and rel.parts[0] == DEMO_BUNDLE_ROOT and git_ignored(root, rel.as_posix()) and (
+                    suffix not in MODEL_ARTIFACT_SUFFIXES or rel.as_posix() == f"{DEMO_BUNDLE_ROOT}/model.joblib"
+                    and same_bytes_hash(path, root / MODEL_PACKAGE_DIR / "model.joblib")):
+                pass                                        # Level 6 demo copy (git-ignored), model identical
+            elif train_ok and rel.parts[0] == "reports" and suffix in REPORT_TABLE_SUFFIXES and small:
+                pass                                        # generated report tables (e.g. level3_metrics.csv)
+            else:
                 found.append(rel.as_posix())
         if path.suffix.lower() in EXECUTABLE_SUFFIXES:
             found.append(rel.as_posix())
     found += [rel for rel, _why in generated_bundle_problems(root)]
+    if train_ok:
+        found += model_package_problems(root)
     return sorted(set(found))
+
+
+def same_bytes_hash(a: Path, b: Path) -> bool:
+    try:
+        return hashlib.sha256(a.read_bytes()).hexdigest() == hashlib.sha256(b.read_bytes()).hexdigest()
+    except OSError:
+        return False
 
 
 def compile_sources(root: Path) -> list[str]:

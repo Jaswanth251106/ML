@@ -247,13 +247,9 @@ class GateTests(GateCase):
         ok.write_text(json.dumps({"schema": gate.REGISTER_SCHEMA, "records": [self.rec]}), encoding="utf-8")
         self.assertEqual(gate.load_register(ok), ([self.rec], []))
         real = gate.register_path_is_absent_or_inactive()
-        if real["active"]:
-            # 2026-12-03: the user activated M3-A-0001 (Phase A), M3-B-0001 (Phase B), M3-C-0001 (Phase C) and the
-            # Coimbatore diagnostics M3-C-DIAG-0001/0002 and the May pilot M3-C-MAY-PILOT-0001; the ACTIVE records
-            # must be exactly those, each equal to its reviewed draft
-            from level1_groundwater.tests.test_w_m3_integration import assert_recorded_phase_a_authorization
-            self.assertEqual(real["active"], 36, "unexpected number of ACTIVE M3 authorizations in the real register")
-            assert_recorded_phase_a_authorization(self)
+        # ADR-0018 (Level 1 remediation, 2026-12-10): every M3 authorization is CLOSED; new collection needs a new
+        # authorization record. (Replaces the earlier "== 36 ACTIVE" block, which could no longer run: F3-2.)
+        self.assertEqual(real["active"], 0, "an ACTIVE M3 authorization exists although collection is closed")
 
     def test_the_phase_a_draft_record_is_not_active_and_is_refused(self):
         draft_path = PROJECT_ROOT / "docs/architecture/m3_planning/M3_phase_A_authorization_draft.json"

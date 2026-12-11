@@ -228,9 +228,14 @@ def run(full: bool = False) -> Results:
     # milestones after the current one must not have started (ADR-0003); M1 checks stay as before
     current = v0.milestone_index(pcfg.get("current_milestone"))
     later = [m for m, s in status.items() if int(m[1:]) > max(current, 1) and s != "NOT STARTED"]
-    r.add(ok and not later and pcfg.get("collection_status") == "NOT STARTED" and pcfg.get("training_status") == "NOT STARTED",
-          "milestone register consistent (M1 status, nothing after the current milestone started, no collection/training)",
-          f"M1={status.get('M1')} current={pcfg.get('current_milestone')} later_started={later}")
+    # ADR-0018: collection_status must match the collection milestones (it was NOT STARTED only until M3 began)
+    want_collection = v0.expected_collection_status(pcfg["milestones"])
+    r.add(ok and not later and pcfg.get("collection_status") == want_collection
+          and pcfg.get("training_status") == "NOT STARTED",
+          "milestone register consistent (M1 status, nothing after the current milestone started, "
+          "collection_status matches M3-M5, no training)",
+          f"M1={status.get('M1')} current={pcfg.get('current_milestone')} later_started={later} "
+          f"collection_status={pcfg.get('collection_status')} (expected {want_collection})")
     return r
 
 

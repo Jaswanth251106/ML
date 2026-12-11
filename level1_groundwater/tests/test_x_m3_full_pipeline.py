@@ -593,13 +593,29 @@ class RecoveryTests(XCase):
         self.assertEqual(set(recov.ACTIONS), {recov.RECOLLECT, recov.KEEP})
 
     def test_revisit_plan_produces_a_valid_round_scope_or_nothing_due(self):
+        # The storage scan runs under env.project_root; it is the isolated workspace here (as the checkpoint and
+        # rounds file are), so the real project's revisit storage cannot leak into this fixture (ADR-0018).
         self.phase_d_done()
-        code, out = self.run_cli("revisit-plan", "--rounds-file", str(self.ws.dir / "rounds.json"))
+        code, out = self.run_cli("revisit-plan", "--rounds-file", str(self.ws.dir / "rounds.json"),
+                                 project_root=self.ws.dir)
         self.assertEqual(code, mc.EXIT_OK, out)
         self.assertIn(out["decision"], ("NEW_ROUND", "NOTHING_DUE"))
         if out["decision"] == "NEW_ROUND":
             s = dat.normalise_spec(out["scope_spec"], self.clock.utcnow())
             self.assertEqual(s["revisit_round"], "R01")
+
+    def test_revisit_plan_refuses_orphaned_round_storage(self):
+        # The real project holds R01/R02 storage from the collection week without a round record
+        # (data/audit/m3/revisit/rounds.json); a new round must never reuse it. Pinned here with a fixture root.
+        self.phase_d_done()
+        (self.ws.dir / "data/checkpoints").mkdir(parents=True, exist_ok=True)
+        (self.ws.dir / "data/checkpoints/groundwater_revisit_R01.sqlite").write_bytes(b"")
+        code, out = self.run_cli("revisit-plan", "--rounds-file", str(self.ws.dir / "rounds.json"),
+                                 project_root=self.ws.dir)
+        self.assertEqual(code, mc.EXIT_OK, out)
+        self.assertEqual(out["decision"], "REFUSED")
+        self.assertIn("without a round record", out["reasons"][0])
+        self.assertEqual(out["network_requests_sent"], 0)
 
 
 # ============================================================================= scope stability across a split

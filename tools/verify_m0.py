@@ -104,7 +104,19 @@ DATA_EXTENSIONS = {".sqlite", ".sqlite3", ".db", ".parquet", ".feather", ".jsonl
                    ".nc", ".h5", ".hdf5", ".joblib", ".pkl", ".pickle", ".pt", ".pth", ".onnx"}
 # .python313 is the workspace-local base interpreter for .venv (git-ignored, not project code).
 LOCAL_PYTHON = ".python313"
-SKIP_DIRS = {".venv", ".git", "__pycache__", LOCAL_PYTHON}
+# .venv_geo is the isolated geometry environment (shapely/pyproj; git-ignored third-party packages, like .venv).
+GEO_VENV = ".venv_geo"
+SKIP_DIRS = {".venv", GEO_VENV, ".git", "__pycache__", LOCAL_PYTHON}
+# ADR-0018 (Level 1 remediation): once collection has started (collection_status not NOT STARTED and M3 started),
+# collected data may live anywhere under the git-ignored data/ and logs/ trees and in the git-ignored top-level
+# data_backup/ (validated checkpoint backups) and Manual/ (manual portal downloads). check_gitignore proves these
+# areas are ignored. Model artifacts stay forbidden everywhere while training has not started; models/ may hold
+# only small plan files; data files in any other folder and executables anywhere are still reported.
+POST_COLLECTION_TREES = ("data", "logs")
+POST_COLLECTION_EXTRA_ROOTS = ("data_backup", "Manual")
+MODEL_ARTIFACT_SUFFIXES = {".joblib", ".pkl", ".pickle", ".pt", ".pth", ".onnx", ".ckpt", ".safetensors"}
+MODEL_PLAN_SUFFIXES = {".json", ".md", ".csv", ".txt"}
+COLLECTION_MILESTONES = ("M3", "M4", "M5")
 M0_VERIFICATION_REPORT = "docs/milestone_reports/M0_verification_report.md"
 # After M0 (decision recorded in docs/decisions/ADR-0003-milestone-aware-foundation-checks.md):
 # a milestone that has started may write small audit reports under data/audit/m<N>/, and
@@ -265,8 +277,10 @@ def _validate_config_fields(cfg: dict, root: Path) -> list[str]:
         errors.append("temporal_scope.collection_start_date must be an ISO date")
     if not isinstance(temporal, dict) or temporal.get("collection_end_date") != "LATEST_AVAILABLE":
         errors.append("collection_end_date must be LATEST_AVAILABLE (no assumed common end date)")
-    if cfg["collection_status"] != "NOT STARTED":
-        errors.append(f"collection_status must be NOT STARTED during M0 (found {cfg['collection_status']!r})")
+    expected_collection = expected_collection_status(cfg["milestones"])
+    if cfg["collection_status"] != expected_collection:
+        errors.append(f"collection_status must be {expected_collection!r}, derived from the collection milestones "
+                      f"{list(COLLECTION_MILESTONES)} (found {cfg['collection_status']!r}; ADR-0018)")
     if cfg["training_status"] != "NOT STARTED":
         errors.append(f"training_status must be NOT STARTED during M0 (found {cfg['training_status']!r})")
     if milestone_index(cfg["current_milestone"]) < 0:
@@ -295,10 +309,15 @@ def _validate_config_fields(cfg: dict, root: Path) -> list[str]:
     ids = [s.get("id") for s in stages]
     if sorted(map(str, ids)) != sorted(EXPECTED_STAGES) or len(ids) != len(set(ids)):
         errors.append(f"collection_stages must be exactly {sorted(EXPECTED_STAGES)} (found {ids})")
+    milestone_status = ({m.get("id"): m.get("status") for m in cfg["milestones"] if isinstance(m, dict)}
+                        if isinstance(cfg["milestones"], list) else {})
     for stage in stages:
         sid = stage.get("id")
-        if stage.get("status") != "NOT STARTED":
-            errors.append(f"collection stage {sid}: must be NOT STARTED during M0")
+        # ADR-0018: a stage's status is its milestone's status (NOT STARTED at M0, when nothing has started)
+        want = milestone_status.get(stage.get("milestone"), "NOT STARTED")
+        if stage.get("status") != want:
+            errors.append(f"collection stage {sid}: status must equal its milestone's status {want!r} "
+                          f"(found {stage.get('status')!r})")
         errors.extend(f"collection stage {sid}: {e}"
                       for e in check_config_path(root, stage.get("data_dir")))
         if sid in EXPECTED_STAGES:
@@ -408,6 +427,32 @@ def m3_collection_allowed(root: Path) -> bool:
     return current >= 3 and status.get("M3") not in (None, "NOT STARTED")
 
 
+def expected_collection_status(milestones) -> str:
+    """ADR-0018: NOT STARTED until M3 has started; COMPLETED only when M3, M4 and M5 are all COMPLETED;
+    otherwise IN PROGRESS. Malformed milestones give NOT STARTED (they are reported by validate_milestones)."""
+    try:
+        st = {m["id"]: m.get("status") for m in milestones}
+    except (TypeError, KeyError, AttributeError):
+        return "NOT STARTED"
+    if st.get("M3") in (None, "NOT STARTED"):
+        return "NOT STARTED"
+    if all(st.get(m) == "COMPLETED" for m in COLLECTION_MILESTONES):
+        return "COMPLETED"
+    return "IN PROGRESS"
+
+
+def post_collection_allowed(root: Path) -> bool:
+    """True once collection is recorded as started (ADR-0018): config/project.json readable, M3 started and
+    collection_status consistent with the collection milestones and not NOT STARTED. Strict otherwise."""
+    try:
+        cfg = json.loads((root / "config" / "project.json").read_text(encoding="utf-8"))
+        status = cfg.get("collection_status")
+        expected = expected_collection_status(cfg["milestones"])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return False
+    return m3_collection_allowed(root) and status == expected and status != "NOT STARTED"
+
+
 def is_m3_collection_path(rel: str) -> bool:
     """An M3 collection output location (see M3_COLLECTION_DIRS); transient SQLite files never are."""
     suffix = Path(rel).suffix.lower()
@@ -458,7 +503,8 @@ def generated_bundle_problems(root: Path) -> list[tuple[str, str]]:
 
 
 def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] | None = None,
-                               sample_allowed: bool | None = None, m3_allowed: bool | None = None) -> list[str]:
+                               sample_allowed: bool | None = None, m3_allowed: bool | None = None,
+                               post_collection: bool | None = None) -> list[str]:
     """Files that look like collected data, checkpoints or model artifacts, or do not belong at all.
 
     Placeholders and data/audit/*.schema.json are always allowed. After M0, small report files
@@ -466,11 +512,14 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
     are allowed (see allowed_report_areas). M2 sample outputs are allowed once M2 has started and M3
     collection outputs once M3 has started (exact locations only). Anything else under data/, models/
     or logs/ is reported, as are data files elsewhere, executables anywhere, and unexpected content in
-    generated planning bundles.
+    generated planning bundles. After collection has started (ADR-0018, post_collection_allowed) the git-ignored
+    data/ and logs/ trees, data_backup/ and Manual/ may hold collected data; model artifacts, data files in other
+    folders and executables are still reported.
     """
     audit_dirs, logs_ok = allowed_report_areas(root) if report_areas is None else report_areas
     m2_ok = m2_sample_allowed(root) if sample_allowed is None else sample_allowed
     m3_ok = m3_collection_allowed(root) if m3_allowed is None else m3_allowed
+    post_ok = post_collection_allowed(root) if post_collection is None else post_collection
     m2_total = 0
     found = []
     for area in DATA_AREAS:
@@ -498,6 +547,12 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
                 continue
             if m3_ok and is_m3_collection_path(rel):
                 continue
+            suffix = path.suffix.lower()
+            if post_ok and parts[0] in POST_COLLECTION_TREES and suffix not in MODEL_ARTIFACT_SUFFIXES \
+                    and suffix not in EXECUTABLE_SUFFIXES:
+                continue
+            if post_ok and parts[0] == "models" and suffix in MODEL_PLAN_SUFFIXES and small:
+                continue
             found.append(rel)
     if m2_total > M2_SAMPLE_MAX_TOTAL_BYTES:
         found.append(f"M2 sample outputs total {m2_total} bytes > cap {M2_SAMPLE_MAX_TOTAL_BYTES}")
@@ -506,7 +561,9 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
         # Compare the exact first path component, not a string prefix
         # (e.g. "database_backup/x.csv" is NOT inside "data").
         if path.suffix.lower() in DATA_EXTENSIONS and rel.parts[0] not in DATA_AREAS:
-            found.append(rel.as_posix())
+            if not (post_ok and rel.parts[0] in POST_COLLECTION_EXTRA_ROOTS
+                    and path.suffix.lower() not in MODEL_ARTIFACT_SUFFIXES):
+                found.append(rel.as_posix())
         if path.suffix.lower() in EXECUTABLE_SUFFIXES:
             found.append(rel.as_posix())
     found += [rel for rel, _why in generated_bundle_problems(root)]
@@ -534,6 +591,10 @@ GIT_MUST_IGNORE = (
     "logs/run.log", "logs/requests.jsonl", ".env", ".env.local", "credentials.json",
     ".python313/python.exe", ".python313/Lib/os.py", "data/checkpoints/collection.sqlite-shm",
     "secrets.json", "config/key.pem", "tmp/scratch.txt", "level1_groundwater/out.sqlite",
+    # ADR-0018: the post-collection data areas must stay out of Git
+    "data_backup/20261210T213657+0530/checkpoints/rainfall.sqlite", "data_backup/x/backup_manifest.json",
+    "Manual/gw/export.csv", ".venv_geo/Lib/site-packages/x.py", "data/interim/x.csv", "data/coverage/x.csv",
+    "data/checkpoints/rainfall.sqlite-wal", "logs/level1/run.json",
 )
 GIT_MUST_TRACK = (
     "README.md", "AGENTS.md", "CLAUDE.md", "MILESTONES.md", "DATA_POLICY.md",
@@ -544,6 +605,35 @@ GIT_MUST_TRACK = (
     "data/checkpoints/.gitkeep", "data/audit/coverage.schema.json", "data/README.md",
     "models/.gitkeep", "logs/.gitkeep", ".env.example",
 )
+
+
+ALLOWED_REMOTE = "origin"
+
+
+def remote_problems(remote_v: str) -> list[str]:
+    """ADR-0018 (replaces the M0 "no git remotes" rule): at most one remote, named origin, over https, with no
+    credentials embedded in its URL and the same URL for fetch and push. ``remote_v`` is `git remote -v` output."""
+    urls: dict[str, set[str]] = {}
+    problems = []
+    for line in remote_v.splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        if len(parts) != 3 or parts[2] not in ("(fetch)", "(push)"):
+            problems.append(f"unparseable remote line: {line!r}")
+            continue
+        urls.setdefault(parts[0], set()).add(parts[1])
+    for name, us in sorted(urls.items()):
+        if name != ALLOWED_REMOTE:
+            problems.append(f"remote {name!r} is not the recorded remote {ALLOWED_REMOTE!r}")
+        if len(us) != 1:
+            problems.append(f"remote {name!r} has different fetch and push URLs")
+        for u in us:
+            if not u.startswith("https://"):
+                problems.append(f"remote {name!r} does not use https")
+            elif "@" in u.split("://", 1)[1].split("/", 1)[0]:
+                problems.append(f"remote {name!r} URL embeds credentials")
+    return problems
 
 
 def git_ignored(root: Path, rel: str) -> bool:
@@ -721,9 +811,11 @@ def run_checks(root: Path = ROOT) -> Results:
 
     # 8. No collected data / artifacts
     unexpected = find_unexpected_data_files(root)
-    r.expect(not unexpected, "no collected data, checkpoints or model artifacts",
-             "data/, models/, logs/ hold placeholders (plus started milestones' audit reports and run logs) only",
-             f"unexpected files: {unexpected}")
+    shown = unexpected[:50] + ([f"... and {len(unexpected) - 50} more"] if len(unexpected) > 50 else [])
+    r.expect(not unexpected, "collected data only in allowed git-ignored areas; no model artifacts",
+             "placeholders, started milestones' outputs and (after collection starts, ADR-0018) the git-ignored "
+             "data/, logs/, data_backup/ and Manual/ areas only",
+             f"unexpected files ({len(unexpected)}): {shown}")
 
     # 9. Source compile check
     errors = compile_sources(root)
@@ -739,9 +831,11 @@ def run_checks(root: Path = ROOT) -> Results:
                              capture_output=True, text=True)
         r.expect(top.returncode == 0 and same_path(Path(top.stdout.strip()), root), "git repository",
                  "repository root is the project root", f"unexpected toplevel: {top.stdout.strip()}")
-        remotes = subprocess.run(["git", "-C", str(root), "remote"], capture_output=True, text=True)
-        r.expect(remotes.returncode == 0 and not remotes.stdout.strip(), "no git remotes",
-                 "none configured", f"remotes present: {remotes.stdout.split()}")
+        remotes = subprocess.run(["git", "-C", str(root), "remote", "-v"], capture_output=True, text=True)
+        problems = remote_problems(remotes.stdout) if remotes.returncode == 0 else [remotes.stderr.strip()]
+        names = sorted({ln.split()[0] for ln in remotes.stdout.splitlines() if ln.split()})
+        r.expect(not problems, "git remotes: only the recorded https origin (ADR-0018)",
+                 f"remotes: {names or 'none'}", "; ".join(problems))
         try:
             errors = check_gitignore(root)
             r.expect(not errors, ".gitignore protects data/secrets and keeps source",

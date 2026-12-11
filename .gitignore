@@ -118,3 +118,7 @@ desktop.ini
 !/models/model3_h12_v1/model.joblib
 !/models/model3_h12_v1/metadata.json
 !/models/model3_h12_v1/MODEL_CARD.md
+
+# Level 6 Colab demo (operator brief 2026-12-11): commit the zip (< 50 MB); the unpacked folder duplicates it.
+/demo_bundle/
+!/demo_bundle.zip

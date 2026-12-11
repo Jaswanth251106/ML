@@ -41,11 +41,11 @@ This holds on average in every dataset, in macro-F1 and in balanced accuracy.
   - Only logistic regression finds any Critical rows: 3 of 14 (GWL_ONLY), 2 of 10 (PRIMARY) and 4 of 19 (MANUAL_GE2). It issues 144, 35 and 60 Critical predictions to do so (precision about 0.02–0.09).
   - Random forest and gradient boosting find 0 Critical rows in GWL_ONLY and PRIMARY, and 1 of 19 each in MANUAL_GE2.
   - Every training fold has fewer than 30 Critical rows (`gates.class_representation`: BLOCKED), and each test fold has 0–8. **The Critical recall above is not a reliable estimate.**
-- **Semi-Critical.** It is almost never recovered: 0–2 rows per dataset by any model, except logistic regression on GWL_ONLY (24 of 59). That came at the cost of 123 Safe rows predicted Semi-Critical.
+- **Semi-Critical** (corrected 2026-12-11 after the Level 3 verification, E13-1). It is recovered only on GWL_ONLY: logistic regression 24/59 (at the cost of 123 Safe rows predicted Semi-Critical), random forest 20/59, gradient boosting 7/59. On PRIMARY it is 2/12, 1/12 and 0/12; on MANUAL_GE2 1/20, 1/20 and 0/20.
 - **Over-Exploited.** State-majority reaches recall 1.000 on PRIMARY and MANUAL_GE2 and 0.748 on GWL_ONLY. The models reach 0.346–0.843, so they miss Over-Exploited blocks that the state rule catches.
 - **By state** (macro-F1 against state-majority, within the state's rows):
   - **Madhya Pradesh:** the only consistent gain is on GWL_ONLY. Gradient boosting gains +0.0830 (5/5 folds) and random forest +0.0878 (3/5). On PRIMARY and MANUAL_GE2 every model loses, by −0.077 to −0.293.
-  - **Rajasthan:** every method scores about 0.20–0.33 macro-F1. The largest gains are +0.0172 (logistic regression, GWL_ONLY, 2/5) and +0.0103 (gradient boosting, MANUAL_GE2, 1/5); both are within fold noise. Within Rajasthan, the features do not separate Semi-Critical, Critical and Over-Exploited.
+  - **Rajasthan:** the models and state-majority score about 0.20–0.33 macro-F1 (corrected, E13-2: majority and persistence score 0.011 there on GWL_ONLY). The largest gains are +0.0172 (logistic regression, GWL_ONLY, 2/5) and +0.0103 (gradient boosting, MANUAL_GE2, 1/5); both are within fold noise. Within Rajasthan, the features do not separate Semi-Critical, Critical and Over-Exploited.
   - **Odisha:** almost every Odisha test row is Safe. State-majority is therefore perfect or near-perfect there, and the models can only lose or tie.
 
 ### 5. What this does and does not show

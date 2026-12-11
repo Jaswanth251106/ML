@@ -20,7 +20,8 @@ from model3_classification.src import h12_level3 as L3
 HAS_SKLEARN = importlib.util.find_spec("sklearn") is not None
 FEATS = ["gwl_manual_n_stations", "gwl_manual_pre_monsoon_depth_m", "rf_mean_daily_mm"]
 HEADER = ["candidate_id", "state", "target_year", "block_lgd", "district_lgd_code", "official_category",
-          "baseline_persistence_prior_category", "baseline_persistence_prior_year", *FEATS]
+          "baseline_persistence_prior_category", "baseline_persistence_prior_year",
+          "fit_eligible_when_heldout_2025", *FEATS]
 
 
 def synth_rows(n_per_district=4, districts=12, sealed=6):
@@ -32,11 +33,12 @@ def synth_rows(n_per_district=4, districts=12, sealed=6):
             cat = classes[(d + k) % 4]
             depth = {"Safe": 5, "Semi-Critical": 9, "Critical": 13, "Over-Exploited": 20}[cat] + (k % 3) * 0.5
             rows.append([f"B{i}|{2022 + k % 3}|r", st, str(2022 + k % 3), f"B{i}", f"D{d}", cat, "", "",
+                         str(k % 3 < 2),
                          str(1 + k % 2), "" if k == 3 else f"{depth:.2f}", f"{2 + d % 3:.2f}"])
             i += 1
     for s in range(sealed):                    # sealed rows: poisoned label and non-numeric features
         rows.append([f"S{s}|2025|r", "Rajasthan", "2025", f"S{s}", "DSEALED", "POISON", "Safe", "2023",
-                     "x", "x", "x"])
+                     "False", "x", "x", "x"])
     return rows
 
 
@@ -124,7 +126,7 @@ class SealedTestTests(unittest.TestCase):
             L3.evaluate_dataset(rows + [leak], FEATS, with_models=False)
 
     def test_unexpected_year_refused(self):
-        b = Build(synth_rows() + [["X|2021|r", "Odisha", "2021", "X", "D1", "Safe", "", "", "1", "1", "1"]])
+        b = Build(synth_rows() + [["X|2021|r", "Odisha", "2021", "X", "D1", "Safe", "", "", "False", "1", "1", "1"]])
         try:
             with self.assertRaises(ValueError):
                 b.load()

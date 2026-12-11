@@ -1,8 +1,9 @@
 # ADR-0019 — Prior published category, explicit state, and v2 covariates (H12 feature contract v2)
 
-- **Status:** PROPOSED (Level 7A, 2026-12-11). Not in force until the operator approves it. Nothing has been built from it.
+- **Status:** APPROVED by the operator (2026-12-11, Level 7A decisions), with the condition below. Not yet implemented in model code.
+- **Approval condition:** a prior category may be used only when its availability date is backed by a public release or an official citation, recorded in `data/audit/level7/label_availability_review.csv` with the source URL (`config/label_availability_approved.json`). An UNKNOWN date stays MISSING.
 - **Amends:** ADR-0017 §1 decision 7 (forbidden predictors) for the H12 pilot only. Every other part of ADR-0017 stays in force.
-- **Depends on:** the operator's decision on label-availability dates in `data/audit/level7/label_availability_review.csv`, produced by `tools/level7a_label_availability_review.py`. That decision is still open.
+- **Depends on:** the operator-approved dates in `config/label_availability_approved.json`, shown with their evidence in `data/audit/level7/label_availability_review.csv` (`tools/level7a_label_availability_review.py`).
 - **Relates to:** ADR-0017, ADR-0018, `docs/handoffs/LEVEL4_IMPROVE_VALIDATE.md` (persistence beats every model), `docs/handoffs/LEVEL7A_CLEANUP_AND_RULES.md`.
 
 ## Context
@@ -95,11 +96,19 @@ Leakage means a feature carries information that would not be available at predi
 - **Success bar.** A v2 model is useful only if it beats persistence on the agreed held-out evaluation, including Critical and Over-Exploited recall. Matching persistence means the environmental inputs add nothing.
 - **Gate code must change.** The forbidden-column gate needs an explicit one-name allowlist and tests, done under the implementation milestone that the operator authorizes after approving this ADR.
 
-## Approval checklist (operator)
+## Operator decisions (2026-12-11)
 
-- [ ] D1 `prior_published_category` allowed (one input, MISSING level, certified identity only).
-- [ ] D2 explicit state feature allowed.
-- [ ] D3 publication-gated covariates allowed (each new source still needs its own collection authorization).
-- [ ] Availability dates for 2017 and 2020 chosen: posting date, cover imprint, or leave UNKNOWN.
-- [ ] Decide whether the 2022 date (2023-06-07) stays, or moves to the imprint (2022-10-31).
-- [ ] Held-out design for any v2 claim agreed (2025 is no longer untouched).
+1. **D1–D4 approved**, with the evidence condition above.
+2. **Availability dates** (`config/label_availability_approved.json`):
+
+   | Label year | Approved date | Evidence |
+   |---|---|---|
+   | 2017 | UNKNOWN, so priors from 2017 stay MISSING | Candidate: PIB PRID 1705797, reportedly posted 2021-03-18, citing the 2017 results. Not readable by the implementation session, so not yet confirmed |
+   | 2020 | 2022-01-31 | Economic Survey 2021-22 (released 31 Jan 2022), p. 236, cites the National Compilation 2020 |
+   | 2022 | 2022-11-09 (replaces 2023-06-07; the June 2023 catalogue dates are a bulk re-posting) | PIB PRID 1874808, release of the 2022 report |
+   | 2023–2025 | Step 2 v2 verified posting dates | CGWB catalogue |
+
+3. **Prior-only rows:** the official 2017 and 2020 block labels for MP, Odisha and Rajasthan enter the pipeline as PRIOR-ONLY rows, never targets, mapped to the certified 2017 block polygons by the existing exact rules (`tools/level7a_prior_category_coverage.py`).
+4. **Evaluation:** v2 model selection uses a rolling-origin backtest on target years 2023 and 2024. 2025 may be reported only as "previously seen once". The next untouched test is the next official assessment.
+
+The open-question table under "Consequences and risks" was written before these decisions. The decisions above supersede it.

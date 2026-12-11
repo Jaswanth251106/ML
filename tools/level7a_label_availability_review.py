@@ -11,7 +11,9 @@ Inputs (read only):
   data/audit/labels_nationwide/official_document_inventory.csv          (CGWB catalogue posting dates)
   data/raw/official_groundwater_assessments/**.pdf                      (cover imprints, via pdftotext)
 
-Output: data/audit/level7/label_availability_review.csv (+ .json summary).
+Output: data/audit/level7/label_availability_review.csv (+ .json summary). The approved_* columns carry the
+operator's Level 7A decisions from config/label_availability_approved.json (dates, source URL, what this session
+could check). Step 2 v2 files are never edited.
 No network access. Run: .venv\\Scripts\\python.exe tools\\level7a_label_availability_review.py
 """
 from __future__ import annotations
@@ -36,6 +38,7 @@ INVENTORY = ROOT / "data/audit/labels_nationwide/official_document_inventory.csv
 OUT_DIR = ROOT / "data/audit/level7"
 OUT_CSV = OUT_DIR / "label_availability_review.csv"
 OUT_JSON = OUT_DIR / "label_availability_review.json"
+APPROVED = ROOT / "config/label_availability_approved.json"
 
 YEARS = ("2017", "2020", "2022", "2023", "2024", "2025")
 STATES = ("Kerala", "Madhya Pradesh", "Odisha", "Rajasthan", "Tamil Nadu")
@@ -207,6 +210,19 @@ def main() -> int:
                                    "2023, which suggests a bulk re-posting (inference); no local document states the "
                                    "first-publication date. Operator must choose.")})
 
+    approved = json.loads(APPROVED.read_text(encoding="utf-8"))["assessment_years"]
+    for r in rows:
+        a = approved[r["assessment_year"]]
+        date = a["availability_date"]
+        r["approved_availability_date"] = ("keep Step 2 v2 earliest_verified_availability" if date == "STEP2_V2"
+                                           else date or "UNKNOWN (prior stays MISSING)")
+        r["approved_status"] = a["status"]
+        r["approved_source"] = a.get("source", a.get("note", ""))
+        r["approved_source_url"] = a.get("source_url", "")
+        r["approved_session_check"] = a.get("session_check", "")
+        r["approved_supporting"] = "; ".join(f"{k}: {v}" for k, v in (a.get("supporting") or a.get("candidate") or {}).items())
+        r["approved_replaces"] = a.get("replaces", "")
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with OUT_CSV.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
@@ -219,7 +235,7 @@ def main() -> int:
                "documents_without_imprint_on_pages_1_8": list(NO_IMPRINT_FOUND),
                "inputs_sha256": {str(p.relative_to(ROOT)).replace("\\", "/"):
                                  hashlib.sha256(p.read_bytes()).hexdigest()
-                                 for p in (STEP2, PRIMARY, HISTORICAL, INVENTORY)},
+                                 for p in (STEP2, PRIMARY, HISTORICAL, INVENTORY, APPROVED)},
                "output_sha256": hashlib.sha256(OUT_CSV.read_bytes()).hexdigest(),
                "dates_changed": 0}
     OUT_JSON.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

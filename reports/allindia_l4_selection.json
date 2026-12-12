@@ -1,0 +1,99 @@
+{
+ "generated_utc": "2026-12-12T10:47:30Z",
+ "code_sha256": "d7efde21dec9e732e3d580e2bf6d669828bac8ec6de9e2b333de11240ea7cb7e",
+ "rule_sha256": "da1303c809a7e8de38b6a50a8882b6f702a09541998d495a3e7ced2550bee46e",
+ "tiers": {
+  "A": {
+   "ranking": [
+    "rf|none",
+    "hgb|none",
+    "rf|oversample",
+    "hgb|balanced",
+    "hgb|oversample",
+    "rf|balanced"
+   ],
+   "best_candidate": "rf|none",
+   "selected": "rf|none",
+   "beats_persistence_and_soe_trend": true,
+   "candidates": {
+    "rf|balanced": {
+     "macro_f1": 0.6473655567318306,
+     "change_pr_auc": 0.22431774910892419
+    },
+    "rf|none": {
+     "macro_f1": 0.7127769369124755,
+     "change_pr_auc": 0.37612556173008993
+    },
+    "rf|oversample": {
+     "macro_f1": 0.6621803403218209,
+     "change_pr_auc": 0.27748223445445
+    },
+    "hgb|balanced": {
+     "macro_f1": 0.6555963455784952,
+     "change_pr_auc": 0.3039734464028371
+    },
+    "hgb|none": {
+     "macro_f1": 0.703041153008446,
+     "change_pr_auc": 0.3100866296611566
+    },
+    "hgb|oversample": {
+     "macro_f1": 0.6535719386612108,
+     "change_pr_auc": 0.3111857663911668
+    }
+   },
+   "baselines_macro_f1": {
+    "majority": 0.2103133360202846,
+    "state_majority": 0.3859119734044881,
+    "persistence": 0.6845342201983667,
+    "soe_trend_rule": 0.6845342201983667
+   },
+   "table_sha256": "06aa94e275ae0aebde42bb3602441417774f14596bd4cfaf9140f15a7cc209ff"
+  },
+  "B": {
+   "ranking": [
+    "rf|none",
+    "hgb|balanced",
+    "hgb|none",
+    "hgb|oversample",
+    "rf|oversample",
+    "rf|balanced"
+   ],
+   "best_candidate": "rf|none",
+   "selected": "persistence",
+   "beats_persistence_and_soe_trend": false,
+   "candidates": {
+    "rf|balanced": {
+     "macro_f1": 0.887778344382118,
+     "change_pr_auc": NaN
+    },
+    "rf|none": {
+     "macro_f1": 0.899099099099099,
+     "change_pr_auc": NaN
+    },
+    "rf|oversample": {
+     "macro_f1": 0.8972809172809173,
+     "change_pr_auc": NaN
+    },
+    "hgb|balanced": {
+     "macro_f1": 0.899099099099099,
+     "change_pr_auc": NaN
+    },
+    "hgb|none": {
+     "macro_f1": 0.899099099099099,
+     "change_pr_auc": NaN
+    },
+    "hgb|oversample": {
+     "macro_f1": 0.899099099099099,
+     "change_pr_auc": NaN
+    }
+   },
+   "baselines_macro_f1": {
+    "majority": 0.899099099099099,
+    "state_majority": 0.899099099099099,
+    "persistence": 0.899099099099099,
+    "soe_trend_rule": 0.899099099099099
+   },
+   "table_sha256": "e18aefd20261a5afdaaa98ed085f27761de51311c59c1ec73052149c17094024"
+  }
+ }
+}

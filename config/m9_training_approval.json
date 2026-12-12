@@ -23,8 +23,33 @@
    "file": "data/processed/h12/step4_h12_20261210/MANUAL_GE2/h12_feature_table_manual_ge2_variant.csv.gz",
    "sha256": "2209fc56d2640abda857ed96d9819515c9d8a0e58ea0138f0c7750f71163af7b",
    "rows": 367
+  },
+  "TIER_A": {
+   "file": "data/processed/allindia/level2_20261212/TIER_A.csv.gz",
+   "sha256": "06aa94e275ae0aebde42bb3602441417774f14596bd4cfaf9140f15a7cc209ff",
+   "rows": 9098
+  },
+  "TIER_B": {
+   "file": "data/processed/allindia/level2_20261212/TIER_B.csv.gz",
+   "sha256": "e18aefd20261a5afdaaa98ed085f27761de51311c59c1ec73052149c17094024",
+   "rows": 830
+  },
+  "TRANSITIONS": {
+   "file": "data/processed/allindia/level2_20261212/TRANSITIONS.csv.gz",
+   "sha256": "e0df239839be4cf2fdeb078146857f8492c6937dfd0e646b07ec1384af223606",
+   "rows": 24894
   }
  },
  "build_manifest_sha256": "b40664699a044dffa3cbae81c6a73229916b4868443185e9baf7f60f116d1a45",
- "recorded_by": "Level 3 implementation session (Claude Code), entering the operator's explicit written instruction; the session made no decision of its own."
+ "recorded_by": "Level 3 implementation session (Claude Code), entering the operator's explicit written instruction; the session made no decision of its own.",
+ "allindia_level3": {
+  "approved_by": "Jaswanth (operator)",
+  "date": "2026-12-12",
+  "scope": "ALL-INDIA Level 3 'Baselines and first models': majority, state-majority, persistence, SOE_TREND_RULE; HGB/RF direct 4-class, HGB SoE regressor cut at 70/90/100, change model; TIER_A and TIER_B separately, 2022-2024 rows, 5-fold district-grouped CV and leave-one-state-out; change model also on TRANSITIONS.",
+  "sealed": "Rows flagged SEALED (2025, all states except MP/OD/RJ) are never read; MP/OD/RJ 2025 rows are also excluded from development (operator brief, item 1).",
+  "level2_manifest_sha256": "517069ab98c799b094b6ff06fa24b19eeeac5af0203d67ba5f88604e48e3aef9",
+  "level2_verification": "Verified per the operator statement of 2026-12-12; no verification report file was found in the repository when Level 3 started.",
+  "environment": ".venv_ml",
+  "recorded_by": "ALL-INDIA Level 3 implementation session (Claude Code), entering the operator brief; no decision of its own."
+ }
 }

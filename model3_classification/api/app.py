@@ -1,11 +1,15 @@
-"""AquaViz Model 3 — HTTP API for the packaged H12 BLOCK packages (Level 5; default v2 since Level 7E).
+"""AquaViz Model 3 — HTTP API (Level 5; default v3 = ALL-INDIA tiered package since ALL-INDIA Level 5).
 
     .venv_ml\\Scripts\\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
 
-POST /classify  v2 body: {"geography": {...}, "target_year": T, "prior": {category, assessment_year, available_date}
+POST /classify  v3 body: {"unit": {"unit_id": "LGD_BLOCK:1234", "state": "..."}, "target_year": T,
+                "features": {environmental input: number | null} | null}. Every 200 response, for every package,
+                follows docs/contracts/aquaviz_model_response_v1.json (predict.respond). Tier A: model; Tier B:
+                persistence; Tier C: official history only. Target-year SoE / category inputs are refused (422).
+                Legacy v2 body: {"geography": {...}, "target_year": T, "prior": {category, assessment_year, available_date}
                 | null, "features": {name: number | null, ...}}  (v1 body: no "prior")
-                200: the predict.py result (v2 status OK / ABSTAIN_NO_PUBLISHED_PRIOR / ABSTAIN_OUT_OF_SCOPE;
-                v1 status OK / ABSTAIN_INSUFFICIENT_DATA / ABSTAIN_OUT_OF_SCOPE)
+                200: the contract response (v3 status OK / OFFICIAL_HISTORY_ONLY / ABSTAIN_UNKNOWN_UNIT /
+                ABSTAIN_NO_PUBLISHED_PRIOR; legacy packages keep their own status values inside the contract)
                 422: {"status": "INVALID_INPUT", "errors": [...]} for malformed JSON or invalid input
 GET  /health    200: model version, model SHA-256, feature count; 503 if the model failed to load
 
@@ -39,8 +43,8 @@ def create_app(model_dir: Path | None = None) -> FastAPI:
             app.state.load_error = f"{type(e).__name__}: {e}"
         yield
 
-    app = FastAPI(title="AquaViz Model 3 — H12 groundwater category screening", version="2",
-                  description=P.NOT_OFFICIAL_V2, lifespan=lifespan)
+    app = FastAPI(title="AquaViz Model 3 — groundwater category screening", version="3",
+                  description=P.NOT_OFFICIAL_V3, lifespan=lifespan)
 
     @app.get("/health")
     def health(request: Request):
@@ -48,7 +52,8 @@ def create_app(model_dir: Path | None = None) -> FastAPI:
         if clf is None:
             return JSONResponse({"status": "unavailable", "error": request.app.state.load_error}, status_code=503)
         return {"status": "ok", "model_version": clf.version, "model_sha256": clf.meta["model_sha256"],
-                "features": len(clf.features), "classes": clf.classes, "states": clf.meta["scope"]["states"]}
+                "features": len(clf.features), "classes": clf.classes, "states": clf.meta["scope"]["states"],
+                "contract": P.CONTRACT}
 
     @app.post("/classify")
     async def classify(request: Request):
@@ -61,7 +66,7 @@ def create_app(model_dir: Path | None = None) -> FastAPI:
             return JSONResponse({"status": "INVALID_INPUT", "errors": [f"body is not valid JSON: {e}"]},
                                 status_code=422)
         try:
-            return clf.classify(payload)
+            return P.respond(clf, payload)
         except P.InputError as e:
             return JSONResponse({"status": "INVALID_INPUT", "errors": e.errors}, status_code=422)
 

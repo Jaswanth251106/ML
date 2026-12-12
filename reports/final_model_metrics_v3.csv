@@ -1,0 +1,15 @@
+tier,group,model,n,accuracy,macro_f1,balanced_accuracy,recall_Critical,recall_Over-Exploited
+A,sealed,majority,1694,0.733,0.211,0.250,0.000,0.000
+A,sealed,state_majority,1694,0.771,0.375,0.405,0.000,0.650
+A,sealed,persistence,1694,0.919,0.798,0.809,0.590,0.936
+A,sealed,soe_trend_rule,1694,0.919,0.798,0.809,0.590,0.936
+A,sealed,selected:rf|none,1694,0.845,0.630,0.639,0.164,0.904
+A,seen_once_MP_OD_RJ,majority,546,0.701,0.206,0.250,0.000,0.000
+A,seen_once_MP_OD_RJ,state_majority,546,0.821,0.417,0.437,0.000,0.756
+A,seen_once_MP_OD_RJ,persistence,546,0.974,0.904,0.896,0.750,1.000
+A,seen_once_MP_OD_RJ,soe_trend_rule,546,0.974,0.904,0.896,0.750,1.000
+A,seen_once_MP_OD_RJ,selected:rf|none,546,0.962,0.845,0.802,0.417,0.989
+B,sealed,majority,271,0.996,0.499,0.500,n/a,n/a
+B,sealed,state_majority,271,0.996,0.499,0.500,n/a,n/a
+B,sealed,persistence,271,1.000,1.000,1.000,n/a,n/a
+B,sealed,soe_trend_rule,271,1.000,1.000,1.000,n/a,n/a

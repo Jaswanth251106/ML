@@ -1,3 +1,7 @@
+<!-- SUPERSEDED-BANNER-BEGIN (ALL-INDIA Level 5) -->
+> **SUPERSEDED (ALL-INDIA Level 5, 2026-12-12)** by `classification-allindia-v3` in `models/model3_allindia_v3/`. This v2 package is kept unchanged for audit (model.joblib and metadata.json are byte-identical); only this banner was added.
+<!-- SUPERSEDED-BANNER-END -->
+
 # Model card — AquaViz Model 3, `classification-h12-v2-persistence-changerisk`
 
 > **Not an official assessment.** Screening aid. The category returned is the last published official CGWB/GEC category (persistence); the change-risk score is an unvalidated hint. This is not an official CGWB/GEC groundwater assessment and must not be used in place of one.

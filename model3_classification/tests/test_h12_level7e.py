@@ -101,8 +101,8 @@ class V2PackageTests(unittest.TestCase):
         for g in json.loads(GOLDEN.read_text(encoding="utf-8")):
             self.assertEqual(clf().classify(g["request"]), g["response"], g["candidate_id"])
 
-    def test_default_loader_is_v2(self):
-        self.assertEqual(Path(P.MODEL_DIR), V2)
+    def test_v2_still_loads_after_v3_default(self):
+        self.assertEqual(Path(P.MODEL_DIR), P.MODEL_DIR_V3)           # ALL-INDIA Level 5: v3 is the default
         self.assertIsInstance(P.load_classifier(V2), P.ClassifierV2)
         self.assertIsInstance(P.load_classifier(V1), P.Classifier)
 
@@ -143,17 +143,17 @@ def asgi(app, calls):
 
 @unittest.skipUnless(HAS_SKLEARN and HAS_V2 and HAS_FASTAPI, "needs .venv_ml with fastapi and the v2 package")
 class V2ApiTests(unittest.TestCase):
-    def test_default_app_serves_v2(self):
+    def test_app_serves_v2_in_the_contract(self):
         from model3_classification.api.app import create_app
         late = req()
         late["prior"]["available_date"] = "2025-06-01"
-        (hs, h), (cs, c), (ls, l), (ns, n) = asgi(create_app(), [
+        (hs, h), (cs, c), (ls, l), (ns, n) = asgi(create_app(V2), [
             ("GET", "/health", b""), ("POST", "/classify", json.dumps(req()).encode()),
             ("POST", "/classify", json.dumps(late).encode()),
             ("POST", "/classify", json.dumps(req(prior=None)).encode())])
         self.assertEqual((hs, h["model_version"]), (200, "classification-h12-v2-persistence-changerisk"))
-        self.assertEqual((cs, c["status"], c["prediction"]), (200, "OK", "Over-Exploited"))
-        self.assertEqual(c, clf().classify(req()))
+        self.assertEqual((cs, c["status"], c["prediction"]["value"]), (200, "OK", "Over-Exploited"))
+        self.assertEqual(c, P.to_response(clf().classify(req()), clf()))
         self.assertEqual((ls, l["status"]), (422, "INVALID_INPUT"))
         self.assertEqual((ns, n["status"]), (200, "ABSTAIN_NO_PUBLISHED_PRIOR"))
 

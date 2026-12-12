@@ -285,7 +285,7 @@ class ApiTests(unittest.TestCase):
         (hs, h), (cs, c), (bs, b), (js, j), (as_, a) = res
         self.assertEqual((hs, h["status"], h["model_version"]), (200, "ok", "classification-h12-v1"))
         self.assertEqual((cs, c["status"]), (200, "OK"))
-        self.assertEqual(c, clf().classify(good_request()))
+        self.assertEqual(c, P.to_response(clf().classify(good_request()), clf()))   # ALL-INDIA L5: shared contract
         self.assertEqual((bs, b["status"]), (422, "INVALID_INPUT"))
         self.assertTrue(any("missing feature names" in e for e in b["errors"]))
         self.assertEqual((js, j["status"]), (422, "INVALID_INPUT"))

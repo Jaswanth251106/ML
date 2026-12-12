@@ -1,0 +1,2002 @@
+[
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1624",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.86,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1671.0,
+    "imd_water_year_total_mm": 1790.2,
+    "imd_water_year_anomaly_pct": 2.43,
+    "imd_monsoon_anomaly_pct": 18.49,
+    "worldcover_cropland_share": 0.732464,
+    "worldpop_density_per_km2": 1625.634089
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0816",
+   "p_Safe": "0.9184",
+   "p_Semi-Critical": "0.0692",
+   "p_Critical": "0.0097",
+   "p_Over-Exploited": "0.0027",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1736",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 792.2,
+    "imd_water_year_total_mm": 905.9,
+    "imd_water_year_anomaly_pct": -28.31,
+    "imd_monsoon_anomaly_pct": -21.86,
+    "worldcover_cropland_share": 0.806463,
+    "worldpop_density_per_km2": 1374.70228
+   }
+  },
+  "frozen": {
+   "predicted_category": "Semi-Critical",
+   "change_risk": "0.2286",
+   "p_Safe": "0.1993",
+   "p_Semi-Critical": "0.7714",
+   "p_Critical": "0.0184",
+   "p_Over-Exploited": "0.0110",
+   "prior_published_category": "Semi-Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1755",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 5.3,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.0,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 979.0,
+    "imd_water_year_total_mm": 1080.3,
+    "imd_water_year_anomaly_pct": 6.06,
+    "imd_monsoon_anomaly_pct": 17.94,
+    "worldcover_cropland_share": 0.789989,
+    "worldpop_density_per_km2": 1202.409299
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0493",
+   "p_Safe": "0.9507",
+   "p_Semi-Critical": "0.0461",
+   "p_Critical": "0.0027",
+   "p_Over-Exploited": "0.0006",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1827",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.65,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 2232.9,
+    "imd_water_year_total_mm": 2484.4,
+    "imd_water_year_anomaly_pct": -10.47,
+    "imd_monsoon_anomaly_pct": -2.72,
+    "worldcover_cropland_share": 0.616021,
+    "worldpop_density_per_km2": 1038.820536
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0118",
+   "p_Safe": "0.9882",
+   "p_Semi-Critical": "0.0104",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0009",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1914",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.325,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 890.4,
+    "imd_water_year_total_mm": 1004.2,
+    "imd_water_year_anomaly_pct": 2.29,
+    "imd_monsoon_anomaly_pct": 12.0,
+    "worldcover_cropland_share": 0.814772,
+    "worldpop_density_per_km2": 1534.786913
+   }
+  },
+  "frozen": {
+   "predicted_category": "Semi-Critical",
+   "change_risk": "0.4839",
+   "p_Safe": "0.3993",
+   "p_Semi-Critical": "0.5161",
+   "p_Critical": "0.0407",
+   "p_Over-Exploited": "0.0439",
+   "prior_published_category": "Semi-Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:2116",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 774.6,
+    "imd_water_year_total_mm": 790.1,
+    "imd_water_year_anomaly_pct": -25.32,
+    "imd_monsoon_anomaly_pct": -14.1,
+    "worldcover_cropland_share": 0.761464,
+    "worldpop_density_per_km2": 2642.849534
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0497",
+   "p_Safe": "0.9503",
+   "p_Semi-Critical": "0.0447",
+   "p_Critical": "0.0012",
+   "p_Over-Exploited": "0.0038",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:2142",
+    "state": "Bihar"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 1.3,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.7325,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 429.5,
+    "imd_water_year_total_mm": 456.4,
+    "imd_water_year_anomaly_pct": -49.56,
+    "imd_monsoon_anomaly_pct": -41.71,
+    "worldcover_cropland_share": 0.376288,
+    "worldpop_density_per_km2": 3273.228457
+   }
+  },
+  "frozen": {
+   "predicted_category": "Critical",
+   "change_risk": "0.4728",
+   "p_Safe": "0.0809",
+   "p_Semi-Critical": "0.3342",
+   "p_Critical": "0.5272",
+   "p_Over-Exploited": "0.0578",
+   "prior_published_category": "Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3651",
+    "state": "Chhattisgarh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 0.095,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.15,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1228.7,
+    "imd_water_year_total_mm": 1422.5,
+    "imd_water_year_anomaly_pct": -0.93,
+    "imd_monsoon_anomaly_pct": 6.99,
+    "worldcover_cropland_share": 0.308303,
+    "worldpop_density_per_km2": 118.273349
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0090",
+   "p_Safe": "0.9910",
+   "p_Semi-Critical": "0.0083",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3732",
+    "state": "Chhattisgarh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 0.4,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.46,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1095.5,
+    "imd_water_year_total_mm": 1205.3,
+    "imd_water_year_anomaly_pct": -6.18,
+    "imd_monsoon_anomaly_pct": 3.03,
+    "worldcover_cropland_share": 0.596129,
+    "worldpop_density_per_km2": 297.725041
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0090",
+   "p_Safe": "0.9910",
+   "p_Semi-Critical": "0.0083",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:546",
+    "state": "Haryana"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.26,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 230.8,
+    "imd_water_year_total_mm": 280.8,
+    "imd_water_year_anomaly_pct": -23.29,
+    "imd_monsoon_anomaly_pct": -17.41,
+    "worldcover_cropland_share": 0.925656,
+    "worldpop_density_per_km2": 322.558419
+   }
+  },
+  "frozen": {
+   "predicted_category": "Semi-Critical",
+   "change_risk": "0.2095",
+   "p_Safe": "0.1559",
+   "p_Semi-Critical": "0.7905",
+   "p_Critical": "0.0431",
+   "p_Over-Exploited": "0.0105",
+   "prior_published_category": "Semi-Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:542",
+    "state": "Haryana"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.08,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 367.1,
+    "imd_water_year_total_mm": 410.8,
+    "imd_water_year_anomaly_pct": -34.25,
+    "imd_monsoon_anomaly_pct": -24.64,
+    "worldcover_cropland_share": 0.89141,
+    "worldpop_density_per_km2": 486.282986
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0479",
+   "p_Safe": "0.9521",
+   "p_Semi-Critical": "0.0399",
+   "p_Critical": "0.0012",
+   "p_Over-Exploited": "0.0068",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3195",
+    "state": "Jharkhand"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 0.8,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.225,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1023.7,
+    "imd_water_year_total_mm": 1139.3,
+    "imd_water_year_anomaly_pct": -3.45,
+    "imd_monsoon_anomaly_pct": 13.83,
+    "worldcover_cropland_share": 0.573767,
+    "worldpop_density_per_km2": 424.854003
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0104",
+   "p_Safe": "0.9896",
+   "p_Semi-Critical": "0.0097",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3258",
+    "state": "Jharkhand"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.39,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.2846,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1232.1,
+    "imd_water_year_total_mm": 1441.1,
+    "imd_water_year_anomaly_pct": -4.57,
+    "imd_monsoon_anomaly_pct": 4.3,
+    "worldcover_cropland_share": 0.441214,
+    "worldpop_density_per_km2": 211.090303
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0089",
+   "p_Safe": "0.9911",
+   "p_Semi-Critical": "0.0081",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_SUBDISTRICT:5438",
+    "state": "Karnataka"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 3.15,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.49,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": null,
+    "imd_water_year_total_mm": null,
+    "imd_water_year_anomaly_pct": null,
+    "imd_monsoon_anomaly_pct": null,
+    "worldcover_cropland_share": 0.523971,
+    "worldpop_density_per_km2": 971.932973
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0454",
+   "p_Safe": "0.9546",
+   "p_Semi-Critical": "0.0451",
+   "p_Critical": "0.0002",
+   "p_Over-Exploited": "0.0002",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_SUBDISTRICT:5568",
+    "state": "Karnataka"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 2.0,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.235,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": null,
+    "imd_water_year_total_mm": null,
+    "imd_water_year_anomaly_pct": null,
+    "imd_monsoon_anomaly_pct": null,
+    "worldcover_cropland_share": 0.030613,
+    "worldpop_density_per_km2": 152.289395
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0331",
+   "p_Safe": "0.9669",
+   "p_Semi-Critical": "0.0328",
+   "p_Critical": "0.0002",
+   "p_Over-Exploited": "0.0001",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:5963",
+    "state": "Kerala"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.06,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.145,
+    "gwl_telemetric_pre_monsoon_depth_m": 11.6285,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": 0.0917,
+    "gwl_telemetric_post_monsoon_depth_m": 10.302,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": 0.354,
+    "gwl_telemetric_fluctuation_m": 1.3265,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.3411,
+    "gwl_telemetric_window_median_depth_m": 10.846,
+    "gwl_telemetric_window_median_depth_m_state_year_z": 0.3586,
+    "gwl_telemetric_march_recession_depth_m": 11.3,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": 0.1584,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": 0.0397,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": -0.199,
+    "imd_monsoon_jjas_total_mm": 1744.7,
+    "imd_water_year_total_mm": 3141.0,
+    "imd_water_year_anomaly_pct": -5.85,
+    "imd_monsoon_anomaly_pct": -13.18,
+    "worldcover_cropland_share": 0.012734,
+    "worldpop_density_per_km2": 4060.80977
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0315",
+   "p_Safe": "0.9685",
+   "p_Semi-Critical": "0.0246",
+   "p_Critical": "0.0049",
+   "p_Over-Exploited": "0.0020",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:6693",
+    "state": "Kerala"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.01,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.1375,
+    "gwl_telemetric_pre_monsoon_depth_m": 10.94,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.0008,
+    "gwl_telemetric_post_monsoon_depth_m": 6.86,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.2439,
+    "gwl_telemetric_fluctuation_m": 4.08,
+    "gwl_telemetric_fluctuation_m_state_year_z": 0.4725,
+    "gwl_telemetric_window_median_depth_m": 7.59,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.185,
+    "gwl_telemetric_march_recession_depth_m": 9.24,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.1082,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": 0.5292,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": -0.7242,
+    "imd_monsoon_jjas_total_mm": 1188.9,
+    "imd_water_year_total_mm": 1880.8,
+    "imd_water_year_anomaly_pct": -8.02,
+    "imd_monsoon_anomaly_pct": -10.07,
+    "worldcover_cropland_share": 0.062901,
+    "worldpop_density_per_km2": 465.947673
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0098",
+   "p_Safe": "0.9902",
+   "p_Semi-Critical": "0.0090",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3748",
+    "state": "Madhya Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -1.13,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.09,
+    "gwl_telemetric_pre_monsoon_depth_m": 14.7385,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.0629,
+    "gwl_telemetric_post_monsoon_depth_m": 12.513,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": 0.1685,
+    "gwl_telemetric_fluctuation_m": 2.2255,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.3177,
+    "gwl_telemetric_window_median_depth_m": 14.376,
+    "gwl_telemetric_window_median_depth_m_state_year_z": 0.0733,
+    "gwl_telemetric_march_recession_depth_m": 14.8755,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.0369,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": 0.14,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": 0.0812,
+    "imd_monsoon_jjas_total_mm": 1269.6,
+    "imd_water_year_total_mm": 1333.5,
+    "imd_water_year_anomaly_pct": 2.18,
+    "imd_monsoon_anomaly_pct": 6.73,
+    "worldcover_cropland_share": 0.608992,
+    "worldpop_density_per_km2": 334.108877
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0090",
+   "p_Safe": "0.9910",
+   "p_Semi-Critical": "0.0082",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3819",
+    "state": "Madhya Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.945,
+    "gwl_telemetric_pre_monsoon_depth_m": 13.1357,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.1866,
+    "gwl_telemetric_post_monsoon_depth_m": 7.0477,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.2985,
+    "gwl_telemetric_fluctuation_m": 3.595,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.1131,
+    "gwl_telemetric_window_median_depth_m": 11.051,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.2045,
+    "gwl_telemetric_march_recession_depth_m": 11.6212,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.2811,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": -1.1077,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": -0.6519,
+    "imd_monsoon_jjas_total_mm": 895.5,
+    "imd_water_year_total_mm": 999.3,
+    "imd_water_year_anomaly_pct": 2.85,
+    "imd_monsoon_anomaly_pct": -0.34,
+    "worldcover_cropland_share": 0.619594,
+    "worldpop_density_per_km2": 478.087576
+   }
+  },
+  "frozen": {
+   "predicted_category": "Over-Exploited",
+   "change_risk": "0.0124",
+   "p_Safe": "0.0022",
+   "p_Semi-Critical": "0.0017",
+   "p_Critical": "0.0085",
+   "p_Over-Exploited": "0.9876",
+   "prior_published_category": "Over-Exploited"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3901",
+    "state": "Madhya Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.23,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.155,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1710.0,
+    "imd_water_year_total_mm": 1743.7,
+    "imd_water_year_anomaly_pct": 25.74,
+    "imd_monsoon_anomaly_pct": 34.38,
+    "worldcover_cropland_share": 0.293907,
+    "worldpop_density_per_km2": 110.518259
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0207",
+   "p_Safe": "0.9793",
+   "p_Semi-Critical": "0.0155",
+   "p_Critical": "0.0042",
+   "p_Over-Exploited": "0.0010",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3967",
+    "state": "Madhya Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 1.39,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.8375,
+    "gwl_telemetric_pre_monsoon_depth_m": 10.769,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.3691,
+    "gwl_telemetric_post_monsoon_depth_m": 9.226,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.1124,
+    "gwl_telemetric_fluctuation_m": 1.543,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.4196,
+    "gwl_telemetric_window_median_depth_m": 10.733,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.231,
+    "gwl_telemetric_march_recession_depth_m": 11.6,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.2827,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": -0.1957,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": 1.2118,
+    "imd_monsoon_jjas_total_mm": 1292.6,
+    "imd_water_year_total_mm": 1418.7,
+    "imd_water_year_anomaly_pct": 13.83,
+    "imd_monsoon_anomaly_pct": 13.35,
+    "worldcover_cropland_share": 0.534251,
+    "worldpop_density_per_km2": 180.941037
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0337",
+   "p_Safe": "0.9663",
+   "p_Semi-Critical": "0.0326",
+   "p_Critical": "0.0007",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:4047",
+    "state": "Madhya Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -1.205,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.24,
+    "gwl_telemetric_pre_monsoon_depth_m": 9.53,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.4646,
+    "gwl_telemetric_post_monsoon_depth_m": 9.015,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.1304,
+    "gwl_telemetric_fluctuation_m": 0.515,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.5732,
+    "gwl_telemetric_window_median_depth_m": 9.36,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.3457,
+    "gwl_telemetric_march_recession_depth_m": 9.465,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.4429,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": 1.18,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": 0.33,
+    "imd_monsoon_jjas_total_mm": 1188.7,
+    "imd_water_year_total_mm": 1234.3,
+    "imd_water_year_anomaly_pct": 3.66,
+    "imd_monsoon_anomaly_pct": 6.5,
+    "worldcover_cropland_share": 0.843537,
+    "worldpop_density_per_km2": 203.074062
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0120",
+   "p_Safe": "0.9880",
+   "p_Semi-Critical": "0.0111",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3296",
+    "state": "Odisha"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.0,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.27,
+    "gwl_telemetric_pre_monsoon_depth_m": 5.898,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.2604,
+    "gwl_telemetric_post_monsoon_depth_m": 3.343,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.4286,
+    "gwl_telemetric_fluctuation_m": 2.783,
+    "gwl_telemetric_fluctuation_m_state_year_z": 0.455,
+    "gwl_telemetric_window_median_depth_m": 4.512,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.3489,
+    "gwl_telemetric_march_recession_depth_m": 5.148,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.4408,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": -0.0318,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": -0.4142,
+    "imd_monsoon_jjas_total_mm": 1243.0,
+    "imd_water_year_total_mm": 1350.8,
+    "imd_water_year_anomaly_pct": -9.3,
+    "imd_monsoon_anomaly_pct": -3.3,
+    "worldcover_cropland_share": 0.503963,
+    "worldpop_density_per_km2": 361.854285
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0089",
+   "p_Safe": "0.9911",
+   "p_Semi-Critical": "0.0081",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3407",
+    "state": "Odisha"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 0.32,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.0125,
+    "gwl_telemetric_pre_monsoon_depth_m": 5.713,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.2992,
+    "gwl_telemetric_post_monsoon_depth_m": 4.7545,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.0921,
+    "gwl_telemetric_fluctuation_m": 0.9585,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.5343,
+    "gwl_telemetric_window_median_depth_m": 5.766,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.0567,
+    "gwl_telemetric_march_recession_depth_m": 6.07,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.2499,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": -0.0183,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": -0.252,
+    "imd_monsoon_jjas_total_mm": 965.4,
+    "imd_water_year_total_mm": 1098.2,
+    "imd_water_year_anomaly_pct": -21.09,
+    "imd_monsoon_anomaly_pct": -10.8,
+    "worldcover_cropland_share": 0.467232,
+    "worldpop_density_per_km2": 155.165718
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0129",
+   "p_Safe": "0.9871",
+   "p_Semi-Critical": "0.0122",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3572",
+    "state": "Odisha"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": 4.42,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": 0.6398,
+    "gwl_manual_post_monsoon_depth_m": 2.3,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": -0.0899,
+    "gwl_manual_fluctuation_m": 1.875,
+    "gwl_manual_fluctuation_m_state_year_z": 0.8116,
+    "gwl_manual_window_median_depth_m": 3.075,
+    "gwl_manual_window_median_depth_m_state_year_z": 0.5679,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.1,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.2712,
+    "gwl_telemetric_pre_monsoon_depth_m": 9.053,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": 0.4019,
+    "gwl_telemetric_post_monsoon_depth_m": 5.7905,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": 0.1549,
+    "gwl_telemetric_fluctuation_m": 3.2625,
+    "gwl_telemetric_fluctuation_m_state_year_z": 0.7151,
+    "gwl_telemetric_window_median_depth_m": 7.772,
+    "gwl_telemetric_window_median_depth_m_state_year_z": 0.4106,
+    "gwl_telemetric_march_recession_depth_m": 8.8455,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": 0.3248,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": -0.29,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": 0.2599,
+    "imd_monsoon_jjas_total_mm": 1199.2,
+    "imd_water_year_total_mm": 1322.9,
+    "imd_water_year_anomaly_pct": -13.21,
+    "imd_monsoon_anomaly_pct": -4.75,
+    "worldcover_cropland_share": 0.379054,
+    "worldpop_density_per_km2": 190.906453
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0087",
+   "p_Safe": "0.9913",
+   "p_Semi-Critical": "0.0080",
+   "p_Critical": "0.0004",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:260",
+    "state": "Punjab"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.2863,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 419.0,
+    "imd_water_year_total_mm": 553.8,
+    "imd_water_year_anomaly_pct": -28.52,
+    "imd_monsoon_anomaly_pct": -25.39,
+    "worldcover_cropland_share": 0.828764,
+    "worldpop_density_per_km2": 538.60228
+   }
+  },
+  "frozen": {
+   "predicted_category": "Over-Exploited",
+   "change_risk": "0.1563",
+   "p_Safe": "0.0021",
+   "p_Semi-Critical": "0.0054",
+   "p_Critical": "0.1488",
+   "p_Over-Exploited": "0.8437",
+   "prior_published_category": "Over-Exploited"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:682",
+    "state": "Rajasthan"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 0.3688,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.4883,
+    "gwl_telemetric_pre_monsoon_depth_m": 26.7,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": -0.1981,
+    "gwl_telemetric_post_monsoon_depth_m": 26.55,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": -0.0686,
+    "gwl_telemetric_fluctuation_m": 0.15,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.6867,
+    "gwl_telemetric_window_median_depth_m": 26.6,
+    "gwl_telemetric_window_median_depth_m_state_year_z": -0.1334,
+    "gwl_telemetric_march_recession_depth_m": 25.745,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": -0.2073,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": 0.4987,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": -0.04,
+    "imd_monsoon_jjas_total_mm": 347.0,
+    "imd_water_year_total_mm": 397.2,
+    "imd_water_year_anomaly_pct": 26.0,
+    "imd_monsoon_anomaly_pct": 45.71,
+    "worldcover_cropland_share": 0.855843,
+    "worldpop_density_per_km2": 388.044518
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.1929",
+   "p_Safe": "0.8071",
+   "p_Semi-Critical": "0.0809",
+   "p_Critical": "0.0343",
+   "p_Over-Exploited": "0.0777",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:775",
+    "state": "Rajasthan"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -0.0269,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.1233,
+    "gwl_telemetric_pre_monsoon_depth_m": 42.7,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": 0.5242,
+    "gwl_telemetric_post_monsoon_depth_m": 40.88,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": 0.5551,
+    "gwl_telemetric_fluctuation_m": -0.005,
+    "gwl_telemetric_fluctuation_m_state_year_z": -0.7217,
+    "gwl_telemetric_window_median_depth_m": 42.65,
+    "gwl_telemetric_window_median_depth_m_state_year_z": 0.5769,
+    "gwl_telemetric_march_recession_depth_m": 42.46,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": 0.518,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": -0.0391,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": 0.15,
+    "imd_monsoon_jjas_total_mm": 502.1,
+    "imd_water_year_total_mm": 554.2,
+    "imd_water_year_anomaly_pct": 0.64,
+    "imd_monsoon_anomaly_pct": 8.66,
+    "worldcover_cropland_share": 0.808232,
+    "worldpop_density_per_km2": 321.277716
+   }
+  },
+  "frozen": {
+   "predicted_category": "Semi-Critical",
+   "change_risk": "0.2486",
+   "p_Safe": "0.1179",
+   "p_Semi-Critical": "0.7514",
+   "p_Critical": "0.0957",
+   "p_Over-Exploited": "0.0349",
+   "prior_published_category": "Semi-Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1257",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.345,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 986.4,
+    "imd_water_year_total_mm": 1002.9,
+    "imd_water_year_anomaly_pct": 4.43,
+    "imd_monsoon_anomaly_pct": 29.44,
+    "worldcover_cropland_share": 0.712292,
+    "worldpop_density_per_km2": 1336.799127
+   }
+  },
+  "frozen": {
+   "predicted_category": "Over-Exploited",
+   "change_risk": "0.0495",
+   "p_Safe": "0.0078",
+   "p_Semi-Critical": "0.0058",
+   "p_Critical": "0.0360",
+   "p_Over-Exploited": "0.9505",
+   "prior_published_category": "Over-Exploited"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:938",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 545.8,
+    "imd_water_year_total_mm": 559.4,
+    "imd_water_year_anomaly_pct": -17.06,
+    "imd_monsoon_anomaly_pct": -7.04,
+    "worldcover_cropland_share": 0.857783,
+    "worldpop_density_per_km2": 400.759877
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0141",
+   "p_Safe": "0.9859",
+   "p_Semi-Critical": "0.0130",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0006",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1042",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.25,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1003.1,
+    "imd_water_year_total_mm": 1041.2,
+    "imd_water_year_anomaly_pct": -12.99,
+    "imd_monsoon_anomaly_pct": -3.61,
+    "worldcover_cropland_share": 0.712917,
+    "worldpop_density_per_km2": 550.132413
+   }
+  },
+  "frozen": {
+   "predicted_category": "Critical",
+   "change_risk": "0.2728",
+   "p_Safe": "0.0106",
+   "p_Semi-Critical": "0.2221",
+   "p_Critical": "0.7272",
+   "p_Over-Exploited": "0.0401",
+   "prior_published_category": "Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1144",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 646.3,
+    "imd_water_year_total_mm": 655.7,
+    "imd_water_year_anomaly_pct": -14.67,
+    "imd_monsoon_anomaly_pct": -2.04,
+    "worldcover_cropland_share": 0.855151,
+    "worldpop_density_per_km2": 1119.339476
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0180",
+   "p_Safe": "0.9820",
+   "p_Semi-Critical": "0.0169",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0006",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1226",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 796.8,
+    "imd_water_year_total_mm": 797.3,
+    "imd_water_year_anomaly_pct": 11.29,
+    "imd_monsoon_anomaly_pct": 27.81,
+    "worldcover_cropland_share": 0.639553,
+    "worldpop_density_per_km2": 1908.567084
+   }
+  },
+  "frozen": {
+   "predicted_category": "Semi-Critical",
+   "change_risk": "0.2640",
+   "p_Safe": "0.1959",
+   "p_Semi-Critical": "0.7360",
+   "p_Critical": "0.0531",
+   "p_Over-Exploited": "0.0150",
+   "prior_published_category": "Semi-Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1318",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.18,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 500.8,
+    "imd_water_year_total_mm": 530.1,
+    "imd_water_year_anomaly_pct": -18.36,
+    "imd_monsoon_anomaly_pct": -9.05,
+    "worldcover_cropland_share": 0.73049,
+    "worldpop_density_per_km2": 1377.892863
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0212",
+   "p_Safe": "0.9788",
+   "p_Semi-Critical": "0.0164",
+   "p_Critical": "0.0042",
+   "p_Over-Exploited": "0.0006",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1424",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.055,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 883.7,
+    "imd_water_year_total_mm": 906.5,
+    "imd_water_year_anomaly_pct": -12.21,
+    "imd_monsoon_anomaly_pct": 9.28,
+    "worldcover_cropland_share": 0.655183,
+    "worldpop_density_per_km2": 1051.239471
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0115",
+   "p_Safe": "0.9885",
+   "p_Semi-Critical": "0.0107",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:1527",
+    "state": "Uttar Pradesh"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 839.1,
+    "imd_water_year_total_mm": 867.2,
+    "imd_water_year_anomaly_pct": 7.57,
+    "imd_monsoon_anomaly_pct": 26.15,
+    "worldcover_cropland_share": 0.834867,
+    "worldpop_density_per_km2": 768.110017
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0250",
+   "p_Safe": "0.9750",
+   "p_Semi-Critical": "0.0202",
+   "p_Critical": "0.0032",
+   "p_Over-Exploited": "0.0016",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:380",
+    "state": "Uttarakhand"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": -1.23,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.7567,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1014.0,
+    "imd_water_year_total_mm": 1146.7,
+    "imd_water_year_anomaly_pct": -27.96,
+    "imd_monsoon_anomaly_pct": -18.8,
+    "worldcover_cropland_share": 0.151142,
+    "worldpop_density_per_km2": 869.933819
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0126",
+   "p_Safe": "0.9874",
+   "p_Semi-Critical": "0.0119",
+   "p_Critical": "0.0005",
+   "p_Over-Exploited": "0.0003",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:2838",
+    "state": "West Bengal"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 5.52,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 760.4,
+    "imd_water_year_total_mm": 1019.3,
+    "imd_water_year_anomaly_pct": 5.79,
+    "imd_monsoon_anomaly_pct": 18.81,
+    "worldcover_cropland_share": 0.781754,
+    "worldpop_density_per_km2": 1439.486491
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0453",
+   "p_Safe": "0.9547",
+   "p_Semi-Critical": "0.0419",
+   "p_Critical": "0.0022",
+   "p_Over-Exploited": "0.0011",
+   "prior_published_category": "Safe"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:3022",
+    "state": "West Bengal"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": null,
+    "gwl_manual_post_monsoon_trend_m_per_yr": -0.035,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 758.3,
+    "imd_water_year_total_mm": 1022.0,
+    "imd_water_year_anomaly_pct": 2.41,
+    "imd_monsoon_anomaly_pct": 14.34,
+    "worldcover_cropland_share": 0.689797,
+    "worldpop_density_per_km2": 694.887071
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.7456",
+   "p_Safe": "0.7055",
+   "p_Semi-Critical": "0.2544",
+   "p_Critical": "0.0375",
+   "p_Over-Exploited": "0.0027",
+   "prior_published_category": "Semi-Critical"
+  }
+ },
+ {
+  "request": {
+   "unit": {
+    "unit_id": "LGD_BLOCK:2960",
+    "state": "West Bengal"
+   },
+   "target_year": 2026,
+   "features": {
+    "gwl_manual_pre_monsoon_depth_m": null,
+    "gwl_manual_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_post_monsoon_depth_m": null,
+    "gwl_manual_post_monsoon_depth_m_state_year_z": null,
+    "gwl_manual_fluctuation_m": null,
+    "gwl_manual_fluctuation_m_state_year_z": null,
+    "gwl_manual_window_median_depth_m": null,
+    "gwl_manual_window_median_depth_m_state_year_z": null,
+    "gwl_manual_march_recession_depth_m": null,
+    "gwl_manual_march_recession_depth_m_state_year_z": null,
+    "gwl_manual_pre_monsoon_trend_m_per_yr": 6.47,
+    "gwl_manual_post_monsoon_trend_m_per_yr": 0.4575,
+    "gwl_telemetric_pre_monsoon_depth_m": null,
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_post_monsoon_depth_m": null,
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z": null,
+    "gwl_telemetric_fluctuation_m": null,
+    "gwl_telemetric_fluctuation_m_state_year_z": null,
+    "gwl_telemetric_window_median_depth_m": null,
+    "gwl_telemetric_window_median_depth_m_state_year_z": null,
+    "gwl_telemetric_march_recession_depth_m": null,
+    "gwl_telemetric_march_recession_depth_m_state_year_z": null,
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr": null,
+    "gwl_telemetric_post_monsoon_trend_m_per_yr": null,
+    "imd_monsoon_jjas_total_mm": 1260.4,
+    "imd_water_year_total_mm": 1940.2,
+    "imd_water_year_anomaly_pct": 13.9,
+    "imd_monsoon_anomaly_pct": 6.14,
+    "worldcover_cropland_share": 0.144499,
+    "worldpop_density_per_km2": 1374.132276
+   }
+  },
+  "frozen": {
+   "predicted_category": "Safe",
+   "change_risk": "0.0579",
+   "p_Safe": "0.9421",
+   "p_Semi-Critical": "0.0537",
+   "p_Critical": "0.0036",
+   "p_Over-Exploited": "0.0006",
+   "prior_published_category": "Safe"
+  }
+ }
+]

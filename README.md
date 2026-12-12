@@ -147,7 +147,8 @@ All evaluation tables follow the scientific evaluation policy ([`AGENTS.md`](AGE
 
 | Package | Version ID | Role & Decision | Scope & Inputs | Status |
 |---|---|---|---|---|
-| **v2 (Default)** | [`classification-h12-v2-persistence-changerisk`](models/model3_h12_v2/MODEL_CARD.md) | Returns **last published official category (persistence)** + unvalidated **change-risk** score (`stage 1` of `random_forest\|two_stage\|none`) | MP, OD, RJ `BLOCK` units; refit on `802` rows (`2022–2024` as of `2025-03-31`); requires `prior` + `26` v2 numeric features | Active Default (`REVIEW PENDING`) |
+| **v3 (Default)** | [`classification-allindia-v3`](models/model3_allindia_v3/MODEL_CARD.md) | One method per ADR-0020 tier: **Tier A** random forest (`rf\|none`, Level 4 selection), **Tier B** persistence (no gridded model beat it), **Tier C** official history only. Persistence beat the Tier A model on the one-shot 2025 test ([`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md)) | Every official unit of every state's latest assessment ([`units.csv`](models/model3_allindia_v3/units.csv)); fit on labels published by `2025-03-31`; frozen 2026 predictions in [`reports/prospective_2026/`](reports/prospective_2026/) | Active Default (`REVIEW PENDING`) |
+| **v2 (Audit)** | [`classification-h12-v2-persistence-changerisk`](models/model3_h12_v2/MODEL_CARD.md) | Returns **last published official category (persistence)** + unvalidated **change-risk** score (`stage 1` of `random_forest\|two_stage\|none`) | MP, OD, RJ `BLOCK` units; refit on `802` rows (`2022–2024` as of `2025-03-31`); requires `prior` + `26` v2 numeric features | **SUPERSEDED** by v3 (kept byte-identical) |
 | **v1 (Audit)** | [`classification-h12-v1`](models/model3_h12_v1/MODEL_CARD.md) | Ordinal (`Frank & Hall`) `HistGradientBoostingClassifier` trained on `MANUAL_GE2` environmental features only (`367` rows, `2022–2025`) | MP, OD, RJ `BLOCK` units; `16` v1 environmental features (no prior) | **SUPERSEDED** (kept byte-identical for audit) |
 
 ### Quantitative Results vs. Baselines ([`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md), [`sih_slide_numbers.md`](reports/sih_slide_numbers.md))
@@ -175,12 +176,13 @@ All evaluation tables follow the scientific evaluation policy ([`AGENTS.md`](AGE
 
 ### FastAPI Service (`model3_classification/api/app.py`)
 
-Launch the local inference server using the isolated `.venv_ml` environment (default package: `models/model3_h12_v2`):
+Launch the local inference server using the isolated `.venv_ml` environment (default package: `models/model3_allindia_v3`). Every `200` response follows the shared contract [`docs/contracts/aquaviz_model_response_v1.json`](docs/contracts/aquaviz_model_response_v1.json) (also used by the forecasting and recharge models):
 
 ```powershell
 .venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
 ```
 
+- **v3 request** (`POST /classify`): `{"unit": {"unit_id": "LGD_BLOCK:1234", "state": "Bihar"}, "target_year": 2026, "features": {<30 environmental inputs: number | null>} | null}`. Tier A needs `features`; Tier B answers with persistence; Tier C returns `OFFICIAL_HISTORY_ONLY` with the reason. The published prior is looked up by the server at C(T); any input named like a target-year SoE, stage, category, extraction, recharge or prior figure is refused with `422`. Legacy v1/v2 bodies (below) still work with `AQUAVIZ_MODEL3_DIR` and are wrapped into the same contract.
 - **`GET /health`** — returns active `model_version`, `model_sha256`, `features` count (`26` for v2; `16` for v1), `classes`, and pilot `states` (`503` if model loading fails).
 - **`POST /classify`** — strictly validates JSON payloads without Pydantic type coercion (string numbers like `"1.5"`, booleans, `NaN`/`Inf`, unknown keys, or a prior with `available_date > C(T)` are rejected with **HTTP `422`** `INVALID_INPUT`):
 
@@ -213,10 +215,32 @@ Launch the local inference server using the isolated `.venv_ml` environment (def
   - `ABSTAIN_INSUFFICIENT_DATA`: minimum GWL/rainfall coverage gate unmet in `v1`.
 - **Serving Legacy v1:** Set `AQUAVIZ_MODEL3_DIR=models/model3_h12_v1` before starting `uvicorn` (or pass `model_dir` to [`load_classifier`](model3_classification/src/predict.py)).
 
+### Container: Render or Hugging Face Spaces (not deployed by the project)
+
+[`Dockerfile`](Dockerfile) builds the API image from [`requirements-api.txt`](requirements-api.txt) (pinned to the versions in `models/model3_allindia_v3/metadata.json`); [`.dockerignore`](.dockerignore) is an allowlist, so no data folder enters the image.
+
+```powershell
+docker build -t aquaviz-model3:v3 .
+docker run -p 7860:7860 aquaviz-model3:v3        # then GET http://127.0.0.1:7860/health
+```
+
+- **Render:** New → Web Service → connect the repository → Runtime *Docker* (Render reads the `Dockerfile`, sets `$PORT`; the image listens on it). Health check path `/health`.
+- **Hugging Face Spaces:** create a Space with SDK *Docker*, push this repository's `Dockerfile`, `.dockerignore`, `requirements-api.txt`, `model3_classification/`, `models/model3_allindia_v3/` and `docs/contracts/`; Spaces serves port `7860` (the image default).
+- Both are public endpoints: keep the disclaimer in every response (the contract requires it) and do not add any data folder to the image.
+
 ### Python Inference & Rebuild Commands
 
 ```powershell
-# Python API (loads models/model3_h12_v2 by default; verifies SHA-256 on load)
+# ALL-INDIA v3 (default): prospective freeze, package, map, demo, reports (ALL-INDIA Level 5)
+.venv_ml\Scripts\python.exe -B -m allindia_l5.prospective features   # 2026 inputs; T=2025 rebuilt and checked vs Level 2
+.venv_ml\Scripts\python.exe -B -m allindia_l5.prospective predict    # frozen reports/prospective_2026/ (never overwritten)
+.venv_ml\Scripts\python.exe -B -m allindia_l5.prospective score --labels <2026 labels CSV> --published <date>   # once
+.venv_ml\Scripts\python.exe -B -m allindia_l5.package build
+.venv_geo\Scripts\python.exe -B -m allindia_l5.export_geojson
+.venv_ml\Scripts\python.exe -B -m allindia_l5.report
+.venv_ml\Scripts\python.exe -B -m allindia_l5.demo bundle; .venv_ml\Scripts\python.exe -B -m allindia_l5.demo notebook; .venv_ml\Scripts\python.exe -B -m allindia_l5.demo check
+
+# Python API (loads models/model3_allindia_v3 by default; verifies SHA-256 on load)
 .venv_ml\Scripts\python.exe -c "from model3_classification.src.predict import load_classifier; clf = load_classifier(); print(clf.version, len(clf.features))"
 
 # Rebuild v2 package, model card, and final reports from saved results
@@ -225,9 +249,9 @@ Launch the local inference server using the isolated `.venv_ml` environment (def
 .venv_ml\Scripts\python.exe -m model3_classification.src.h12_level7e_package report
 ```
 
-### Interactive Colab Demo (Level 6 — demonstrates `v1`)
+### Interactive Colab Demo (ALL-INDIA Level 5 — demonstrates `v3`)
 
-[`notebooks/aquaviz_model3_demo.ipynb`](notebooks/aquaviz_model3_demo.ipynb) (pre-executed copy: [`aquaviz_model3_demo.executed.ipynb`](notebooks/aquaviz_model3_demo.executed.ipynb)) runs offline or in Google Colab against [`demo_bundle.zip`](demo_bundle.zip) (`343,185` bytes, SHA-256 verified manifest, `30` sample rows, confusion matrices, and feature importance charts). Note that the Level 6 bundle demonstrates `classification-h12-v1` and has not yet been rebuilt for `v2`.
+[`notebooks/aquaviz_model3_demo.ipynb`](notebooks/aquaviz_model3_demo.ipynb) (pre-executed copy: [`aquaviz_model3_demo.executed.ipynb`](notebooks/aquaviz_model3_demo.executed.ipynb)) runs offline or in Google Colab against [`demo_bundle.zip`](demo_bundle.zip): the v3 package (SHA-256 verified), `predict.py`, the response contract and the metric table. It contains no raw data. It reproduces the frozen 2026 predictions for 40 golden units and shows one contract response per tier. `allindia_l5.demo check` executes it and requires its printed metrics to equal `reports/FINAL_MODEL_REPORT.md`.
 
 ---
 

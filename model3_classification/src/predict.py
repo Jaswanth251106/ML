@@ -1,6 +1,10 @@
-"""AquaViz Model 3 — inference for the packaged H12 BLOCK packages (Level 5 v1; Level 7E v2).
+"""AquaViz Model 3 — inference for the packaged H12 packages (Level 5 v1; Level 7E v2; ALL-INDIA Level 5 v3).
 
-Default package (Level 7E): models/model3_h12_v2 = persistence + change-risk score (``ClassifierV2``). The v1
+Default package (ALL-INDIA Level 5): models/model3_allindia_v3 (``ClassifierV3``: Tier A model, Tier B persistence,
+Tier C official history). ``respond(clf, payload)`` returns any package's result in the shared contract
+docs/contracts/aquaviz_model_response_v1.json. v2 is SUPERSEDED but still loads.
+
+Level 7E package (SUPERSEDED by v3): models/model3_h12_v2 = persistence + change-risk score (``ClassifierV2``). The v1
 environmental classifier (models/model3_h12_v1, SUPERSEDED) still loads through ``Classifier``;
 ``load_classifier(model_dir)`` picks the class from metadata.json["package_type"].
 
@@ -29,6 +33,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import threading
 from datetime import date
 from pathlib import Path
@@ -36,7 +41,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_DIR_V1 = ROOT / "models" / "model3_h12_v1"
 MODEL_DIR_V2 = ROOT / "models" / "model3_h12_v2"
-MODEL_DIR = MODEL_DIR_V2                       # default package (Level 7E)
+MODEL_DIR_V3 = ROOT / "models" / "model3_allindia_v3"
+MODEL_DIR = MODEL_DIR_V3                       # default package (ALL-INDIA Level 5)
 OK, ABSTAIN_DATA, ABSTAIN_SCOPE = "OK", "ABSTAIN_INSUFFICIENT_DATA", "ABSTAIN_OUT_OF_SCOPE"
 GEO_KEYS = ("state", "block_lgd", "district_lgd_code", "block_name", "district_name")
 TOP_KEYS = ("geography", "target_year", "features")
@@ -342,12 +348,247 @@ class ClassifierV2:
         return out
 
 
+CONTRACT = "aquaviz_model_response_v1"            # docs/contracts/aquaviz_model_response_v1.json
+FORBIDDEN_INPUT = re.compile(r"soe|stage|categor|official|extraction|recharge|resource|draft|label|future|prior",
+                             re.I)
+NOT_OFFICIAL_V3 = ("Screening estimate, not an official CGWB/GEC groundwater assessment, and must not be used in "
+                   "place of one. Official categories come only from the CGWB/GEC Dynamic Ground Water Resources "
+                   "assessments.")
+
+
+def _period(ty: int | None) -> dict:
+    if ty is None:
+        return {"start": None, "end": None, "cutoff": None}
+    w = feature_window(ty)
+    return {"start": w["feature_window_start"], "end": w["feature_window_end"], "cutoff": w["prediction_cutoff"]}
+
+
+def _confidence(p: float | None, basis: str) -> dict:
+    if p is None:
+        return {"level": "none", "score": None, "basis": basis}
+    return {"level": "high" if p >= 0.8 else "medium" if p >= 0.6 else "low", "score": round(p, 6), "basis": basis}
+
+
+def to_response(out: dict, clf) -> dict:
+    """A v1 / v2 classify() result in the shared contract (the package's own fields go to prediction.details)."""
+    geo = out.get("geography", {})
+    ok = out["status"] == OK
+    probs = out.get("probabilities")
+    method = out.get("method") or "random_forest"
+    pred = None
+    if ok:
+        pred = {"kind": "category", "value": out["prediction"], "classes": list(clf.classes),
+                "probabilities": probs, "change_risk": out.get("change_risk"),
+                "details": {k: out[k] for k in ("prior", "most_likely_class_if_changed", "label_basis") if k in out}}
+    return {"contract_version": CONTRACT, "status": out["status"],
+            "unit": {"unit_id": geo.get("block_lgd"), "unit_id_type": "LGD_BLOCK", "state": geo.get("state") or "?",
+                     "district_lgd_code": geo.get("district_lgd_code"), "district_name": geo.get("district_name"),
+                     "unit_name": geo.get("block_name"), "unit_type": "BLOCK"},
+            "model": {"family": "classification", "name": "aquaviz-model3", "version": out["model_version"],
+                      "method": method},
+            "tier": None, "target": {"kind": "assessment_year", "value": out["target_year"]}, "prediction": pred,
+            "confidence": _confidence(max(probs.values()) if ok and probs else None,
+                                      "maximum class probability (uncalibrated)" if probs else
+                                      "persistence: no probability"),
+            "data_period": _period(out["target_year"]),
+            "warnings": list(out.get("data_quality", {}).get("warnings", [])), "disclaimer": out["disclaimer"]}
+
+
+def prior_at(history: list, ty: int) -> dict:
+    """ADR-0020 section 3 priors at C(T), from [(year, category, soe | None, availability ISO | None)].
+    Same rule as allindia_l2.rules.prior_features (tested equal): A* = latest year < T available <= C(T)."""
+    c = date(ty - 1, 3, 31)
+    ok = sorted((h for h in history if h[0] < ty and h[3] and date.fromisoformat(h[3]) <= c), key=lambda h: h[0])
+    if not ok:
+        return {"category": "MISSING", "soe": None, "distance": None, "change": None, "year": None, "available": None}
+    a, b = ok[-1], (ok[-2] if len(ok) > 1 else None)
+    dist = None if a[2] is None else a[2] - min((70.0, 90.0, 100.0), key=lambda x: (abs(a[2] - x), x))
+    ch = a[2] - b[2] if b and a[2] is not None and b[2] is not None else None
+    return {"category": a[1], "soe": a[2], "distance": dist, "change": ch, "year": a[0], "available": a[3]}
+
+
+class ClassifierV3:
+    """ALL-INDIA v3 package (ADR-0020): one method per tier.
+
+    Request: {"unit": {"unit_id": "LGD_BLOCK:1234" (as in units.csv), "state": "..."}, "target_year": T,
+              "features": {environmental input: number | null}}   (features required for Tier A only)
+    - Tier A: the Level 4 selected model (random forest). The published priors are looked up by the server at C(T).
+    - Tier B: persistence (the published category available by C(T)), the Level 4 selection for Tier B.
+    - Tier C: official history only (no certified unit polygons, ADR-0020 section 5).
+    Any input named like a target-year figure (SoE, stage, category, extraction, recharge, resource, official, prior)
+    is refused: the published priors come from the server's official history, never from the caller.
+    """
+
+    def __init__(self, model_dir: Path = None, verify_hash: bool = True):
+        import csv
+        import joblib
+        self.model_dir = Path(model_dir or MODEL_DIR_V3)
+        self.meta = json.loads((self.model_dir / "metadata.json").read_text(encoding="utf-8"))
+        if self.meta.get("package_type") != "allindia_tiered_v3":
+            raise RuntimeError("not an ALL-INDIA v3 tiered package")
+        a = self.meta["tiers"]["A"]
+        for f, h in ((a["model_file"], a["model_sha256"]), (self.meta["units_file"], self.meta["units_sha256"])):
+            if verify_hash and sha256_file(self.model_dir / f) != h:
+                raise RuntimeError(f"{f}: SHA-256 differs from metadata.json (file changed?)")
+        self.model = joblib.load(self.model_dir / a["model_file"])
+        self.classes = list(self.meta["class_order"])
+        if [str(c) for c in self.model.classes_] != list(a["classes"]):
+            raise RuntimeError("Tier A model classes differ from metadata.json")
+        self.features = list(a["features"])
+        self.inputs = list(a["environmental_inputs"])
+        self.version = self.meta["model_version"]
+        with open(self.model_dir / self.meta["units_file"], encoding="utf-8", newline="") as f:
+            self.units = {r["unit_id"]: dict(r, history=[tuple(h) for h in json.loads(r["history"])])
+                          for r in csv.DictReader(f)}
+
+    def validate(self, payload) -> tuple[dict, int, dict | None]:
+        errs = []
+        if not isinstance(payload, dict):
+            raise InputError(["request body must be a JSON object with keys unit, target_year, features"])
+        names = list(payload) + list(payload.get("unit") or {} if isinstance(payload.get("unit"), dict) else []) + \
+            list(payload.get("features") or {} if isinstance(payload.get("features"), dict) else [])
+        bad = sorted({k for k in names if k not in ("unit", "unit_id", "features") and FORBIDDEN_INPUT.search(k)})
+        if bad:
+            errs.append("refused input(s) " + ", ".join(bad) + ": target-year SoE, category or other official "
+                        "figures are never inputs (ADR-0020 section 4); the published prior is looked up by the server")
+        errs += [f"unknown top-level key '{k}'" for k in payload if k not in ("unit", "target_year", "features")
+                 and k not in bad]
+        unit = payload.get("unit")
+        if not isinstance(unit, dict) or not isinstance(unit.get("unit_id"), str) or not unit["unit_id"].strip() \
+                or not isinstance(unit.get("state"), str) or not unit["state"].strip():
+            errs.append("unit must be an object with non-empty strings unit_id (e.g. LGD_BLOCK:1234) and state")
+            unit = {}
+        else:
+            errs += [f"unknown unit key '{k}'" for k in unit if k not in ("unit_id", "state") and k not in bad]
+        ty = payload.get("target_year")
+        if not (isinstance(ty, int) and not isinstance(ty, bool) and 2000 <= ty <= 2100):
+            errs.append("target_year must be an integer year T (cutoff C(T) = 31 March T-1)")
+        feats = payload.get("features")
+        if feats is not None:
+            if not isinstance(feats, dict):
+                errs.append("features must be an object or null")
+                feats = None
+            else:
+                errs += [f"unknown feature '{k}' (not a model input)" for k in feats if k not in self.inputs
+                         and k not in bad]
+                for k in self.inputs:
+                    v = feats.get(k)
+                    if v is None:
+                        continue
+                    if not _is_number(v):
+                        errs.append(f"feature {k} must be a number or null, got {type(v).__name__}")
+                    elif not math.isfinite(v):
+                        errs.append(f"feature {k} must be finite")
+        u = self.units.get(unit.get("unit_id")) if unit else None
+        if u and u["state"] != unit["state"]:
+            errs.append(f"unit {unit['unit_id']} is in {u['state']}, not {unit['state']}")
+        if u and u["tier"] == "A" and feats is None:
+            errs.append("features are required for a Tier A unit (send every environmental input, null when unknown)")
+        if u and u["tier"] == "A" and feats is not None:
+            missing = [k for k in self.inputs if k not in feats]
+            if missing:
+                errs.append("missing feature names (send null when a value is unknown): " + ", ".join(missing))
+        if errs:
+            raise InputError(errs)
+        return unit, ty, feats
+
+    def classify(self, payload) -> dict:
+        unit, ty, feats = self.validate(payload)
+        u = self.units.get(unit["unit_id"])
+        warnings = []
+        out = {"contract_version": CONTRACT, "status": OK,
+               "unit": {"unit_id": unit["unit_id"], "unit_id_type": (u or {}).get("unit_id_type") or None,
+                        "state": unit["state"], "district_lgd_code": (u or {}).get("district_lgd_code") or None,
+                        "district_name": (u or {}).get("district_name") or None,
+                        "unit_name": (u or {}).get("unit_name") or None,
+                        "unit_type": (u or {}).get("unit_type") or None},
+               "model": {"family": "classification", "name": "aquaviz-model3-allindia", "version": self.version,
+                         "method": None},
+               "tier": (u or {}).get("tier"), "target": {"kind": "assessment_year", "value": ty},
+               "prediction": None, "confidence": _confidence(None, ""), "data_period": _period(ty),
+               "warnings": warnings, "disclaimer": NOT_OFFICIAL_V3}
+        if u is None:
+            out.update(status="ABSTAIN_UNKNOWN_UNIT", tier=None)
+            out["model"]["method"] = "none"
+            out["confidence"]["basis"] = "unit not in the v3 unit registry"
+            warnings.append(f"unit {unit['unit_id']} is not in the v3 unit registry (units.csv)")
+            return out
+        p = prior_at(u["history"] if u["prior_eligible"] == "True" else [], ty)   # LGD identity only (L2 rule)
+        tr = self.meta["training"]["target_years"]
+        if not min(tr) <= ty <= max(tr) + 2:
+            warnings.append(f"target_year {ty} is outside the training years {min(tr)}-{max(tr)} (+2)")
+        if u["tier"] == "C":
+            out["status"] = "OFFICIAL_HISTORY_ONLY"
+            out["model"]["method"] = "official_history"
+            out["confidence"]["basis"] = "no model: ADR-0020 Tier C (no certified assessment-unit polygons)"
+            out["prediction"] = {"kind": "category", "value": None, "classes": self.classes,
+                                 "details": {"reason": self.meta["tiers"]["C"]["reason"],
+                                             "official_history": [{"assessment_year": h[0], "category": h[1],
+                                                                   "available_date": h[3]} for h in u["history"]],
+                                             "published_by_cutoff": p["category"] if p["year"] else None}}
+            return out
+        if u["tier"] == "B":
+            out["model"]["method"] = "persistence"
+            if p["category"] not in self.classes:
+                out["status"] = "ABSTAIN_NO_PUBLISHED_PRIOR"
+                out["confidence"]["basis"] = ("persistence; no gridded model beat it. Persistence needs a four-class "
+                                              "category published by the cutoff")
+                warnings.append(f"no four-class category was published by {date(ty - 1, 3, 31)} (prior: "
+                                f"{p['category']})")
+                return out
+            out["prediction"] = {"kind": "category", "value": p["category"], "classes": self.classes,
+                                 "probabilities": None, "change_risk": None,
+                                 "details": {"prior_assessment_year": p["year"], "prior_available_date": p["available"],
+                                             "reason": self.meta["tiers"]["B"]["reason"]}}
+            out["confidence"] = _confidence(None, "persistence; no gridded model beat it (no probability)")
+            return out
+        import numpy as np
+        import pandas as pd
+        feats = feats or {}
+        row = {c: np.nan for c in self.features}
+        row.update({k: (np.nan if feats.get(k) is None else float(feats[k])) for k in self.inputs})
+        row.update({"prior_published_category": p["category"], "state_categorical": u["state"],
+                    "prior_published_soe_pct": np.nan if p["soe"] is None else p["soe"],
+                    "prior_distance_to_boundary_pct": np.nan if p["distance"] is None else p["distance"],
+                    "prior_soe_change_pct": np.nan if p["change"] is None else p["change"]})
+        x = pd.DataFrame([row], columns=self.features)
+        for c in self.features:
+            if c not in ("prior_published_category", "state_categorical"):
+                x[c] = x[c].astype(float)
+        pr = self.model.predict_proba(x)[0]
+        cls = [str(c) for c in self.model.classes_]
+        probs = {c: round(float(pr[cls.index(c)]), 6) if c in cls else 0.0 for c in self.classes}
+        value = max(probs, key=probs.get)
+        out["model"]["method"] = self.meta["tiers"]["A"]["method"]
+        out["prediction"] = {"kind": "category", "value": value, "classes": self.classes, "probabilities": probs,
+                             "change_risk": round(1 - probs[p["category"]], 6) if p["category"] in self.classes else None,
+                             "details": {"prior_category": p["category"], "prior_assessment_year": p["year"],
+                                         "prior_available_date": p["available"],
+                                         "persistence_category": p["category"] if p["category"] in self.classes else None}}
+        out["confidence"] = _confidence(max(probs.values()), "maximum class probability (uncalibrated random forest)")
+        present = [k for k in self.inputs if feats.get(k) is not None]
+        if not present:
+            warnings.append("no environmental input supplied: the prediction rests on the published prior and state")
+        if p["category"] == "MISSING":
+            warnings.append("no category was published by the cutoff: the model predicts without a prior")
+        warnings.append(self.meta["tiers"]["A"]["test_warning"])
+        return out
+
+
 def load_classifier(model_dir: Path = MODEL_DIR):
-    """Classifier (v1) or ClassifierV2 (Level 7E), chosen by metadata.json["package_type"]."""
+    """Classifier (v1), ClassifierV2 (Level 7E) or ClassifierV3 (ALL-INDIA v3), by metadata.json["package_type"]."""
     meta = json.loads((Path(model_dir) / "metadata.json").read_text(encoding="utf-8"))
+    if meta.get("package_type") == "allindia_tiered_v3":
+        return ClassifierV3(model_dir)
     if meta.get("package_type") == "persistence_plus_change_risk":
         return ClassifierV2(model_dir)
     return Classifier(model_dir)
+
+
+def respond(clf, payload) -> dict:
+    """classify() in the shared response contract, whatever the package."""
+    out = clf.classify(payload)
+    return out if isinstance(clf, ClassifierV3) else to_response(out, clf)
 
 
 _LOCK = threading.Lock()

@@ -122,3 +122,13 @@ desktop.ini
 # Level 6 Colab demo (operator brief 2026-12-11): commit the zip (< 50 MB); the unpacked folder duplicates it.
 /demo_bundle/
 !/demo_bundle.zip
+
+# ALL-INDIA Level 5 package v3 (operator brief 2026-12-12: package to models/model3_allindia_v3/; files < 2 MB each)
+!/models/model3_allindia_v3/TIER_A_model.joblib
+!/models/model3_allindia_v3/metadata.json
+!/models/model3_allindia_v3/MODEL_CARD.md
+!/models/model3_allindia_v3/units.csv
+!/models/model3_allindia_v3/golden_requests.json
+
+# scratch folder the notebook creates when demo check executes it locally
+/notebooks/aquaviz_demo/

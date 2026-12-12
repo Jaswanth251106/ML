@@ -1,0 +1,18 @@
+{
+ "generated_utc": "2026-12-12T12:43:48Z",
+ "path": "aquaviz_units_v3.geojson",
+ "bytes": 5753091,
+ "sha256": "fe3c50df7f2b67a221198b38f2f80cd780b4beb409aef643d4e9d930eab4f94d",
+ "simplify_tolerance_deg": 0.002,
+ "features": 2560,
+ "units_total": 6754,
+ "units_without_certified_polygon": 4194,
+ "units_without_polygon_by_tier": {
+  "A": 0,
+  "B": 0,
+  "C": 4194
+ },
+ "source_predictions_sha256": "30539510867b918de0bb050a989a32264e243b930e291f19372c03bc90f8edf3",
+ "source_zonal_sha256": "139974e19b407166cb4476757f045633c30ac3363df19fc20fef9179249eb47b",
+ "disclaimer": "Screening estimate, not an official CGWB/GEC groundwater assessment."
+}

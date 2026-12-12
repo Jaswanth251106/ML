@@ -15,6 +15,9 @@ ZIP = ROOT / "demo_bundle.zip"
 NB = ROOT / "notebooks" / "aquaviz_model3_demo.ipynb"
 MODEL_DIR = ROOT / "models" / "model3_h12_v1"
 HAVE = (BUNDLE / "manifest.json").is_file() and ZIP.is_file()
+# Level 5 replaced the v1 bundle with v3 (checked by allindia_l5.demo check and allindia_l5 tests).
+if HAVE and json.loads((BUNDLE / "manifest.json").read_text(encoding="utf-8")).get("bundle") == "aquaviz_model3_demo_v3":
+    HAVE = False
 
 
 def sha(b: bytes) -> str:
@@ -90,7 +93,8 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual(float(r["balanced_accuracy"]), s[r["method"]]["overall"]["balanced_accuracy"])
 
 
-@unittest.skipUnless(NB.is_file(), "notebook not generated")
+@unittest.skipUnless(NB.is_file() and "classification-allindia-v3" not in NB.read_text(encoding="utf-8"),
+                     "v1 notebook not present (Level 5 replaced it with v3; see allindia_l5.demo check)")
 class NotebookTests(unittest.TestCase):
     def test_structure(self):
         nb = json.loads(NB.read_text(encoding="utf-8"))

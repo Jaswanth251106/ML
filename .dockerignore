@@ -1,0 +1,10 @@
+# Allowlist: the build context holds only what the API image needs (never data/, logs/, .env or other venvs).
+*
+!requirements-api.txt
+!model3_classification/__init__.py
+!model3_classification/src/__init__.py
+!model3_classification/src/predict.py
+!model3_classification/api/
+!models/model3_allindia_v3/
+!docs/contracts/
+**/__pycache__

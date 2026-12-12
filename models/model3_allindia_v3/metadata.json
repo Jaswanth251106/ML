@@ -1,0 +1,521 @@
+{
+ "model_version": "classification-allindia-v3",
+ "package_type": "allindia_tiered_v3",
+ "status": "BUILT_PENDING_INDEPENDENT_VERIFICATION",
+ "adr": "ADR-0020",
+ "created_utc": "2026-12-12T12:43:11Z",
+ "class_order": [
+  "Safe",
+  "Semi-Critical",
+  "Critical",
+  "Over-Exploited"
+ ],
+ "decision": "Level 4 selection, unchanged: Tier A rf|none (beat persistence in nested CV, lost to it on the one-shot 2025 test); Tier B persistence (every candidate tied); Tier C no model.",
+ "tiers": {
+  "A": {
+   "method": "random_forest",
+   "level4_candidate": "rf|none",
+   "model_file": "TIER_A_model.joblib",
+   "model_sha256": "5c6d5fb7235213498d8281ab4865bc48ce1ea9d42ee499d60714a497a0b82ba8",
+   "classes": [
+    "Critical",
+    "Over-Exploited",
+    "Safe",
+    "Semi-Critical"
+   ],
+   "features": [
+    "gwl_manual_pre_monsoon_depth_m",
+    "gwl_manual_pre_monsoon_depth_m_state_year_z",
+    "gwl_manual_post_monsoon_depth_m",
+    "gwl_manual_post_monsoon_depth_m_state_year_z",
+    "gwl_manual_fluctuation_m",
+    "gwl_manual_fluctuation_m_state_year_z",
+    "gwl_manual_window_median_depth_m",
+    "gwl_manual_window_median_depth_m_state_year_z",
+    "gwl_manual_march_recession_depth_m",
+    "gwl_manual_march_recession_depth_m_state_year_z",
+    "gwl_manual_pre_monsoon_trend_m_per_yr",
+    "gwl_manual_post_monsoon_trend_m_per_yr",
+    "gwl_telemetric_pre_monsoon_depth_m",
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z",
+    "gwl_telemetric_post_monsoon_depth_m",
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z",
+    "gwl_telemetric_fluctuation_m",
+    "gwl_telemetric_fluctuation_m_state_year_z",
+    "gwl_telemetric_window_median_depth_m",
+    "gwl_telemetric_window_median_depth_m_state_year_z",
+    "gwl_telemetric_march_recession_depth_m",
+    "gwl_telemetric_march_recession_depth_m_state_year_z",
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr",
+    "gwl_telemetric_post_monsoon_trend_m_per_yr",
+    "prior_published_category",
+    "prior_published_soe_pct",
+    "prior_distance_to_boundary_pct",
+    "prior_soe_change_pct",
+    "imd_monsoon_jjas_total_mm",
+    "imd_water_year_total_mm",
+    "imd_water_year_anomaly_pct",
+    "imd_monsoon_anomaly_pct",
+    "worldcover_cropland_share",
+    "worldpop_density_per_km2",
+    "state_categorical"
+   ],
+   "environmental_inputs": [
+    "gwl_manual_pre_monsoon_depth_m",
+    "gwl_manual_pre_monsoon_depth_m_state_year_z",
+    "gwl_manual_post_monsoon_depth_m",
+    "gwl_manual_post_monsoon_depth_m_state_year_z",
+    "gwl_manual_fluctuation_m",
+    "gwl_manual_fluctuation_m_state_year_z",
+    "gwl_manual_window_median_depth_m",
+    "gwl_manual_window_median_depth_m_state_year_z",
+    "gwl_manual_march_recession_depth_m",
+    "gwl_manual_march_recession_depth_m_state_year_z",
+    "gwl_manual_pre_monsoon_trend_m_per_yr",
+    "gwl_manual_post_monsoon_trend_m_per_yr",
+    "gwl_telemetric_pre_monsoon_depth_m",
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z",
+    "gwl_telemetric_post_monsoon_depth_m",
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z",
+    "gwl_telemetric_fluctuation_m",
+    "gwl_telemetric_fluctuation_m_state_year_z",
+    "gwl_telemetric_window_median_depth_m",
+    "gwl_telemetric_window_median_depth_m_state_year_z",
+    "gwl_telemetric_march_recession_depth_m",
+    "gwl_telemetric_march_recession_depth_m_state_year_z",
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr",
+    "gwl_telemetric_post_monsoon_trend_m_per_yr",
+    "imd_monsoon_jjas_total_mm",
+    "imd_water_year_total_mm",
+    "imd_water_year_anomaly_pct",
+    "imd_monsoon_anomaly_pct",
+    "worldcover_cropland_share",
+    "worldpop_density_per_km2"
+   ],
+   "server_inputs": [
+    "prior_published_category",
+    "state_categorical",
+    "prior_published_soe_pct",
+    "prior_distance_to_boundary_pct",
+    "prior_soe_change_pct"
+   ],
+   "best_params": {
+    "clf__n_estimators": "100",
+    "clf__min_samples_leaf": "8",
+    "clf__max_features": "0.5",
+    "clf__max_depth": "8"
+   },
+   "inner_cv_macro_f1": 0.7079781529558348,
+   "fit_rows": 6665,
+   "fit_rows_by_year": {
+    "2022": 2231,
+    "2023": 2229,
+    "2024": 2205
+   },
+   "test_warning": "Level 4 one-shot 2025 test (SEALED Tier A, 1694 rows): this model scored below persistence (macro-F1 0.630 vs 0.798; Critical recall 0.164 vs 0.590). Compare with the published category."
+  },
+  "B": {
+   "method": "persistence",
+   "reason": "persistence; no gridded model beat it (Level 4 Tier B: every gridded-input candidate tied persistence in nested CV, so persistence was selected; operator-approved)",
+   "fit_rows": 559
+  },
+  "C": {
+   "method": "official_history",
+   "reason": "ADR-0020 Tier C: no certified assessment-unit polygons, so no model input can be attached to the unit; only the official CGWB/GEC history is returned"
+  }
+ },
+ "units_file": "units.csv",
+ "units_sha256": "a517bf1c89e2329dd755589f348cde75c9fc897a4a8a68ddb9eb071e654b9321",
+ "units_by_tier": {
+  "C": 4194,
+  "B": 271,
+  "A": 2289
+ },
+ "scope": {
+  "states": [
+   "Andaman And Nicobar Islands",
+   "Andhra Pradesh",
+   "Arunachal Pradesh",
+   "Assam",
+   "Bihar",
+   "Chandigarh",
+   "Chhattisgarh",
+   "Delhi",
+   "Goa",
+   "Gujarat",
+   "Haryana",
+   "Himachal Pradesh",
+   "Jammu And Kashmir",
+   "Jharkhand",
+   "Karnataka",
+   "Kerala",
+   "Ladakh",
+   "Lakshadweep",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Manipur",
+   "Meghalaya",
+   "Mizoram",
+   "Nagaland",
+   "Odisha",
+   "Puducherry",
+   "Punjab",
+   "Rajasthan",
+   "Sikkim",
+   "Tamil Nadu",
+   "Telangana",
+   "The Dadra And Nagar Haveli And Daman And Diu",
+   "Tripura",
+   "Uttar Pradesh",
+   "Uttarakhand",
+   "West Bengal"
+  ]
+ },
+ "model_sha256": "5c6d5fb7235213498d8281ab4865bc48ce1ea9d42ee499d60714a497a0b82ba8",
+ "feature_names": [
+  "gwl_manual_pre_monsoon_depth_m",
+  "gwl_manual_pre_monsoon_depth_m_state_year_z",
+  "gwl_manual_post_monsoon_depth_m",
+  "gwl_manual_post_monsoon_depth_m_state_year_z",
+  "gwl_manual_fluctuation_m",
+  "gwl_manual_fluctuation_m_state_year_z",
+  "gwl_manual_window_median_depth_m",
+  "gwl_manual_window_median_depth_m_state_year_z",
+  "gwl_manual_march_recession_depth_m",
+  "gwl_manual_march_recession_depth_m_state_year_z",
+  "gwl_manual_pre_monsoon_trend_m_per_yr",
+  "gwl_manual_post_monsoon_trend_m_per_yr",
+  "gwl_telemetric_pre_monsoon_depth_m",
+  "gwl_telemetric_pre_monsoon_depth_m_state_year_z",
+  "gwl_telemetric_post_monsoon_depth_m",
+  "gwl_telemetric_post_monsoon_depth_m_state_year_z",
+  "gwl_telemetric_fluctuation_m",
+  "gwl_telemetric_fluctuation_m_state_year_z",
+  "gwl_telemetric_window_median_depth_m",
+  "gwl_telemetric_window_median_depth_m_state_year_z",
+  "gwl_telemetric_march_recession_depth_m",
+  "gwl_telemetric_march_recession_depth_m_state_year_z",
+  "gwl_telemetric_pre_monsoon_trend_m_per_yr",
+  "gwl_telemetric_post_monsoon_trend_m_per_yr",
+  "prior_published_category",
+  "prior_published_soe_pct",
+  "prior_distance_to_boundary_pct",
+  "prior_soe_change_pct",
+  "imd_monsoon_jjas_total_mm",
+  "imd_water_year_total_mm",
+  "imd_water_year_anomaly_pct",
+  "imd_monsoon_anomaly_pct",
+  "worldcover_cropland_share",
+  "worldpop_density_per_km2",
+  "state_categorical"
+ ],
+ "training": {
+  "target_years": [
+   2022,
+   2023,
+   2024
+  ],
+  "label_published_on_or_before": "2025-03-31",
+  "fit_rows_by_tier": {
+   "A": 6665,
+   "B": 559,
+   "C": 0
+  }
+ },
+ "datasets_sha256": {
+  "TIER_A": "06aa94e275ae0aebde42bb3602441417774f14596bd4cfaf9140f15a7cc209ff",
+  "TIER_B": "e18aefd20261a5afdaaa98ed085f27761de51311c59c1ec73052149c17094024",
+  "TRANSITIONS": "e0df239839be4cf2fdeb078146857f8492c6937dfd0e646b07ec1384af223606",
+  "level2_manifest": "517069ab98c799b094b6ff06fa24b19eeeac5af0203d67ba5f88604e48e3aef9",
+  "features_2026": "f55b7a3b4f8cb72bab9294c74e0ce783df8c24ddb6b0f20955fdd8b129a5b3e2"
+ },
+ "prospective_2026": {
+  "manifest": "reports/prospective_2026/manifest.json",
+  "manifest_sha256": "1e24895d164461962e292168b2421db99d938b2f22e510af96f2be608f4ce73e",
+  "predictions_sha256": "30539510867b918de0bb050a989a32264e243b930e291f19372c03bc90f8edf3",
+  "status": "FROZEN_BEFORE_PUBLICATION"
+ },
+ "library_versions": {
+  "python": "3.13.14",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2"
+ },
+ "code_sha256": "c3b0d9b7c2d68f308d200fc0e1bafa51d157ae25e99d51b3801f7f3f2b4c132c",
+ "level4": {
+  "source_files": {
+   "reports/allindia_l4_test_results.json": "16b60ff96aa534f8615c30a91e5cba2ba8ef865a94b184c605a053800f900d09",
+   "reports/allindia_l4_selection.json": "bf1aeb7bb5f97e8351fad35f428adc84bbed7d3cdeed5aad3537ec650fc5c41b",
+   "reports/allindia_l4_explain.json": "11777314fc23e4fea2f60e11ab852b525dc50f160357e449e7a5733f34ed2488"
+  },
+  "selection": {
+   "A": {
+    "selected": "rf|none",
+    "best_candidate": "rf|none",
+    "beats_persistence_and_soe_trend": true,
+    "baselines_macro_f1": {
+     "majority": 0.2103133360202846,
+     "state_majority": 0.3859119734044881,
+     "persistence": 0.6845342201983667,
+     "soe_trend_rule": 0.6845342201983667
+    },
+    "candidates": {
+     "rf|balanced": {
+      "macro_f1": 0.6473655567318306,
+      "change_pr_auc": 0.22431774910892419
+     },
+     "rf|none": {
+      "macro_f1": 0.7127769369124755,
+      "change_pr_auc": 0.37612556173008993
+     },
+     "rf|oversample": {
+      "macro_f1": 0.6621803403218209,
+      "change_pr_auc": 0.27748223445445
+     },
+     "hgb|balanced": {
+      "macro_f1": 0.6555963455784952,
+      "change_pr_auc": 0.3039734464028371
+     },
+     "hgb|none": {
+      "macro_f1": 0.703041153008446,
+      "change_pr_auc": 0.3100866296611566
+     },
+     "hgb|oversample": {
+      "macro_f1": 0.6535719386612108,
+      "change_pr_auc": 0.3111857663911668
+     }
+    }
+   },
+   "B": {
+    "selected": "persistence",
+    "best_candidate": "rf|none",
+    "beats_persistence_and_soe_trend": false,
+    "baselines_macro_f1": {
+     "majority": 0.899099099099099,
+     "state_majority": 0.899099099099099,
+     "persistence": 0.899099099099099,
+     "soe_trend_rule": 0.899099099099099
+    },
+    "candidates": {
+     "rf|balanced": {
+      "macro_f1": 0.887778344382118,
+      "change_pr_auc": NaN
+     },
+     "rf|none": {
+      "macro_f1": 0.899099099099099,
+      "change_pr_auc": NaN
+     },
+     "rf|oversample": {
+      "macro_f1": 0.8972809172809173,
+      "change_pr_auc": NaN
+     },
+     "hgb|balanced": {
+      "macro_f1": 0.899099099099099,
+      "change_pr_auc": NaN
+     },
+     "hgb|none": {
+      "macro_f1": 0.899099099099099,
+      "change_pr_auc": NaN
+     },
+     "hgb|oversample": {
+      "macro_f1": 0.899099099099099,
+      "change_pr_auc": NaN
+     }
+    }
+   }
+  },
+  "test_2025": {
+   "A": {
+    "sealed": {
+     "n": 1694,
+     "classes": {
+      "Safe": 1241,
+      "Semi-Critical": 235,
+      "Critical": 61,
+      "Over-Exploited": 157
+     },
+     "models": {
+      "majority": {
+       "n": 1694,
+       "accuracy": 0.7325855962219598,
+       "macro_f1": 0.21141396933560477,
+       "balanced_accuracy": 0.25,
+       "recall_Critical": 0.0,
+       "recall_Over-Exploited": 0.0,
+       "change_precision": 0.2217391304347826,
+       "change_recall": 0.7611940298507462,
+       "change_pr_auc": 0.18784546594010293
+      },
+      "state_majority": {
+       "n": 1694,
+       "accuracy": 0.7709563164108618,
+       "macro_f1": 0.37456588241837696,
+       "balanced_accuracy": 0.404966715767539,
+       "recall_Critical": 0.0,
+       "recall_Over-Exploited": 0.6496815286624203,
+       "change_precision": 0.255050505050505,
+       "change_recall": 0.753731343283582,
+       "change_pr_auc": 0.21189411606037528
+      },
+      "persistence": {
+       "n": 1694,
+       "accuracy": 0.9185360094451004,
+       "macro_f1": 0.7979654006124595,
+       "balanced_accuracy": 0.8091252604363219,
+       "recall_Critical": 0.5901639344262295,
+       "recall_Over-Exploited": 0.9363057324840764,
+       "change_precision": NaN,
+       "change_recall": 0.0,
+       "change_pr_auc": 0.07980941036331149
+      },
+      "soe_trend_rule": {
+       "n": 1694,
+       "accuracy": 0.9185360094451004,
+       "macro_f1": 0.7979654006124595,
+       "balanced_accuracy": 0.8091252604363219,
+       "recall_Critical": 0.5901639344262295,
+       "recall_Over-Exploited": 0.9363057324840764,
+       "change_precision": NaN,
+       "change_recall": 0.0,
+       "change_pr_auc": 0.07980941036331149
+      },
+      "selected:rf|none": {
+       "n": 1694,
+       "accuracy": 0.8447461629279811,
+       "macro_f1": 0.6301024189199645,
+       "balanced_accuracy": 0.6385874464938477,
+       "recall_Critical": 0.16393442622950818,
+       "recall_Over-Exploited": 0.9044585987261147,
+       "change_precision": 0.2222222222222222,
+       "change_recall": 0.2835820895522388,
+       "change_pr_auc": 0.17285059871527803
+      }
+     }
+    },
+    "seen_once_MP_OD_RJ": {
+     "n": 546,
+     "classes": {
+      "Safe": 383,
+      "Over-Exploited": 90,
+      "Semi-Critical": 61,
+      "Critical": 12
+     },
+     "models": {
+      "majority": {
+       "n": 546,
+       "accuracy": 0.7014652014652014,
+       "macro_f1": 0.2061356297093649,
+       "balanced_accuracy": 0.25,
+       "recall_Critical": 0.0,
+       "recall_Over-Exploited": 0.0,
+       "change_precision": 0.05063291139240506,
+       "change_recall": 0.6153846153846154,
+       "change_pr_auc": 0.04033302662962401
+      },
+      "state_majority": {
+       "n": 546,
+       "accuracy": 0.8205128205128205,
+       "macro_f1": 0.41693275795267803,
+       "balanced_accuracy": 0.43693066434580796,
+       "recall_Critical": 0.0,
+       "recall_Over-Exploited": 0.7555555555555555,
+       "change_precision": 0.07608695652173914,
+       "change_recall": 0.5384615384615384,
+       "change_pr_auc": 0.051979073977478446
+      },
+      "persistence": {
+       "n": 546,
+       "accuracy": 0.9743589743589743,
+       "macro_f1": 0.9042220981803963,
+       "balanced_accuracy": 0.8958636519282627,
+       "recall_Critical": 0.75,
+       "recall_Over-Exploited": 1.0,
+       "change_precision": NaN,
+       "change_recall": 0.0,
+       "change_pr_auc": 0.023853211009174313
+      },
+      "soe_trend_rule": {
+       "n": 546,
+       "accuracy": 0.9743589743589743,
+       "macro_f1": 0.9042220981803963,
+       "balanced_accuracy": 0.8958636519282627,
+       "recall_Critical": 0.75,
+       "recall_Over-Exploited": 1.0,
+       "change_precision": NaN,
+       "change_recall": 0.0,
+       "change_pr_auc": 0.023853211009174313
+      },
+      "selected:rf|none": {
+       "n": 546,
+       "accuracy": 0.9615384615384616,
+       "macro_f1": 0.8448301661057721,
+       "balanced_accuracy": 0.8015558195056761,
+       "recall_Critical": 0.4166666666666667,
+       "recall_Over-Exploited": 0.9888888888888889,
+       "change_precision": 0.3,
+       "change_recall": 0.23076923076923078,
+       "change_pr_auc": 0.19822498084786794
+      }
+     }
+    }
+   },
+   "B": {
+    "sealed": {
+     "n": 271,
+     "classes": {
+      "Safe": 270,
+      "Semi-Critical": 1
+     },
+     "models": {
+      "majority": {
+       "n": 271,
+       "accuracy": 0.996309963099631,
+       "macro_f1": 0.49907578558225507,
+       "balanced_accuracy": 0.5,
+       "recall_Critical": NaN,
+       "recall_Over-Exploited": NaN,
+       "change_precision": 0.0,
+       "change_recall": NaN,
+       "change_pr_auc": NaN
+      },
+      "state_majority": {
+       "n": 271,
+       "accuracy": 0.996309963099631,
+       "macro_f1": 0.49907578558225507,
+       "balanced_accuracy": 0.5,
+       "recall_Critical": NaN,
+       "recall_Over-Exploited": NaN,
+       "change_precision": 0.0,
+       "change_recall": NaN,
+       "change_pr_auc": NaN
+      },
+      "persistence": {
+       "n": 271,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "balanced_accuracy": 1.0,
+       "recall_Critical": NaN,
+       "recall_Over-Exploited": NaN,
+       "change_precision": NaN,
+       "change_recall": NaN,
+       "change_pr_auc": NaN
+      },
+      "soe_trend_rule": {
+       "n": 271,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "balanced_accuracy": 1.0,
+       "recall_Critical": NaN,
+       "recall_Over-Exploited": NaN,
+       "change_precision": NaN,
+       "change_recall": NaN,
+       "change_pr_auc": NaN
+      }
+     }
+    }
+   }
+  }
+ },
+ "response_contract": "docs/contracts/aquaviz_model_response_v1.json",
+ "disclaimer": "Screening estimate, not an official CGWB/GEC groundwater assessment, and must not be used in place of one."
+}

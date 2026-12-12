@@ -1,0 +1,395 @@
+{
+  "schema": "aquaviz.m3.option2_cgwb_gap_deferred.v1",
+  "status": "NOT_APPROVED_DEFERRED",
+  "note": "Ready-to-run India-WRIS agencyName=CGWB incremental gap queue after STOP 2 NWDP normalization (including pre-2020 rows and andhra-pradesh-gw-sf 2002-2026). Zero requests executed.",
+  "generated_utc": "2026-12-12T06:30:42+00:00",
+  "approved_rate_limit_rps": 0.5,
+  "states_missing_from_geo_states_needing_discovery": [
+    "Ladakh",
+    "Lakshadweep",
+    "Mizoram",
+    "Sikkim"
+  ],
+  "total_pending_base_windows": 15672,
+  "estimated_hours_at_0.5_rps": {
+    "single_page": 8.7,
+    "m2_sample_like_4.75x": 41.4
+  },
+  "queue": [
+    {
+      "state": "Andhra Pradesh",
+      "canonical_state": "Andhra Pradesh",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2026-05-01",
+      "gap_start_date": "2026-06-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 17,
+      "pending_base_windows": 85,
+      "estimated_requests_1p_to_m2like": [
+        85,
+        404
+      ]
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "canonical_state": "Arunachal Pradesh",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-31",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 4,
+      "pending_base_windows": 132,
+      "estimated_requests_1p_to_m2like": [
+        132,
+        627
+      ]
+    },
+    {
+      "state": "Assam",
+      "canonical_state": "Assam",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-31",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 25,
+      "pending_base_windows": 836,
+      "estimated_requests_1p_to_m2like": [
+        836,
+        3971
+      ]
+    },
+    {
+      "state": "Bihar",
+      "canonical_state": "Bihar",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-12-10",
+      "gap_start_date": "2024-01-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 45,
+      "pending_base_windows": 1574,
+      "estimated_requests_1p_to_m2like": [
+        1574,
+        7476
+      ]
+    },
+    {
+      "state": "Chandigarh",
+      "canonical_state": "Chandigarh",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-01",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 2,
+      "pending_base_windows": 68,
+      "estimated_requests_1p_to_m2like": [
+        68,
+        323
+      ]
+    },
+    {
+      "state": "Chhattisgarh",
+      "canonical_state": "Chhattisgarh",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2025-01-10",
+      "gap_start_date": "2025-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 37,
+      "pending_base_windows": 814,
+      "estimated_requests_1p_to_m2like": [
+        814,
+        3866
+      ]
+    },
+    {
+      "state": "Dadra & Nagar Haveli",
+      "canonical_state": "The Dadra And Nagar Haveli And Daman And Diu",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2022-01-30",
+      "gap_start_date": "2022-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 1,
+      "pending_base_windows": 58,
+      "estimated_requests_1p_to_m2like": [
+        58,
+        276
+      ]
+    },
+    {
+      "state": "Delhi",
+      "canonical_state": "Delhi",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2022-11-30",
+      "gap_start_date": "2022-12-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 8,
+      "pending_base_windows": 383,
+      "estimated_requests_1p_to_m2like": [
+        383,
+        1819
+      ]
+    },
+    {
+      "state": "Goa",
+      "canonical_state": "Goa",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-08-25",
+      "gap_start_date": "2024-09-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 2,
+      "pending_base_windows": 54,
+      "estimated_requests_1p_to_m2like": [
+        54,
+        256
+      ]
+    },
+    {
+      "state": "Gujarat",
+      "canonical_state": "Gujarat",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-08-30",
+      "gap_start_date": "2023-09-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 31,
+      "pending_base_windows": 1208,
+      "estimated_requests_1p_to_m2like": [
+        1208,
+        5738
+      ]
+    },
+    {
+      "state": "Haryana",
+      "canonical_state": "Haryana",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-01",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 41,
+      "pending_base_windows": 1394,
+      "estimated_requests_1p_to_m2like": [
+        1394,
+        6622
+      ]
+    },
+    {
+      "state": "Himachal Pradesh",
+      "canonical_state": "Himachal Pradesh",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-05",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 7,
+      "pending_base_windows": 238,
+      "estimated_requests_1p_to_m2like": [
+        238,
+        1130
+      ]
+    },
+    {
+      "state": "Jammu & Kashmir",
+      "canonical_state": "Jammu And Kashmir",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-05-31",
+      "gap_start_date": "2023-06-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 16,
+      "pending_base_windows": 672,
+      "estimated_requests_1p_to_m2like": [
+        672,
+        3192
+      ]
+    },
+    {
+      "state": "Jharkhand",
+      "canonical_state": "Jharkhand",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-11-30",
+      "gap_start_date": "2024-12-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 26,
+      "pending_base_windows": 624,
+      "estimated_requests_1p_to_m2like": [
+        624,
+        2964
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "canonical_state": "Maharashtra",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-08-10",
+      "gap_start_date": "2023-09-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 35,
+      "pending_base_windows": 1365,
+      "estimated_requests_1p_to_m2like": [
+        1365,
+        6484
+      ]
+    },
+    {
+      "state": "Manipur",
+      "canonical_state": "Manipur",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2013-03-16",
+      "gap_start_date": "2013-04-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 2,
+      "pending_base_windows": 166,
+      "estimated_requests_1p_to_m2like": [
+        166,
+        788
+      ]
+    },
+    {
+      "state": "Meghalaya",
+      "canonical_state": "Meghalaya",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-31",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 7,
+      "pending_base_windows": 238,
+      "estimated_requests_1p_to_m2like": [
+        238,
+        1130
+      ]
+    },
+    {
+      "state": "Nagaland",
+      "canonical_state": "Nagaland",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-08-31",
+      "gap_start_date": "2023-09-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 6,
+      "pending_base_windows": 234,
+      "estimated_requests_1p_to_m2like": [
+        234,
+        1112
+      ]
+    },
+    {
+      "state": "Puducherry",
+      "canonical_state": "Puducherry",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-11-30",
+      "gap_start_date": "2024-12-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 3,
+      "pending_base_windows": 72,
+      "estimated_requests_1p_to_m2like": [
+        72,
+        342
+      ]
+    },
+    {
+      "state": "Punjab",
+      "canonical_state": "Punjab",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-01",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 33,
+      "pending_base_windows": 1122,
+      "estimated_requests_1p_to_m2like": [
+        1122,
+        5330
+      ]
+    },
+    {
+      "state": "Telangana",
+      "canonical_state": "Telangana",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2026-05-01",
+      "gap_start_date": "2026-06-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 33,
+      "pending_base_windows": 198,
+      "estimated_requests_1p_to_m2like": [
+        198,
+        940
+      ]
+    },
+    {
+      "state": "Tripura",
+      "canonical_state": "Tripura",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-08-31",
+      "gap_start_date": "2023-09-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 5,
+      "pending_base_windows": 195,
+      "estimated_requests_1p_to_m2like": [
+        195,
+        926
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "canonical_state": "Uttar Pradesh",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-10",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 76,
+      "pending_base_windows": 2584,
+      "estimated_requests_1p_to_m2like": [
+        2584,
+        12274
+      ]
+    },
+    {
+      "state": "Uttarakhand",
+      "canonical_state": "Uttarakhand",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2024-01-30",
+      "gap_start_date": "2024-02-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 5,
+      "pending_base_windows": 170,
+      "estimated_requests_1p_to_m2like": [
+        170,
+        808
+      ]
+    },
+    {
+      "state": "West Bengal",
+      "canonical_state": "West Bengal",
+      "authorization_status": "DEFERRED_NOT_APPROVED",
+      "agency_name": "CGWB",
+      "nwdp_manual_latest_after_stop2": "2023-11-30",
+      "gap_start_date": "2023-12-01",
+      "gap_end_date": "2026-11-30",
+      "cgwb_districts": 33,
+      "pending_base_windows": 1188,
+      "estimated_requests_1p_to_m2like": [
+        1188,
+        5643
+      ]
+    }
+  ]
+}

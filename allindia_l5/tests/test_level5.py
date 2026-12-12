@@ -3,6 +3,7 @@ reproduction of the frozen 2026 file, API, pins, and the one-shot guards. Run wi
 from __future__ import annotations
 
 import asyncio
+import csv
 import json
 import random
 import tempfile
@@ -330,6 +331,17 @@ class GuardTests(unittest.TestCase):
     def test_extend_years_is_runtime_only(self):
         src = (ROOT / "offline_followup/step3_v3_corrections.py").read_text(encoding="utf-8")
         self.assertIn("TARGET_YEARS = (2022, 2023, 2024, 2025)\n", src)
+
+
+class OutlineLayerTests(unittest.TestCase):
+    def test_map_layers_cover_india_and_account_for_every_tier_c_unit(self):
+        states = json.loads((ROOT / "reports/aquaviz_state_outlines.geojson").read_text(encoding="utf-8"))
+        dist = json.loads((ROOT / "reports/aquaviz_districts_tier_c.geojson").read_text(encoding="utf-8"))
+        units = csv.DictReader(open(ROOT / "models/model3_allindia_v3/units.csv", encoding="utf-8", newline=""))
+        tier_c = sum(u["tier"] == "C" for u in units)
+        self.assertEqual(len(states["features"]), 36)
+        self.assertEqual(sum(f["properties"]["units"] for f in dist["features"]), dist["units_shown"])
+        self.assertEqual(dist["units_shown"] + sum(dist["units_unmatched"].values()), tier_c)
 
 
 if __name__ == "__main__":

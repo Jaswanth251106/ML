@@ -40,6 +40,8 @@ FILES = {"model/TIER_A_model.joblib": PKG / "TIER_A_model.joblib", "model/metada
          "reports/prospective_2026_manifest.json": ROOT / "reports/prospective_2026/manifest.json",
          # Level 6 v3 demo upgrade: the map and the frozen 2026 predictions (watch list), both hash-checked
          "reports/aquaviz_units_v3.geojson": ROOT / "reports/aquaviz_units_v3.geojson",
+         "reports/aquaviz_state_outlines.geojson": ROOT / "reports/aquaviz_state_outlines.geojson",
+         "reports/aquaviz_districts_tier_c.geojson": ROOT / "reports/aquaviz_districts_tier_c.geojson",
          "reports/predictions_2026.csv": ROOT / "reports/prospective_2026/predictions_2026.csv"}
 
 
@@ -223,7 +225,7 @@ Over-Exploited units right. Accuracy is dominated by the many Safe units. **Pers
 what was last published") beats the random forest `rf|none` on both. That is why v3 serves persistence. The
 numbers are the same as in `FINAL_MODEL_REPORT.md`. The test was one-shot but not blind: sealed class counts were
 seen in Level 2."""),
-        _md("## (d.2) Map: every certified unit, coloured by the category v3 serves for 2026"),
+        _md("## (d.2) Map of India: certified units, and Tier C units by district"),
         _code("""import csv, json
 fc = json.loads((B / "reports/aquaviz_units_v3.geojson").read_text())
 assert hashlib.sha256((B / "reports/predictions_2026.csv").read_bytes()).hexdigest() == \\
@@ -238,48 +240,81 @@ for f in fc["features"]:
     pr = f["properties"]
     pr["category"] = pr.get("predicted_category_2026") or "no prediction"
     pr["change risk"] = "" if pr.get("change_risk_2026") is None else f"{pr['change_risk_2026']:.3f}"
+states = json.loads((B / "reports/aquaviz_state_outlines.geojson").read_text())
+dist = json.loads((B / "reports/aquaviz_districts_tier_c.geojson").read_text())
+left_out = sum(dist["units_unmatched"].values())
+for f in dist["features"]:
+    f["properties"]["colour"] = COLOURS.get(f["properties"]["category"], COLOURS[None])
+summary = (f"{len(states['features'])} state outlines, {len(fc['features'])} units, {len(dist['features'])} districts "
+           f"with {dist['units_shown']} Tier C units ({left_out} not placed), {len(WATCH)} watch-list units outlined in red")
+LEGEND = [(c, k) for k, c in COLOURS.items() if k] + [(COLOURS[None], "no four-class category")]
 try:
     import folium
-    m = folium.Map(location=[22.5, 80.0], zoom_start=5, tiles="cartodbpositron")
+except ImportError:
+    folium = None
+if folium:
+    m = folium.Map(location=[22.5, 80.0], zoom_start=5, tiles="OpenStreetMap")
+    folium.GeoJson(states, name="States",                       # white = not assessed; drawn first, under everything
+                   style_function=lambda f: {"fillColor": "#ffffff", "fillOpacity": 0.85, "color": "#9e9e9e", "weight": 1.2}
+                   ).add_to(m)
+    folium.GeoJson(dist, name="Tier C (by district)",
+                   style_function=lambda f: {"fillColor": f["properties"]["colour"], "fillOpacity": 0.35,
+                                             "color": "#424242", "weight": 1, "dashArray": "2 4"},
+                   popup=folium.GeoJsonPopup(fields=["district", "state", "note", "units", "unit_list"],
+                                             aliases=["District", "State", "Note", "Tier C units", "Units"],
+                                             max_width=420)).add_to(m)
     folium.GeoJson(fc, name="AquaViz v3 units",
-                   style_function=lambda f: {"fillColor": colour(f["properties"]), "fillOpacity": 0.7,
+                   style_function=lambda f: {"fillColor": colour(f["properties"]), "fillOpacity": 0.75,
                                              "color": "red" if f["properties"]["unit_id"] in WATCH else "#616161",
                                              "weight": 3 if f["properties"]["unit_id"] in WATCH else 0.3},
                    popup=folium.GeoJsonPopup(fields=["unit_name", "state", "tier", "category", "change risk"],
                                              aliases=["Unit", "State", "Tier", "Category served 2026", "Change risk"])).add_to(m)
-    print(f"MAP folium: {len(fc['features'])} units, {len(WATCH)} watch-list units outlined in red")
+    folium.LayerControl().add_to(m)
+    box = "display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:middle;"
+    items = [f'<span style="{box}background:{c}"></span>{k}' for c, k in LEGEND] + [
+        f'<span style="{box}border:2px solid red"></span>red outline = high 2026 change risk',
+        f'<span style="{box}border:2px dotted #424242"></span>dotted = district-level (Tier C)',
+        f'<span style="{box}background:#fff;border:1px solid #9e9e9e"></span>white = not assessed']
+    m.get_root().html.add_child(folium.Element(
+        '<div style="position:fixed;bottom:20px;left:20px;z-index:9999;background:#fff;color:#000;padding:8px 10px;'
+        'border:1px solid #888;border-radius:4px;font:12px sans-serif;line-height:18px">' + "<br>".join(items) + "</div>"))
+    print(f"MAP folium: {summary}")
     display(m)
-except ImportError:
+else:                                                           # no folium: the same layers, static, with matplotlib
     import matplotlib.pyplot as plt
-    try:
-        import geopandas as gpd
-        gdf = gpd.GeoDataFrame.from_features(fc["features"], crs="EPSG:4326")
-        ax = gdf.plot(color=[colour(p) for p in gdf.to_dict("records")], edgecolor="#616161", linewidth=0.1, figsize=(9, 9))
-        gdf[gdf["unit_id"].isin(WATCH)].boundary.plot(ax=ax, color="red", linewidth=1.5)
-        how = "geopandas"
-    except ImportError:                                     # no folium, no geopandas: draw the rings with matplotlib
-        from matplotlib.collections import PolyCollection
-        polys, face, edge = [], [], []
-        for f in fc["features"]:
+    from matplotlib.collections import PolyCollection
+    from matplotlib.patches import Patch
+    def draw(features, style):
+        polys, styles = [], []
+        for f in features:
             g = f["geometry"]
             for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
-                polys.append(poly[0]); face.append(colour(f["properties"]))
-                edge.append("red" if f["properties"]["unit_id"] in WATCH else "#616161")
-        fig, ax = plt.subplots(figsize=(9, 9))
-        ax.add_collection(PolyCollection(polys, facecolors=face, edgecolors=edge, linewidths=[1.5 if e == "red" else 0.1 for e in edge]))
-        ax.autoscale(); ax.set_aspect("equal")
-        how = "matplotlib"
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=c, label=k or "no prediction") for k, c in COLOURS.items()] +
-              [Patch(facecolor="none", edgecolor="red", label="watch list (top-20 change risk)")], loc="lower left", fontsize=8)
-    ax.set_title("AquaViz v3: category served for 2026 (static map; install folium for the interactive one)")
-    ax.set_axis_off(); plt.show()
-    print(f"MAP {how} (static): {len(fc['features'])} units, {len(WATCH)} watch-list units outlined in red")"""),
-        _md("""**How to read this.** Each shape is one official assessment unit with a certified polygon: Tier A and Tier B.
-Tier C units have no certified polygon and are not drawn. The fill is the category v3 serves for 2026, which is the
-last category published by 31 March 2025 (persistence). Grey units have none: no assessment, or a Saline one. **Red
-outlines** mark the 20 watch-list units below. In the interactive map (folium, preinstalled in Colab), click a unit
-for its name, state, tier, category and change risk. This is a screening view, not an official CGWB/GEC map."""),
+                polys.append(poly[0]); styles.append(style(f["properties"]))
+        ax.add_collection(PolyCollection(polys, facecolors=[s[0] for s in styles], edgecolors=[s[1] for s in styles],
+                                         linewidths=[s[2] for s in styles], linestyles=[s[3] for s in styles]))
+    fig, ax = plt.subplots(figsize=(9, 10))
+    draw(states["features"], lambda p: ("#ffffff", "#9e9e9e", 0.8, "solid"))
+    draw(dist["features"], lambda p: (p["colour"] + "59", "#424242", 0.4, "dotted"))          # 59 = 35 % opacity
+    draw(fc["features"], lambda p: (colour(p), "red" if p["unit_id"] in WATCH else "#616161",
+                                    1.5 if p["unit_id"] in WATCH else 0.1, "solid"))
+    draw(states["features"], lambda p: ("none", "#9e9e9e", 0.6, "solid"))
+    ax.autoscale(); ax.set_aspect("equal")
+    ax.legend(handles=[Patch(color=c, label=k) for c, k in LEGEND] +
+              [Patch(facecolor="none", edgecolor="red", label="red outline = high 2026 change risk"),
+               Patch(facecolor="none", edgecolor="#424242", linestyle=":", label="dotted = district-level (Tier C)"),
+               Patch(facecolor="white", edgecolor="#9e9e9e", label="white = not assessed")], loc="lower right", fontsize=8)
+    ax.set_title("AquaViz v3 (static map; install folium for the interactive one)")
+    ax.set_axis_off(); plt.tight_layout(); plt.show()
+    print(f"MAP matplotlib (static): {summary}")"""),
+        _md("""**How to read this.** The grey lines are all 36 States and Union Territories. A solid shape is one official
+assessment unit with a certified polygon (Tier A and Tier B), filled with the category v3 serves for 2026: the last
+category published by 31 March 2025 (persistence). **Dotted, pale shapes** are whole districts standing in for Tier C
+units, which have no certified unit map: the colour is the most common last official category of that district's
+Tier C units (a tie goes to the more stressed one), so it can hide a stressed unit. Click a district for the full list.
+Where certified units cover part of a district, click the uncovered part. **Red outlines** mark the 20 watch-list
+units below. White = not assessed. The map summary above counts the Tier C units that could not be placed because
+their published district name matches no official district; they are not drawn. State outlines are merged from the
+official district boundaries. This is a screening view, not an official CGWB/GEC map."""),
         _md("## (d.3) Watch list: the 20 Tier A units with the highest 2026 change risk"),
         _code("""print(f"{'#':>2}  {'unit':<26} {'state':<16} {'category served 2026':<21} {'2025 assessment':<16} change risk")
 for i, p in enumerate(ranked[:20], 1):

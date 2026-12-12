@@ -1,5 +1,11 @@
 # Handoff Report — ALL-INDIA Level 5: package, integrate, and test on the future
 
+## 0d. Colab map fix, 2026-12-12 (operator approved; same session as 0c)
+
+No model or prediction change, no download. New `allindia_l5/export_outlines.py` (run with `.venv_geo`) writes `reports/aquaviz_state_outlines.geojson` (36 States/UTs, merged from district boundaries, because the named `state_boundaries` file holds 4 states only) and `reports/aquaviz_districts_tier_c.geojson` (606 districts, 4,176 of 4,194 Tier C units; 18 unplaced, listed in the file). Sources: the nationwide BM_DISTRICT_CURRENT folder plus the 4-state file. Districts are matched by LGD code, then by name, then by the crosswalk's published spellings, then by a hand-reviewed `ALIAS` table (display only; please review it). A district's colour is its Tier C units' most common last official category, tie to the more stressed.
+
+The map cell uses OpenStreetMap tiles and adds the legend; the unused geopandas fallback was removed (folium, then static matplotlib). Bundle 2.7 MB. Notebook check passed, 23 L5 tests and `verify_m0` pass. The folium branch was run against a stand-in module only, not real folium or Colab. Tag `v3.0.3`.
+
 ## 0c. Level 6 v3 demo upgrade, 2026-12-12 (operator approved; same session as 0 and 0b)
 
 No retraining, no model or prediction change, no network request from project code. `reports/prospective_2026/` is byte-identical to the freeze `e6d596e` (`git diff e6d596e -- reports/prospective_2026` is empty).

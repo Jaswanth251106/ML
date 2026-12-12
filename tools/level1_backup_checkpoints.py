@@ -69,17 +69,26 @@ def table_counts(con: sqlite3.Connection) -> dict[str, int]:
     return {n: con.execute(f'SELECT COUNT(*) FROM "{n.replace(chr(34), chr(34) * 2)}"').fetchone()[0] for n in names}
 
 
-def backup_one(src_path: Path, dst_path: Path) -> dict:
+def backup_one(src_path: Path, dst_path: Path, method: str = "backup") -> dict:
     before = fingerprint(src_path)
     src = open_source_readonly(src_path)
     try:
-        src.execute("BEGIN")                      # one read transaction: the counts and the copy see one snapshot
-        src_journal = src.execute("PRAGMA journal_mode").fetchone()[0]
-        src_counts = table_counts(src)
-        dst = sqlite3.connect(dst_path)
+        if method == "vacuum":
+            # VACUUM cannot run inside a transaction, so counts and copy are two reads; the unchanged source
+            # fingerprint checked below proves no write happened between them.
+            src_journal = src.execute("PRAGMA journal_mode").fetchone()[0]
+            src_counts = table_counts(src)
+            src.execute("VACUUM INTO ?", (str(dst_path),))
+            dst = sqlite3.connect(dst_path)
+        else:
+            src.execute("BEGIN")                  # one read transaction: the counts and the copy see one snapshot
+            src_journal = src.execute("PRAGMA journal_mode").fetchone()[0]
+            src_counts = table_counts(src)
+            dst = sqlite3.connect(dst_path)
         try:
-            src.backup(dst)
-            src.execute("COMMIT")
+            if method != "vacuum":
+                src.backup(dst)
+                src.execute("COMMIT")
             dst.execute("PRAGMA journal_mode=DELETE")
             integrity = [r[0] for r in dst.execute("PRAGMA integrity_check")]
             dst_counts = table_counts(dst)
@@ -110,7 +119,7 @@ def backup_one(src_path: Path, dst_path: Path) -> dict:
     }
 
 
-def run_backup(out_root: Path = BACKUP_ROOT, checkpoints: Path = CHECKPOINTS) -> Path:
+def run_backup(out_root: Path = BACKUP_ROOT, checkpoints: Path = CHECKPOINTS, method: str = "backup") -> Path:
     stamp = datetime.now(IST).strftime("%Y%m%dT%H%M%S+0530")
     out = out_root / stamp
     (out / "checkpoints").mkdir(parents=True, exist_ok=False)
@@ -118,7 +127,7 @@ def run_backup(out_root: Path = BACKUP_ROOT, checkpoints: Path = CHECKPOINTS) ->
     records = []
     for src in sources:
         print(f"backing up {src.name} ...", flush=True)
-        rec = backup_one(src, out / "checkpoints" / src.name)
+        rec = backup_one(src, out / "checkpoints" / src.name, method)
         print(f"  integrity={rec['integrity_check'][0]} counts_match={rec['row_counts_match']} "
               f"tables={len(rec['table_row_counts_source'])} rows={sum(rec['table_row_counts_source'].values()):,}",
               flush=True)
@@ -127,7 +136,8 @@ def run_backup(out_root: Path = BACKUP_ROOT, checkpoints: Path = CHECKPOINTS) ->
         "created_at": datetime.now(IST).isoformat(timespec="seconds"),
         "tool": "tools/level1_backup_checkpoints.py",
         "tool_sha256": sha256(Path(__file__)),
-        "method": "sqlite3 online-backup API from mode=ro source with NO_CKPT_ON_CLOSE; copy set to journal_mode=DELETE",
+        "method": ("VACUUM INTO" if method == "vacuum" else "sqlite3 online-backup API")
+                  + " from mode=ro source with NO_CKPT_ON_CLOSE; copy set to journal_mode=DELETE",
         "sqlite_version": sqlite3.sqlite_version,
         "backup_directory": str(out),
         "databases": records,
@@ -172,12 +182,14 @@ def verify_backup(out: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--verify", type=Path, help="re-validate an existing backup directory")
+    ap.add_argument("--method", choices=("backup", "vacuum"), default="backup",
+                    help="backup = online-backup API (default); vacuum = VACUUM INTO")
     a = ap.parse_args(argv)
     if a.verify:
         problems = verify_backup(a.verify)
         print("\n".join(problems) if problems else "backup verified: hashes, integrity and row counts OK")
         return 1 if problems else 0
-    out = run_backup()
+    out = run_backup(method=a.method)
     m = json.loads((out / "backup_manifest.json").read_text(encoding="utf-8"))
     ok = m["all_integrity_ok"] and m["all_row_counts_match"] and m["all_sources_unchanged"]
     print(f"backup directory: {out}\nall integrity ok={m['all_integrity_ok']} counts match="

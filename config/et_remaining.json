@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "config_version": "et-remaining-1.0.0",
+  "dataset_id": "india_wris_evapotranspiration_remaining_states",
+  "source": {
+    "name": "India-WRIS",
+    "base_url": "https://indiawris.gov.in",
+    "allowed_hosts": [
+      "indiawris.gov.in"
+    ],
+    "data_endpoint": "/Dataset/Evapo Transpiration",
+    "data_method": "POST",
+    "parameters_in": "query",
+    "data_contract_evidence": "OpenAPI operation getevapoTranspirationByState (archived data/raw/groundwater/m2_sample/responses/openapi; also E:/Aqua/data/raw/india_wris/evapotranspiration/contract.json, read-only)",
+    "row_schema_evidence": "1,584 archived legacy ET responses (E:/Aqua, read-only): rows {stateName, stateCode, districtName, date, dataValue}; no unit, agency, station or coordinate fields",
+    "catalogue_endpoint": "/DataSet/DataSetList",
+    "catalogue_payload": {},
+    "master_endpoints": {
+      "states": "/masterState/StateList",
+      "districts": "/masterDistrict/getDistrictbyState",
+      "agencies": "/masterAgency/AgencyListInAnyCase"
+    },
+    "dataset_code": null,
+    "verified_registry_path": "data/processed/evapotranspiration/et_remaining_registry.csv",
+    "endpoint_identity": {
+      "operation_id": "getevapoTranspirationByState",
+      "path": "/Dataset/Evapo Transpiration",
+      "required_query": [
+        "stateName",
+        "districtName",
+        "agencyName",
+        "startdate",
+        "enddate",
+        "page",
+        "size"
+      ],
+      "evidence": "archived India-WRIS OpenAPI document data/raw/groundwater/m2_sample/responses/openapi/_none/20261202T095229_62e7a8f334c1.body (sha256 27d96626cf6a49c79e4d697982baf7ee851e160653f503d92509c6c6ab35a91f): no datasetcode parameter"
+    },
+    "dataset_description_match": [
+      "evapotranspiration",
+      "evapo transpiration"
+    ],
+    "credentials": "none required (public API); never store credentials in this file"
+  },
+  "calibration": {
+    "state": "Tamil Nadu",
+    "district": "Chennai",
+    "agency": "NRSC VIC MODEL",
+    "known_values": [
+      [
+        "2024-02-02",
+        0.13
+      ],
+      [
+        "2024-02-03",
+        0.16
+      ]
+    ],
+    "year_window": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "short_window": [
+      "2024-02-01",
+      "2024-03-02"
+    ]
+  },
+  "collection": {
+    "verified_short_window_days": 31,
+    "min_window_days": 1,
+    "page_size": 1000,
+    "max_page_size": 1000,
+    "max_pages_per_window": 10,
+    "download_flag": false,
+    "empty_confirm_attempts": 2,
+    "max_window_attempts": 4,
+    "casefold_request_dedup": true
+  },
+  "network": {
+    "request_timeout_sec": 90,
+    "max_attempts_per_request": 4,
+    "backoff_base_sec": 2.0,
+    "backoff_max_sec": 90.0,
+    "max_retry_after_sec": 600.0,
+    "jitter_ratio": 0.25,
+    "requests_per_second": 0.5,
+    "outage_consecutive_failures": 6,
+    "outage_cooldown_sec": 180.0,
+    "outage_max_cooldowns": 4,
+    "user_agent": "AquaViz-Model3-et-collector/1.0"
+  },
+  "storage": {
+    "checkpoint_path": "data/checkpoints/evapotranspiration_remaining.sqlite",
+    "raw_dir": "data/raw/evapotranspiration/remaining",
+    "partitions_dir": "data/processed/evapotranspiration/remaining/partitions",
+    "coverage_dir": "data/audit/m5_remaining",
+    "log_dir": "logs/et_remaining",
+    "min_free_gib": 2.0
+  },
+  "predecessor_guard": {
+    "groundwater_progress_files": [
+      "data/audit/groundwater_four_state_progress.json",
+      "data/audit/groundwater_nationwide_progress.json"
+    ],
+    "groundwater_lock_files": [
+      "logs/groundwater_nationwide/runner.lock"
+    ],
+    "rainfall_progress_file": "data/audit/rainfall_four_state_progress.json",
+    "rainfall_lock_file": "logs/rainfall_collection/collector.lock",
+    "rainfall_finished_status": "FINISHED"
+  },
+  "measurement_policy": "dataValue and date kept verbatim. The source sends no unit field: unit recorded as not supplied (M1: unit UNVERIFIED; actual vs reference ET UNVERIFIED). Never substitute pan evaporation."
+}

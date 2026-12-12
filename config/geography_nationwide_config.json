@@ -30,7 +30,9 @@
   "BM_BLOCK_2017": {"service": "https://mapservice.gov.in/mapserviceserv176/rest/services/Panchayat/AdminGPHierarchy/MapServer", "layer": 2, "state_field": "state", "level": "BLOCK",
                     "version_note": "layer description: block boundaries as per LGD 2017, from SOI topomap administrative boundaries and verified village boundaries"},
   "BM_DISTRICT_CURRENT": {"service": "https://mapservice.gov.in/gismapservice/rest/services/BharatMapService/Admin_Boundary_District/MapServer", "layer": 1, "state_field": "stname", "level": "DISTRICT",
-                          "version_note": "Bharat Maps district layer; per-feature vintage in field year_stat"}
+                          "version_note": "Bharat Maps district layer; per-feature vintage in field year_stat"},
+  "BM_SUBDISTRICT_KARNATAKA": {"service": "https://mapservice.gov.in/mapserviceserv176/rest/services/BharatMapService_Karnataka/Admin_Boundary_Village/MapServer", "layer": 2, "state_field": "stname", "level": "SUBDISTRICT",
+                               "version_note": "Bharat Maps Karnataka Admin_Boundary_Village SubDistrict polygons with Subdt_LGD and Dist_LGD"}
  },
  "layer_state_aliases": {"_note": "Exact layer state values (upper-cased) that the label state matcher does not recognise, read from the layers' distinct_states.json (2026-12-04)",
                          "DADRA,NAGAR HAVELI,DAMAN & DIU": "The Dadra And Nagar Haveli And Daman And Diu"},

@@ -1,14 +1,37 @@
 # AquaViz Model 3 — Groundwater Status Classification
 
-> **Leakage-controlled H12 (12-month-ahead) research pipeline for predicting official Indian groundwater stress categories from multi-source hydrological time series. Pilot stage: data collected and curated; no model trained yet (see §7).**
+[![Python 3.13](https://img.shields.io/badge/Python-3.13.14-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI%20%2F%20uvicorn-009688?logo=fastapi&logoColor=white)](model3_classification/api/app.py)
+[![Horizon H12](https://img.shields.io/badge/Forecast%20Horizon-H12%20(12--Month)-1f6feb)](docs/decisions/ADR-0017-step1-approved-pilot-prediction-contract.md)
+[![Pilot Scope](https://img.shields.io/badge/Pilot%20Scope-MP%20%7C%20Odisha%20%7C%20Rajasthan-2ea44f)](models/model3_h12_v2/MODEL_CARD.md)
+[![Governance](https://img.shields.io/badge/Status-Pilot%20%7C%20Review%20Pending-d97706)](MILESTONES.md)
 
-AquaViz Model 3 forecasts the official Central Ground Water Board (CGWB) / Ground Water Estimation Committee (GEC) groundwater stress category of Indian administrative assessment units **one year ahead** ($T$ predicted at cutoff $C(T) = \text{31 March } T-1$) using strictly causal environmental observations—without using official extraction-stage values as predictors.
+**Leakage-controlled, checkpointed 12-month-ahead (`H12`) research and screening pipeline for forecasting official Indian Central Ground Water Board (CGWB) / Ground Water Estimation Committee (GEC) groundwater stress categories.**
+
+> [!IMPORTANT]
+> **Not an Official Assessment:** Outputs from this repository are screening aids only and **must not** be used in place of official CGWB / GEC Dynamic Ground Water Resources assessments.
+>
+> **Key Scientific Outcome:** Across environmental-only (`v1`) and prior-augmented (`v2`) experiments, **no learned model outperformed simply repeating the last published official category (persistence)** on held-out years. Accordingly, the default packaged classifier ([`classification-h12-v2-persistence-changerisk`](models/model3_h12_v2/MODEL_CARD.md)) returns the publication-gated **persistence** category alongside an unvalidated **change-risk** screening score, and abstains (`ABSTAIN_NO_PUBLISHED_PRIOR` / `ABSTAIN_OUT_OF_SCOPE`) when prerequisites are unmet.
 
 ---
 
-## 1. Problem Formulation & Prediction Contract ([ADR-0017](docs/decisions/ADR-0017-step1-approved-pilot-prediction-contract.md))
+## Table of Contents
 
-Model 3 is a **supervised four-class status classifier** (not a groundwater-depth regression or same-year screening model):
+- [1. Problem Formulation & H12 Prediction Contract](#1-problem-formulation--h12-prediction-contract)
+- [2. End-to-End System Architecture](#2-end-to-end-system-architecture)
+- [3. Data Inventory & Collection Summary](#3-data-inventory--collection-summary)
+- [4. Packaged Models, Benchmarks & Key Findings](#4-packaged-models-benchmarks--key-findings)
+- [5. Inference, HTTP API & Colab Demo](#5-inference-http-api--colab-demo)
+- [6. Core Engineering & Scientific Invariants](#6-core-engineering--scientific-invariants)
+- [7. Repository Structure](#7-repository-structure)
+- [8. Environments, Setup & Verification](#8-environments-setup--verification)
+- [9. Governance, Milestones & Documentation Index](#9-governance-milestones--documentation-index)
+
+---
+
+## 1. Problem Formulation & H12 Prediction Contract
+
+AquaViz Model 3 formulates groundwater stress screening as a **supervised four-class classification problem** over official administrative assessment units ([`PROJECT_SCOPE.md`](PROJECT_SCOPE.md), [`ADR-0017`](docs/decisions/ADR-0017-step1-approved-pilot-prediction-contract.md))—never a depth regression or threshold-derived label proxy:
 
 | Target Class | Official GEC Stage of Extraction | Operational Meaning |
 |---|---|---|
@@ -17,12 +40,29 @@ Model 3 is a **supervised four-class status classifier** (not a groundwater-dept
 | **Critical** | $> 90\%$ to $100\%$ | High stress; near full recharge utilization |
 | **Over-Exploited** | $> 100\%$ | Extraction exceeds annual extractable recharge |
 
-### Initial Approved Pilot Scope (`Contract A`)
-- **Forecast Horizon:** **H12** (12-month-ahead forecast)
-- **Target Years:** `2022, 2023, 2024, 2025` (reference date `31 March T`; `2020` excluded due to `2020-01-01` data start; `2021` absent in CGWB national series)
-- **Pilot Geography (Tier A):** Certified `BLOCK` assessment units in **Madhya Pradesh**, **Odisha**, and **Rajasthan** (`2,183` conditionally verified unit-year label/geography candidates; Bharat Maps `2017` polygon-vintage caveat tracked explicitly)
-- **Tier Separation:** **Tier A** (exact polygon-matched unit features) and **Tier B** (`DISTRICT_ONLY` approximation) are **never pooled** in training or evaluation
-- **Primary Environmental Inputs:** Groundwater Level (**GWL**) + Rainfall (**RF**); Evapotranspiration (**ET**) remains optional/disabled until endpoint unit & quantity semantics are verified
+### Temporal Causality (`H12` Horizon)
+
+For a target assessment year $T$ (reference date `31 March T`), the prediction cutoff is **$C(T) = \text{31 March } T-1$**. Features may use only environmental observations and officially published priors available on or before $C(T)$:
+
+```mermaid
+flowchart LR
+    W["Look-Back Window<br/>1 Apr T-2 .. 31 Mar T-1<br/>(365 days; 366 in T=2025)"] --> C["Prediction Cutoff C(T)<br/>31 March T-1<br/>(No obs_time > C(T))"]
+    C --> G["12-Month Forecast Gap<br/>(Zero environmental features<br/>from Apr T-1 .. Mar T)"]
+    G --> TGT["Target Reference Date<br/>31 March T<br/>Official GEC Category y(u, T)"]
+```
+
+### Approved Pilot Scope & Availability Rules ([`ADR-0017`](docs/decisions/ADR-0017-step1-approved-pilot-prediction-contract.md), [`ADR-0019`](docs/decisions/ADR-0019-prior-category-and-v2-features.md))
+
+- **Forecast Horizon:** **H12** (12-month-ahead forecast).
+- **Target Years:** `2022, 2023, 2024, 2025` (`2020` excluded due to `2020-01-01` collection start; `2021` absent in CGWB national series).
+- **Pilot Geography (Tier A):** Certified `BLOCK` assessment units in **Madhya Pradesh**, **Odisha**, and **Rajasthan** grounded to Bharat Maps `BM_BLOCK_2017` polygons (`2017` polygon-vintage caveat tracked explicitly).
+  - **Tier Separation:** **Tier A** (strict point-in-polygon unit matches) and **Tier B** (`DISTRICT_ONLY` approximations) are **never pooled** in training or evaluation.
+  - **Extended Audits (Unapproved for Main Modeling):** **Kerala** (`416` certified `BLOCK` rows audited in [`LEVEL8A_KERALA_REVIEW.md`](docs/handoffs/LEVEL8A_KERALA_REVIEW.md)) is reported separately; **Tamil Nadu** (`4,509` Firka/Taluk rows) is **BLOCKED** at Requirement 1 because no legally downloadable official village/firka polygon layer is available ([`LEVEL8B_TAMIL_NADU_FIRKAS.md`](docs/handoffs/LEVEL8B_TAMIL_NADU_FIRKAS.md)).
+- **Publication-Gated Priors (`ADR-0019`):** `prior_published_category` is permitted in `v2` only when its approved public availability date satisfies $\text{availability}(u, A^*) \le C(T)$ ([`config/label_availability_approved.json`](config/label_availability_approved.json)):
+  - `2017`: `UNKNOWN` (stays `MISSING` and never enters priors)
+  - `2020`: `2022-01-31` (Economic Survey 2021–22 citation; `PRIOR-ONLY` role, never target)
+  - `2022`: `2022-11-09` (PIB PRID 1874808; revised from `2023-06-07` in Level 7A)
+  - `2023–2025`: Step 2 v2 verified CGWB catalogue posting dates (`2024-02-20`, `2025-01-10`, `2026-01-02` for pilot states)
 
 ---
 
@@ -36,213 +76,294 @@ flowchart TD
         L2["level2_rainfall/<br/>collect_rainfall.py (RAINF)<br/>-> rainfall.sqlite + .jsonl.gz"]
         L3["level3_evapotranspiration/<br/>collect_et.py (NRSC VIC MODEL)<br/>-> evapotranspiration.sqlite"]
         NWDP["level_nwdp_bulk/<br/>CKAN Bulk CSVs + MD5 Check"]
+        COV["Static & Gridded Covariates<br/>level7c_features/static_download.py (WorldPop, WorldCover)<br/>level7b_more_data/ (IMD 0.25 deg, local working tree)"]
         API --> L1
         API --> L2
         API --> L3
     end
 
-    subgraph S2["2. Official Labels & Geographic Grounding (M6 / M7 / Step 2)"]
-        PDF["CGWB / State GWRA PDFs<br/>(2020–2025)"]
-        M6["level4_labels/<br/>list_parser.py, merge.py<br/>Stage-Category Conflict Audit"]
-        M7["level4_geography/<br/>LGD Crosswalks + BM_BLOCK_2017<br/>geometry_check.py"]
-        ST2["offline_followup/step2_build.py<br/>-> step2_label_candidates.csv<br/>-> step2_crosswalk_candidates.csv"]
+    subgraph S2["2. Official Labels & Geographic Grounding (M6 / M7 / Step 2 / Level 8)"]
+        PDF["CGWB & State GWRA PDFs<br/>(2017, 2020, 2022–2025)"]
+        M6["level4_labels/<br/>list_parser.py, correct_labels.py<br/>Stage-Category Conflict Audit"]
+        M7["level4_geography/<br/>LGD Crosswalks + BM_BLOCK_2017<br/>validate_geometry.py"]
+        ST2["offline_followup/step2_build.py<br/>& step2_v2_publication.py"]
+        L8["level8a_kerala_review/ (Kerala Audit)<br/>level8b_tn_firkas/ (TN Blocked Gate)"]
         PDF --> M6 --> ST2
         M7 --> ST2
+        ST2 --> L8
     end
 
-    subgraph S3["3. Environmental QA & Causal H12 Assembly (Step 3 / Step 4)"]
-        GWL_EXP["Reconciled GWL Export<br/>(28.21M rows, 35 partitions)"]
-        ST3["offline_followup/step3_env_qa_v2.py<br/>Datum/Sign QA, MPS Conflict Quarantine,<br/>Atomic Gzip + SHA-256 Manifests"]
-        ST4["offline_followup/step4_h12_dataset.py<br/>Coord-only Polygon Join, Abstention Gates,<br/>Approval-Gated H12 Feature Table"]
+    subgraph S3["3. Environmental QA & Causal H12 Feature Engineering (Step 3–4 / Level 7C)"]
+        GWL_EXP["Reconciled GWL Export<br/>(28,207,703 rows, 5 states)"]
+        ST3["offline_followup/step3_env_qa_v2.py<br/>& step3_v3_corrections.py<br/>Datum/Sign QA, MPS Quarantine, SHA-256"]
+        ST4["offline_followup/step4_h12_dataset.py<br/>Strict Point-in-Polygon, Abstention Gates,<br/>Approval-Gated v1 Tables (16 features)"]
+        L7C["level7c_features/build_v2.py<br/>Sen's Slopes, State-Year Z-Scores,<br/>WorldCover, WorldPop, Prior (26 v2 inputs)"]
         L1 --> GWL_EXP --> ST3
         L2 --> ST3
-        L3 -.->|"Optional / Unverified"| ST3
-        NWDP -.->|"Manual Supp. Only"| ST3
+        L3 -.->|"Disabled (Unverified Units)"| ST3
+        NWDP -.->|"Excluded (Zero-Day Gap)"| ST3
         ST2 --> ST4
         ST3 --> ST4
+        COV --> L7C
+        ST4 --> L7C
     end
 
-    subgraph S4["4. Modeling & Scientific Evaluation (M9–M12)"]
-        MOD["model3_classification/<br/>District-Grouped Spatial CV +<br/>Chronological Holdouts"]
-        EVAL["Metrics: Macro-F1, Balanced Acc,<br/>Critical & OE Recall, Confusion Matrix"]
-        ST4 --> MOD --> EVAL
+    subgraph S4["4. Modeling, Evaluation, Packaging & Serving (M9–M12 / Levels 3–7E)"]
+        L34["model3_classification/src/<br/>h12_level3.py, h12_level4.py<br/>(v1 Environmental Models)"]
+        L7D["level7d_model/model_v2.py<br/>Hash-Pinned Rule, Nested District CV,<br/>Rolling Test vs Persistence"]
+        PKG["models/model3_h12_v2/ (Default)<br/>models/model3_h12_v1/ (Superseded)"]
+        SERVE["model3_classification/src/predict.py<br/>FastAPI (/classify, /health) &<br/>notebooks/aquaviz_model3_demo.ipynb (v1)"]
+        ST4 --> L34 --> PKG
+        L7C --> L7D --> PKG
+        PKG --> SERVE
     end
 ```
 
 ---
 
-## 3. Temporal Causality & Leakage Prevention (`H12`)
+## 3. Data Inventory & Collection Summary
 
-A model predicting year $T$ (`31 March T`) must **never** see observations after $C(T) = \text{31 March } T-1$, nor training labels that had not yet been published at a simulated chronological backtest cutoff $C(T^*)$.
+Live India-WRIS collection closed on **2026-12-10**: all 42 M3 authorization records are `CLOSED`, interrupted groundwater run 477 is recorded `ABANDONED` ([`LEVEL1_RUN_477_ABANDONED.md`](docs/handoffs/LEVEL1_RUN_477_ABANDONED.md)), and every SQLite checkpoint has a validated online backup in `data_backup/` (git-ignored).
 
-```mermaid
-flowchart LR
-    W["Look-Back Window<br/>1 Apr T-2 .. 31 Mar T-1<br/>(365 days; 366 in T=2025)"] --> C["Prediction Cutoff C(T)<br/>31 March T-1<br/>(No obs_time > C(T))"]
-    C --> G["12-Month Forecast Gap<br/>(Zero environmental features<br/>from Apr T-1 .. Mar T)"]
-    G --> TGT["Target Reference Date<br/>31 March T<br/>Official GEC Category y(u,T)"]
-```
+| Source / Dataset | Scope & Volume | Status & Key Caveats |
+|---|---|---|
+| **India-WRIS Groundwater (`M3`)** | **29,209,952** verified readings across 5 states (`MP, OD, RJ, TN, KL`); **28,207,703**-row reconciled export | `IN PROGRESS` (collection closed; `627` RJ `CONFLICT_FLAGGED` rows quarantined; `551` gap windows documented, `498` in pilot states; `3,598` `PENDING` / `556` `RETRY_PENDING` windows remain unclosed) |
+| **India-WRIS Rainfall (`M4`)** | **57,565,887** records across 5 states (`17,258,005` in Rajasthan) | `REVIEW PENDING` (only `MPS` manual daily totals approved as primary series; `55` non-pilot `REVIEW_REQUIRED` windows not retried) |
+| **India-WRIS ET (`M5`)** | **319,173** records (`~165` districts, ending `2025-06-30`) | `REVIEW PENDING` (**disabled** for pilot—units and actual-vs-reference ET semantics unverified) |
+| **Official GEC Labels (`M6`)** | **8,870** official rows (`2022–2025`, 5 states); **2,183** certified pilot `BLOCK` rows (`MP 994, OD 836, RJ 353`); plus `2017`/`2020` priors | `REVIEW PENDING` (Step 2 v2 `CONDITIONAL PASS`; RJ 2023 & MP 2025 source conflicts excluded; Kerala `416` rows audited separately in Level 8A) |
+| **H12 v1 Feature Tables (`Step 4 / Level 2`)** | `GWL_ONLY`: `1,165` rows (`803` dev + `362` test); `PRIMARY`: `233` rows (`181` dev + `52` test); `MANUAL_GE2`: `367` rows (`303` dev + `64` test) | `BUILT_PENDING_INDEPENDENT_VERIFICATION` (16 predictors in `MANUAL_GE2`/`PRIMARY`, 12 in `GWL_ONLY`; Level 2 verified `CONDITIONAL PASS`) |
+| **H12 v2 Feature Tables (`Level 7C`)** | `1,462` rows across `MP, OD, RJ, KL` (`1,165` MP/OD/RJ without Kerala; `802` fit-eligible `2022–2024` as of `C(2026)`), `28` predictors (`26` numeric in v2 package) | `REVIEW PENDING` (adds Sen's slopes, state-year z-scores, `prior_published_category`, WorldPop 2020, ESA WorldCover 2020/2021; IMD 0.25° rainfall in `GWL_IMD_PRIMARY` flagged `FEATURE_PENDING_AVAILABILITY` per `ADR-0019` D3) |
 
-### H12 Target Years & Publication-Date Rules
-| Target Year $T$ | Cutoff $C(T)$ | Look-Back Window | Expected Days | Earliest CGWB Posting (`MP/OD/RJ`) | Strict Chronological Training Rule |
-|---|---|---|---:|---|---|
-| **2022** | `2021-03-31` | `2020-04-01 .. 2021-03-31` | 365 | `2023-06-07` | No prior H12 labeled year exists at `2021-03-31` |
-| **2023** | `2022-03-31` | `2021-04-01 .. 2022-03-31` | 365 | `2024-02-20` | `2022` posted `2023-06-07` (`> 2022-03-31`), so excluded at $C(2023)$ |
-| **2024** | `2023-03-31` | `2022-04-01 .. 2023-03-31` | 365 | `2025-01-10` | `2022` posted `2023-06-07` (`> 2023-03-31`), excluded at $C(2024)$ |
-| **2025** | `2024-03-31` | `2023-04-01 .. 2024-03-31` | **366** *(leap)* | `2026-01-02` | `2022` (`2023-06-07`) & `2023` (`2024-02-20`) are published $\le C(2025)$ |
+> [!NOTE]
+> **Git-Tracked vs. Local Git-Ignored Data:** Raw archives (`data/raw/`, ~41 GB across 387k+ files), SQLite checkpoints (`data/checkpoints/`), processed feature tables (`data/processed/`), logs (`logs/`), and backups (`data_backup/`) are excluded by [`.gitignore`](.gitignore). The Git repository tracks all source code, configs, ADRs, handoffs, evaluation reports/figures, the Colab bundle ([`demo_bundle.zip`](demo_bundle.zip)), and both packaged models ([`models/model3_h12_v1/`](models/model3_h12_v1/) and [`models/model3_h12_v2/`](models/model3_h12_v2/)).
 
 ---
 
-## 4. Core Engineering Invariants (Read Before Editing Code)
+## 4. Packaged Models, Benchmarks & Key Findings
 
-1. **Zero Target Leakage (`FORBIDDEN_PREDICTOR_PREFIXES`):** Never include `official_*`, `stage*`, `extraction*`, `resource*`, `recharge*`, `category*`, `label*`, or `future_*` in feature tables. Persistence baselines (`persistence_prior_label`) are evaluated separately and strictly require `label_posted <= C(T)`.
+All evaluation tables follow the scientific evaluation policy ([`AGENTS.md`](AGENTS.md)): reporting **Macro-F1**, **Balanced Accuracy**, **Accuracy**, **Critical-class Recall** (only where support $\ge 10$), and **district-grouped spatial / chronological generalization** alongside **persistence** (never regression $R^2$).
+
+### Packaged Artifacts
+
+| Package | Version ID | Role & Decision | Scope & Inputs | Status |
+|---|---|---|---|---|
+| **v2 (Default)** | [`classification-h12-v2-persistence-changerisk`](models/model3_h12_v2/MODEL_CARD.md) | Returns **last published official category (persistence)** + unvalidated **change-risk** score (`stage 1` of `random_forest\|two_stage\|none`) | MP, OD, RJ `BLOCK` units; refit on `802` rows (`2022–2024` as of `2025-03-31`); requires `prior` + `26` v2 numeric features | Active Default (`REVIEW PENDING`) |
+| **v1 (Audit)** | [`classification-h12-v1`](models/model3_h12_v1/MODEL_CARD.md) | Ordinal (`Frank & Hall`) `HistGradientBoostingClassifier` trained on `MANUAL_GE2` environmental features only (`367` rows, `2022–2025`) | MP, OD, RJ `BLOCK` units; `16` v1 environmental features (no prior) | **SUPERSEDED** (kept byte-identical for audit) |
+
+### Quantitative Results vs. Baselines ([`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md), [`sih_slide_numbers.md`](reports/sih_slide_numbers.md))
+
+| Evaluation Split | Rows | Method | Accuracy | Macro-F1 | Balanced Acc. | Critical Recall (Support) |
+|---|---:|---|---:|---:|---:|---|
+| **Level 7D Dev (Nested 5-fold District CV, 2022–2024)** | `803` | `random_forest \| two_stage \| none` (selected) | `0.961` | `0.853` *(mean fold `0.847`)* | `0.835` | `0.571` *(14)* |
+| **Level 7D Dev (Nested 5-fold District CV, 2022–2024)** | `803` | `persistence` | `0.948` | `0.844` *(mean fold `0.845`)* | `0.801` | `0.571` *(14)* |
+| **Level 7D Dev (Nested 5-fold District CV, 2022–2024)** | `803` | `state_majority` / `majority` | `0.877` / `0.750` | `0.441` / `0.214` *(fold `0.410` / `0.213`)* | — | — |
+| **2024 Rolling Backtest** (`BACKTEST_2024_ONE_SHOT`, fit on `146` 2022 rows) | `477` | `persistence` | **`0.981`** | **`0.920`** | **`0.900`** | **`0.700`** *(10)* |
+| **2024 Rolling Backtest** (`BACKTEST_2024_ONE_SHOT`, fit on `146` 2022 rows) | `477` | `selected model` *(fallback defect)* | `0.002` | `0.001` | `0.001` | `0.000` *(10)* |
+| **2025 (`PREVIOUSLY_SEEN_ONCE_2025`, fit on `326` 2022–23 rows)** | `362` | `selected model` == `persistence` | `0.970` | `0.867` | `0.857` | `n<10` *(8)* |
+| **Level 4 One-Shot 2025 (`MANUAL_GE2`, v1 environmental only)** | `64` | `v1 model` vs `persistence` | `0.781` vs **`0.953`** | `0.558` vs **`0.861`** | `0.567` vs **`0.854`** | `0.250` vs **`0.750`** *(4)* |
+
+### Why Persistence Dominates & Documented Limitations
+
+1. **Structural Hydrogeological Inertia & Rare Transitions:** Across `651` MP/OD/RJ development rows with an eligible prior, only **13** changed category (`8` in 2024, `11` in 2025). In Level 7D development, the selected two-stage model predicted 3 changes, `0` correct, and detected `0` of `13` true transitions.
+2. **2024 Backtest & Two-Stage Fallback Defect:** Under approved label dates, the only rows published by $C(2024)$ are `2022` rows (`146`), none of which has a prior (`2017` is `UNKNOWN`; `2020` posted `2022-01-31` > $C(2022)$). `TwoStageClassifier.fit` falls back to predicting `CHANGE` (`1.0`) when zero fit rows have a prior—an unfixed implementation defect exposed in the 2024 backtest ([`LEVEL7D_MODEL_V2.md`](docs/handoffs/LEVEL7D_MODEL_V2.md)).
+3. **Environmental-Only Confounding (`v1`):** In Level 4 (`MANUAL_GE2`), environmental features alone predicted the **state** with balanced accuracy `0.745`, agreed with `state_majority` on `82.2%` of development rows, and ranked `gwl_manual_n_stations` (monitoring density, not hydrology) as top feature—which drove the Level 7C removal of station counts from predictors.
+4. **Small Critical Support & Post-Hoc Choices:** Official `Critical` rows are scarce (`14` dev, `10` in 2024, `8` in 2025; `0` in Odisha). All post-hoc protocol adjustments across Levels 5–7E (choosing `MANUAL_GE2` for v1, proposing `ADR-0019`, revising the 2022 posting date, switching Level 7D to nested CV, and packaging `persistence + change-risk`) are explicitly logged in [`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md) and [`models/model3_h12_v2/MODEL_CARD.md`](models/model3_h12_v2/MODEL_CARD.md).
+
+---
+
+## 5. Inference, HTTP API & Colab Demo
+
+### FastAPI Service (`model3_classification/api/app.py`)
+
+Launch the local inference server using the isolated `.venv_ml` environment (default package: `models/model3_h12_v2`):
+
+```powershell
+.venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
+```
+
+- **`GET /health`** — returns active `model_version`, `model_sha256`, `features` count (`26` for v2; `16` for v1), `classes`, and pilot `states` (`503` if model loading fails).
+- **`POST /classify`** — strictly validates JSON payloads without Pydantic type coercion (string numbers like `"1.5"`, booleans, `NaN`/`Inf`, unknown keys, or a prior with `available_date > C(T)` are rejected with **HTTP `422`** `INVALID_INPUT`):
+
+```json
+{
+  "geography": {
+    "state": "Rajasthan",
+    "block_lgd": "12345",
+    "district_lgd_code": "101",
+    "block_name": "Example Block",
+    "district_name": "Example District"
+  },
+  "target_year": 2026,
+  "prior": {
+    "category": "Over-Exploited",
+    "assessment_year": 2024,
+    "available_date": "2025-01-10"
+  },
+  "features": {
+    "gwl_manual_pre_monsoon_depth_m": 18.4,
+    "gwl_manual_post_monsoon_depth_m": 15.2,
+    "...": "all 26 Level 7C numeric v2 feature names (number or null)"
+  }
+}
+```
+
+- **Abstention Codes (HTTP `200`):**
+  - `ABSTAIN_OUT_OF_SCOPE`: state is outside `Madhya Pradesh`, `Odisha`, or `Rajasthan` (including `Kerala`, pending Level 8A approval).
+  - `ABSTAIN_NO_PUBLISHED_PRIOR`: `prior` is `null` in `v2` (never guesses without an eligible published prior).
+  - `ABSTAIN_INSUFFICIENT_DATA`: minimum GWL/rainfall coverage gate unmet in `v1`.
+- **Serving Legacy v1:** Set `AQUAVIZ_MODEL3_DIR=models/model3_h12_v1` before starting `uvicorn` (or pass `model_dir` to [`load_classifier`](model3_classification/src/predict.py)).
+
+### Python Inference & Rebuild Commands
+
+```powershell
+# Python API (loads models/model3_h12_v2 by default; verifies SHA-256 on load)
+.venv_ml\Scripts\python.exe -c "from model3_classification.src.predict import load_classifier; clf = load_classifier(); print(clf.version, len(clf.features))"
+
+# Rebuild v2 package, model card, and final reports from saved results
+.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level7e_package train
+.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level7e_package card
+.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level7e_package report
+```
+
+### Interactive Colab Demo (Level 6 — demonstrates `v1`)
+
+[`notebooks/aquaviz_model3_demo.ipynb`](notebooks/aquaviz_model3_demo.ipynb) (pre-executed copy: [`aquaviz_model3_demo.executed.ipynb`](notebooks/aquaviz_model3_demo.executed.ipynb)) runs offline or in Google Colab against [`demo_bundle.zip`](demo_bundle.zip) (`343,185` bytes, SHA-256 verified manifest, `30` sample rows, confusion matrices, and feature importance charts). Note that the Level 6 bundle demonstrates `classification-h12-v1` and has not yet been rebuilt for `v2`.
+
+---
+
+## 6. Core Engineering & Scientific Invariants
+
+1. **Zero Target Leakage (`FORBIDDEN_PREDICTOR_PREFIXES`):** Feature tables and inference payloads strictly forbid `official_*`, `stage*`, `extraction*`, `resource*`, `recharge*`, `category*`, `label*`, and `future_*` (`prior_published_category` is the sole `ADR-0019` D1 allowlisted exception, gated by `available_date <= C(T)`).
 2. **Groundwater Datum & Mode Separation:**
-   - **Depth below ground** (`GGZ`, `HGZ` in `m`) and **Elevation AMSL** (`MS4`, `MSL` in `m`) are physically incompatible and **never pooled** (`step3_v3_corrections.check_feature_codes()`).
-   - **Never apply depth cutoffs (`abs(v) > 500`) to AMSL elevations** (valid plateaus exceed 500 m; AMSL bounds are `[-10, 6000]` m).
-   - **Never apply blind `abs()` to `GGZ`/`HGZ`:** verify sign convention per agency/code (`GGZ < 0` normalized; positive `GGZ` and negative `HGZ` flagged `SIGN_AMBIGUOUS`).
-   - **Manual** and **Telemetric** readings are kept in separate feature groups (`0` proven physical well-overlap across code namespaces).
-   - `627` Rajasthan `CONFLICT_FLAGGED` rows remain quarantined.
-3. **Rainfall Measurement & Zero-Day Contract:**
-   - Only `MPS` (`MANUAL-Rainfall - SRG`, explicit `0.0 mm` dry days) is approved as the primary daily series. **A missing day is `NaN`, never `0.0 mm`.**
-   - NWDP Rainfall (`zeros absent`) and `data/processed/manual/` (misnamed telemetric duplicates of NWDP) are **excluded**.
-   - Running/accumulated counters (`GPC`, `IPC`) and unverified-interval telemetry (`GPR`, `MPM`) are excluded from daily sums.
-   - Deduplicate `MPS` on the qualified key `(state, agency, acquisition_mode, stationCode, dataTime, datatypeCode)` and quarantine differing values rather than averaging.
-4. **Coordinate-Only Geographic Matching (`step4_h12_dataset.py`):**
-   - Stations are assigned to `BLOCK` polygons strictly by validated `(latitude, longitude)` coordinates (rejecting `(0,0)`, `lat == lon`, swapped, out-of-range, or out-of-state points). **Never** use the API query's partition state name as location evidence.
-   - Missing/insufficient unit coverage triggers `ABSTAIN_INSUFFICIENT_DATA` rather than silent zero-filling.
-5. **Atomic Compressed Exports:** All `.jsonl.gz` / `.csv.gz` exports must write to `.part`, flush/close, pass `verify_gzip_file()` (stream-read to EOF), and atomically swap via `os.replace()`.
-6. **Approval-Gated Builds:** `offline_followup/step4_h12_dataset.py qa` runs dry-run feasibility; `build` refuses to emit final training datasets unless `config/step4_h12_operator_decisions.json` records explicit `APPROVED` decisions.
+   - Depth below ground (`GGZ`, `HGZ`) and elevation AMSL (`MS4`, `MSL`) are physically incompatible and **never pooled** (`step3_v3_corrections.check_feature_codes()`).
+   - Depth bounds (`abs(v) > 500`) are **never** applied to AMSL elevations (AMSL bounds `[-10, 6000]` m).
+   - Sign conventions are verified per agency/code (`GGZ < 0` normalized; ambiguous signs flagged `SIGN_AMBIGUOUS`); `627` Rajasthan `CONFLICT_FLAGGED` rows remain quarantined.
+   - **Manual** and **Telemetric** readings stay in separate feature groups (`0` proven well-overlap across code namespaces).
+3. **Rainfall Measurement & Zero-Day Contract:** Only `MPS` (`MANUAL-Rainfall - SRG`, explicit `0.0 mm` dry days) is approved as the primary daily series. **A missing day is `NaN`, never `0.0 mm`.** NWDP rainfall (zeros absent), `GPC`/`IPC` counters, and unverified-interval telemetry (`GPR`, `MPM`) are excluded from daily sums.
+4. **Coordinate-Only Geographic Matching:** Stations are assigned to `BM_BLOCK_2017` polygons strictly via validated `(latitude, longitude)` coordinates (rejecting `(0,0)`, `lat == lon`, swapped, or out-of-state points). API query state names are never used as location evidence.
+5. **Immutable Raw Data & Atomic Checksummed Exports:** `data/raw/` and `data/checkpoints/*.sqlite` are never modified after ingestion (with the single documented exception of marking `runs.run_id = 477` `ABANDONED`). All compressed exports write to `.part`, verify gzip EOF (`verify_gzip_file()`), and atomically swap via `os.replace()`.
+6. **Hash-Pinned, Approval-Gated Execution:** `step4_h12_dataset.py build` refuses without explicit `APPROVED` entries in [`config/step4_h12_operator_decisions.json`](config/step4_h12_operator_decisions.json); `level7d_model/model_v2.py` refuses unless [`reports/level7_selection_rule.md`](reports/level7_selection_rule.md) is committed in `HEAD` and matches pinned code/data SHA-256 digests.
 
 ---
 
-## 5. Repository Layout
+## 7. Repository Structure
 
 ```text
 E:\classification
-├── config/                     # Reproducible JSON configs (queues, parallel pacing, authorizations, project.json)
-├── collection_parallel/        # Shared India-WRIS rate limiter, process locks & RAM/disk safety guards
+├── config/                     # Reproducible JSON configs, queues, authorizations, requirements_ml.txt, project.json
+├── collection_parallel/        # Shared India-WRIS cross-process pacer, OS file locks & source-safety gate
+├── collection_pipeline.py      # Sequential / parallel collection coordinator (GWL -> RF -> ET)
 ├── level1_groundwater/         # M2/M3 GWL collector (m3_collect.py, collect_nationwide.py) & R01/R02 reconciliation
 ├── level2_rainfall/            # M4 Rainfall collector (collect_rainfall.py) & atomic partition exporter
 ├── level3_evapotranspiration/  # M5 ET collector (collect_et.py) & district coverage audits
 ├── level_nwdp_bulk/            # NWDP CKAN bulk downloader, MD5 verifier & overlap auditor
-├── level4_labels/              # M6 CGWB/state PDF parsers (list_parser.py), conflict audit & label merger
-├── level4_geography/           # M7 LGD crosswalks, Bharat Maps polygons & geometry_check.py
+├── level4_labels/              # M6 CGWB/state PDF parsers (list_parser.py, correct_labels.py) & label merger
+├── level4_geography/           # M7 LGD crosswalks, Bharat Maps polygons & geometry validation
 ├── level4_features/            # M8 feature schemas, alignment & builder modules
-├── offline_followup/           # Step 2–4 curation, QA, H12 dataset pipeline & regression tests
-├── model3_classification/      # M9–M12 classification models, baselines & evaluation
-├── tools/                      # Foundation & audit verifiers (verify_m0.py, verify_m1.py, run_m1_audit.py)
+├── offline_preparation/        # Shared modeling gates, metrics & grouped CV split helpers
+├── offline_followup/           # Steps 2–4 curation, datum/sign QA, H12 builder (step4_h12_dataset.py) & OCR tools
+├── level7b_more_data/          # [Local working tree, pending commit] IMD 0.25 deg rainfall & H12 extension
+├── level7c_features/           # Level 7C v2 feature builder, WorldPop/WorldCover zonal stats & EDA
+├── level7d_model/              # Level 7D hash-pinned nested CV, rolling backtests & v2 model evaluation
+├── level8a_kerala_review/      # Level 8A Kerala label/urban-unit/1-to-1 polygon audit & MAIN datasets
+├── level8b_tn_firkas/          # Level 8B Tamil Nadu boundary source-search gate & TNGIS/G.O. table audit
+├── model3_classification/      # M9–M12 v1/v2 training, packaging, strict predict.py, FastAPI app & Level 6 bundle builder
+├── models/
+│   ├── model3_h12_v2/          # Tracked default package (model.joblib, metadata.json, MODEL_CARD.md)
+│   └── model3_h12_v1/          # Tracked superseded v1 package (kept byte-identical for audit)
+├── notebooks/                  # Level 6 Colab demo notebook (raw & executed)
+├── demo_bundle.zip             # Self-contained Level 6 demo bundle (v1)
+├── reports/                    # Generated model reports, selection rules, EDA summaries & confusion/importance PNGs
+├── tools/                      # Foundation & audit verifiers (verify_m0.py, verify_m1.py, backup & QA scripts)
 ├── docs/
-│   ├── decisions/              # ADRs (ADR-0001 .. ADR-0017)
-│   ├── handoffs/               # Implementation handoffs & Step 1–3 technical reports
+│   ├── decisions/              # Architecture Decision Records (ADR-0001 .. ADR-0019)
+│   ├── handoffs/               # Implementation handoffs & Step 1–4 / Level 1–8B reports
 │   └── milestone_reports/      # Independent verification reports (ADR-0013)
 ├── data/                       # Git-ignored (raw, interim, processed, checkpoints, audits); schemas/READMEs tracked
-├── logs/                       # Git-ignored execution logs & locks
-└── models/                     # Git-ignored trained model artifacts
+├── data_backup/                # Git-ignored validated online SQLite checkpoint backups
+├── logs/                       # Git-ignored execution logs & process locks
+└── Manual/                     # Git-ignored manually downloaded portal files
 ```
 
 ---
 
-## 6. Developer Onboarding & Verification Commands
+## 8. Environments, Setup & Verification
 
-### Environments
-- **Primary runtime (`.venv`):** Python `3.13.14` (64-bit) backed by workspace-local `.python313/` ([ADR-0002](docs/decisions/ADR-0002-workspace-local-python.md)).
-- **Geometry runtime (`.venv_geo`):** Isolated environment with `shapely` and `pyproj` for polygon validation.
-- **ML runtime (`.venv_ml`):** Isolated environment for training and serving Model 3 (scikit-learn, pandas, NumPy, matplotlib, joblib, FastAPI, uvicorn); pinned in [`config/requirements_ml.txt`](config/requirements_ml.txt).
+### Isolated Virtual Environments
 
-### Verification Playbook
-```powershell
-# 1. Activate workspace virtual environment
-.venv\Scripts\Activate.ps1
-
-# 2. Foundation & audit checks
-python tools\verify_m0.py
-python tools\verify_m1.py
-
-# 3. Run all unit & regression test suites
-python -m unittest discover -s tools/tests -t . -v
-python -m unittest discover -s level4_labels/tests -t . -v
-python -m unittest discover -s level4_geography/tests -t . -v
-python -m unittest discover -s level4_features/tests -t . -v
-python -m unittest discover -s offline_followup/tests -t . -v
-
-# 4. Run Step 4 station QA & feasibility dry-run (read-only on all inputs)
-python -B -m offline_followup.step4_h12_dataset qa
-
-# 5. Level 1: re-validate a checkpoint backup, and re-verify the Rajasthan rainfall export (both read-only)
-python -B tools\level1_backup_checkpoints.py --verify data_backup\<timestamp>
-python -B tools\level1_verify_rainfall_export.py --state Rajasthan
-```
-
----
-
-## 7. Project Status & Multi-Agent Governance
-
-### Where the project stands (2026-12-10, after Level 1)
-- **Data has been collected.** India-WRIS, 1 January 2020 to late 2026, five states (Madhya Pradesh, Odisha,
-  Rajasthan, Tamil Nadu, Kerala): **29,209,952 groundwater readings**, **57,565,887 rainfall records** and 319,173
-  evapotranspiration records (about 87 million in all), from about 186,000 API requests. Collection is finished;
-  documented gaps remain (551 groundwater windows, 55 rainfall windows outside the pilot).
-- **Collection is closed.** The interrupted groundwater gap retry (run 477) is recorded ABANDONED by operator
-  decision; no further collection is authorized, and all 42 M3 authorization records are CLOSED (ADR-0018).
-- **Backed up.** Every SQLite checkpoint has a validated online backup in `data_backup/<timestamp>/`
-  (git-ignored). A verified copy of that backup is in the user's local OneDrive folder (`AquaViz_backup/`; cloud sync to be confirmed); `data\raw\`
-  (about 41 GB) still has no copy off this physical disk.
-- **Labels and geography** (Step 2) and **environmental QA** (Step 3) passed independent review with conditions.
-- **H12 dataset** (Step 4): builder implemented; operator approvals recorded on 2026-12-10; the feature table
-  has not been built yet, and Step 4 still needs independent verification.
-- **Models:** trained and evaluated in Levels 3–5 (2026-12-11); see *Model 3 classifier* below.
-- Details: [`docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md`](docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md) and
-  [`docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md`](docs/handoffs/AQUAVIZ_PROJECT_STATUS_REPORT_20261210.md).
-
-### Model 3 package (Levels 2–7E, 2026-12-11)
-- **Deployed package:** [`models/model3_h12_v2/`](models/model3_h12_v2/MODEL_CARD.md),
-  `classification-h12-v2-persistence-changerisk`. **It returns the last published official category
-  (persistence) plus a change-risk score.** No learned model beat persistence: the Level 7D selected model
-  (`random_forest|two_stage|none`, with the published prior as an input under ADR-0019) tied persistence in
-  development (macro-F1 0.847 vs 0.845) and lost the 2024 rolling backtest (0.001 vs 0.920, see the model card).
-  Scope: Madhya Pradesh / Odisha / Rajasthan BLOCKs; refit on 802 BLOCK-years 2022–2024. Without a published prior
-  it abstains. **It is not an official CGWB/GEC assessment.** Read the [model card](models/model3_h12_v2/MODEL_CARD.md).
-- **Superseded:** [`models/model3_h12_v1/`](models/model3_h12_v1/MODEL_CARD.md) (`classification-h12-v1`, environmental
-  features only; 2025 macro-F1 0.558 vs persistence 0.861). Kept unchanged for audit and still loadable.
-- **Numbers:** [`reports/FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md) (accuracy next to macro-F1 and
-  persistence in every table), [`reports/sih_slide_numbers.md`](reports/sih_slide_numbers.md),
-  [`reports/level7_results.md`](reports/level7_results.md).
-- **Inference:** `model3_classification/src/predict.py` (`load_classifier`; default v2), or the HTTP API:
-  ```powershell
-  .venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
-  # POST /classify {"geography": {...}, "target_year": 2026,
-  #                 "prior": {"category": "Safe", "assessment_year": 2024, "available_date": "2025-01-15"} | null,
-  #                 "features": {...26 numeric v2 names...}}; GET /health
-  ```
-  A prior published after the cutoff C(T) = 31 March T-1 is refused (HTTP 422); no prior returns
-  `ABSTAIN_NO_PUBLISHED_PRIOR`; states outside the pilot return `ABSTAIN_OUT_OF_SCOPE`. Set `AQUAVIZ_MODEL3_DIR`
-  to `models/model3_h12_v1` to serve v1.
-- **Rebuild / test:** v2 `.venv_ml\Scripts\python.exe -m model3_classification.src.h12_level7e_package train|card|report`
-  (v1: `h12_level5_package`); `.venv_ml\Scripts\python.exe -m unittest discover -s model3_classification/tests -t . -v`.
-- Handoffs: [`LEVEL2_DATASET`](docs/handoffs/LEVEL2_DATASET.md), [`LEVEL3_BASELINES`](docs/handoffs/LEVEL3_BASELINES.md),
-  [`LEVEL4_IMPROVE_VALIDATE`](docs/handoffs/LEVEL4_IMPROVE_VALIDATE.md), [`LEVEL5_PACKAGING`](docs/handoffs/LEVEL5_PACKAGING.md),
-  [`LEVEL7C_FEATURES_V2`](docs/handoffs/LEVEL7C_FEATURES_V2.md), [`LEVEL7D_MODEL_V2`](docs/handoffs/LEVEL7D_MODEL_V2.md),
-  [`LEVEL7E_PACKAGE_V2`](docs/handoffs/LEVEL7E_PACKAGE_V2.md).
-
-### Milestone Register (`MILESTONES.md`)
-| Milestone | Status | Notes |
+| Environment | Base / Packages | Purpose |
 |---|---|---|
-| **M0** — Project Foundation | `REVIEW PENDING` | Workspace, `.venv`, `AGENTS.md`/`CLAUDE.md`, `verify_m0.py` |
-| **M1** — Existing Code & Data Reuse | `COMPLETED` | Read-only audit of legacy holdings (`verify_m1.py` PASS) |
-| **M2** — Groundwater Collector Development | `COMPLETED` | Resumable checkpointed collector |
-| **M3** — Nationwide Groundwater Collection | `IN PROGRESS` | Queues finished; `28,207,703`-row reconciled 5-state export; run 477 ABANDONED; 4,154 windows still pending |
-| **M4** — Nationwide Rainfall Collection | `REVIEW PENDING` | Finished 2026-12-10; offline re-export verified against the checkpoint |
-| **M5** — Nationwide Evapotranspiration Collection | `REVIEW PENDING` | Finished; ET meaning unverified, disabled for the pilot |
-| **M6** — Official GEC Label Collection | `REVIEW PENDING` | Step 2 v2 labels; independent review CONDITIONAL PASS |
-| **M7** — Geographic & Assessment-Unit Matching | `REVIEW PENDING` | 2017 BLOCK polygons, strict point-in-polygon (S4-D2) |
-| **M8** — Cleaning & Feature Engineering | `IN PROGRESS` | Step 3 QA done; Step 4 H12 builder approved, not yet built |
-| **M9–M12** — Training, Improvement, Validation, Packaging | `REVIEW PENDING` | Levels 3–5 verified CONDITIONAL PASS (Level 6 demo not yet verified); Levels 7C–7E (v2 features, v2 models, v2 package = persistence + change-risk) not yet verified; M11 independence criterion not met |
+| **`.venv`** | Workspace-local `.python313/` (`Python 3.13.14` 64-bit, [`ADR-0002`](docs/decisions/ADR-0002-workspace-local-python.md)), stdlib only | Collectors, M0/M1 verifiers, label/geography prep, pipeline tests |
+| **`.venv_geo`** | `shapely>=2.0`, `pyproj>=3.6`, `pyarrow` | Polygon geometry validation, Step 4 / Level 7C / Level 8A spatial joins |
+| **`.venv_ml`** | Pinned in [`config/requirements_ml.txt`](config/requirements_ml.txt) (`scikit-learn==1.10.0`, `pandas==3.1.2`, `numpy==2.5.5`, `fastapi==0.165.0`, `uvicorn==0.55.0`, `nbconvert==7.18.0`, `joblib==1.6.0`, `matplotlib==3.11.2`) | Model training, evaluation, packaging, FastAPI serving & notebook execution |
 
-REVIEW PENDING means implemented and awaiting independent verification plus the user's authorization.
+### Verification & Test Playbook
 
-### Governance Rules ([AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) / [DATA_POLICY.md](DATA_POLICY.md))
-- **Independent Verification ([ADR-0013](docs/decisions/ADR-0013-claude-code-verification-workflow.md)):** Every implementation session hands off to a separate, fresh read-only verification session before operator approval.
-- **Immutability:** `data/raw/` and `data/checkpoints/*.sqlite` are never manually edited or overwritten. The one
-  recorded exception is the operator-authorized Level 1 change of `runs.run_id = 477` to `ABANDONED` in
-  `groundwater.sqlite` (one row; backed up first; see `docs/handoffs/LEVEL1_RUN_477_ABANDONED.md`).
-- **Read-Only Legacy Paths:** `E:\Aqua`, `E:\MODEL`, `E:\classification model`, `D:\AquaViz_*`, and `D:\ML_data` are strictly read-only.
-- **No Secrets in Git:** `.env`, credentials, tokens, `*.sqlite`, and large data/model binaries are excluded by [.gitignore](.gitignore).
+Run all commands from the repository root (`E:\classification`):
+
+```powershell
+# 1. Foundation & legacy-asset audit verifiers (read-only)
+.venv\Scripts\python.exe tools\verify_m0.py
+.venv\Scripts\python.exe tools\verify_m1.py
+
+# 2. Core, collector, label, geography & curation test suites (.venv)
+.venv\Scripts\python.exe -m unittest discover -s tools/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s level1_groundwater/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s level2_rainfall/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s level3_evapotranspiration/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s level4_labels/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s level4_geography/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s offline_followup/tests -t . -v
+.venv\Scripts\python.exe -m unittest discover -s level8b_tn_firkas/tests -t . -v
+
+# 3. Spatial & feature engineering test suites (.venv_geo)
+.venv_geo\Scripts\python.exe -m unittest discover -s level4_features/tests -t . -v
+.venv_geo\Scripts\python.exe -m unittest discover -s level7c_features/tests -t . -v
+.venv_geo\Scripts\python.exe -m unittest discover -s level8a_kerala_review/tests -t . -v
+
+# 4. ML, modeling, packaging & FastAPI test suites (.venv_ml)
+.venv_ml\Scripts\python.exe -m unittest discover -s model3_classification/tests -t . -v
+.venv_ml\Scripts\python.exe -m unittest discover -s level7d_model/tests -t . -v
+
+# 5. Read-only QA & integrity checks
+.venv\Scripts\python.exe -B -m offline_followup.step4_h12_dataset qa
+.venv\Scripts\python.exe -B tools\level1_backup_checkpoints.py --verify data_backup\<timestamp>
+.venv\Scripts\python.exe -B tools\level1_verify_rainfall_export.py --state Rajasthan
+```
+
+---
+
+## 9. Governance, Milestones & Documentation Index
+
+### Milestone Register ([`MILESTONES.md`](MILESTONES.md) / [`config/project.json`](config/project.json))
+
+| ID | Milestone | Status | Notes |
+|---|---|---|---|
+| **M0** | Project Foundation | `REVIEW PENDING` | Workspace, `.venv`, `AGENTS.md`/`CLAUDE.md`, `verify_m0.py` (`PASS`) |
+| **M1** | Existing Code and Data Reuse | `COMPLETED` | Read-only audit of legacy holdings (`verify_m1.py` `PASS`) |
+| **M2** | Groundwater Collector Development | `COMPLETED` | Operational completion; comprehensive final review open |
+| **M3** | Nationwide Groundwater Collection | `IN PROGRESS` | `28,207,703`-row reconciled 5-state export; Run 477 `ABANDONED`; `4,154` pending/retry windows |
+| **M4** | Nationwide Rainfall Collection | `REVIEW PENDING` | Finished `2026-12-10` (`57,565,887` rows); Rajasthan export verified against checkpoint |
+| **M5** | Nationwide Evapotranspiration Collection | `REVIEW PENDING` | Finished (`319,173` rows); ET semantics unverified, disabled for pilot |
+| **M6** | Official GEC Label Collection | `REVIEW PENDING` | Step 2 v2 labels (`8,870` rows); independent review `CONDITIONAL PASS` |
+| **M7** | Geographic and Assessment-Unit Matching | `REVIEW PENDING` | `BM_BLOCK_2017` polygons, strict point-in-polygon (`S4-D2`); TN Firka boundaries `BLOCKED` |
+| **M8** | Cleaning and Feature Engineering | `IN PROGRESS` | Step 3 QA `CONDITIONAL PASS`; Step 4 & Level 7C tables built (`REVIEW PENDING`) |
+| **M9** | Baseline Classification Training | `REVIEW PENDING` | Level 3 (`7399280`) verified `CONDITIONAL PASS` |
+| **M10** | Model Improvement | `REVIEW PENDING` | Level 4 verified `CONDITIONAL PASS`; Level 7D v2 evaluation pending verification |
+| **M11** | Independent Model Validation | `REVIEW PENDING` | Level 4 2025 one-shot scored; **M11 independence criterion not met** (same session as M9/M10) |
+| **M12** | Model Packaging and Integration | `REVIEW PENDING` | Level 5 (`v1`) verified `CONDITIONAL PASS`; Level 6 (Colab) & Level 7E (`v2`) pending verification |
+
+> `REVIEW PENDING` means implemented and awaiting independent verification ([`ADR-0013`](docs/decisions/ADR-0013-claude-code-verification-workflow.md)) plus operator authorization before transitioning to `COMPLETED`.
+
+### Multi-Agent & Data Policy Summary
+
+- **Independent Verification ([`ADR-0013`](docs/decisions/ADR-0013-claude-code-verification-workflow.md)):** Every implementation session hands off to a fresh, read-only verification session before operator approval.
+- **Read-Only Legacy Boundaries ([`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md)):** Older AquaViz holdings (`E:\Aqua`, `E:\MODEL`, `E:\classification model`, `D:\AquaViz_*`, `D:\ML_data`) are strictly read-only.
+- **No Secrets in Git ([`DATA_POLICY.md`](DATA_POLICY.md)):** Credentials, `.env` files, `*.sqlite` checkpoints, raw archives, and large binaries stay excluded via [`.gitignore`](.gitignore).
+
+### Key Technical Documents
+
+- **Governance & Policy:** [`AGENTS.md`](AGENTS.md) · [`CLAUDE.md`](CLAUDE.md) · [`DATA_POLICY.md`](DATA_POLICY.md) · [`PROJECT_SCOPE.md`](PROJECT_SCOPE.md) · [`MILESTONES.md`](MILESTONES.md)
+- **Key Architecture Decisions:** [`ADR-0017` (H12 Contract)](docs/decisions/ADR-0017-step1-approved-pilot-prediction-contract.md) · [`ADR-0018` (Post-Collection Rules)](docs/decisions/ADR-0018-level1-remediation-and-post-collection-foundation-rules.md) · [`ADR-0019` (Prior & v2 Covariates)](docs/decisions/ADR-0019-prior-category-and-v2-features.md)
+- **Model & Evaluation Reports:** [`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md) · [`v2 MODEL_CARD`](models/model3_h12_v2/MODEL_CARD.md) · [`v1 MODEL_CARD`](models/model3_h12_v1/MODEL_CARD.md) · [`level7_results.md`](reports/level7_results.md) · [`level4_results.md`](reports/level4_results.md) · [`level3_results.md`](reports/level3_results.md)
+- **Recent Handoffs:** [`LEVEL1_SECURE_AND_UNBLOCK.md`](docs/handoffs/LEVEL1_SECURE_AND_UNBLOCK.md) · [`LEVEL5_PACKAGING.md`](docs/handoffs/LEVEL5_PACKAGING.md) · [`LEVEL6_COLAB_DEMO.md`](docs/handoffs/LEVEL6_COLAB_DEMO.md) · [`LEVEL7C_FEATURES_V2.md`](docs/handoffs/LEVEL7C_FEATURES_V2.md) · [`LEVEL7D_MODEL_V2.md`](docs/handoffs/LEVEL7D_MODEL_V2.md) · [`LEVEL7E_PACKAGE_V2.md`](docs/handoffs/LEVEL7E_PACKAGE_V2.md) · [`LEVEL8A_KERALA_REVIEW.md`](docs/handoffs/LEVEL8A_KERALA_REVIEW.md) · [`LEVEL8B_TAMIL_NADU_FIRKAS.md`](docs/handoffs/LEVEL8B_TAMIL_NADU_FIRKAS.md)

@@ -73,6 +73,18 @@ def main() -> int:
                 out.append({"layer_id": "BM_BLOCK_2017", "state_file": bf.name, "code": ft["properties"].get("block_lgd"),
                             "valid": "YES" if ok else "NO", "reason": "" if ok else explain_validity(g),
                             "area_km2": round(km2(g), 2), "share_inside_district_pct": share})
+        sf = BASE / "BM_SUBDISTRICT_KARNATAKA" / state_file.name
+        if sf.is_file():
+            for ft in features(sf):
+                g = shape(ft["geometry"])
+                ok = g.is_valid
+                gv = g if ok else make_valid(g)
+                d = dist.get(ft["properties"].get("Dist_LGD"))
+                share = round(100 * gv.intersection(d).area / gv.area, 2) if d is not None and gv.area > 0 else ""
+                out.append({"layer_id": "BM_SUBDISTRICT_KARNATAKA", "state_file": sf.name,
+                            "code": ft["properties"].get("Subdt_LGD"),
+                            "valid": "YES" if ok else "NO", "reason": "" if ok else explain_validity(g),
+                            "area_km2": round(km2(g), 2), "share_inside_district_pct": share})
         print(state_file.name, len(out), flush=True)
     p = ROOT / CFG["storage"]["audit_dir"] / "geometry_validity.csv"
     p.parent.mkdir(parents=True, exist_ok=True)

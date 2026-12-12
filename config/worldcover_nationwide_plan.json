@@ -1,0 +1,38 @@
+{
+  "job_id": "L7C-WORLDCOVER-ALL-INDIA",
+  "owner": "Implementation session (operator-authorized 2026-12-12)",
+  "authorization": "Operator, 2026-12-12: expand remaining ESA WorldCover 10m tiles (2020 v100 & 2021 v200) from the 4-state subset to all 36 States & Union Territories of India.",
+  "written_before_first_request": true,
+  "delegate_plan": "config/level7c_static_layers_plan.json",
+  "sources": {
+    "ESA_WORLDCOVER_2020_V100": {
+      "url_pattern": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_{tile}_Map.tif",
+      "allowed_hosts": ["esa-worldcover.s3.eu-central-1.amazonaws.com"]
+    },
+    "ESA_WORLDCOVER_2021_V200": {
+      "url_pattern": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{tile}_Map.tif",
+      "allowed_hosts": ["esa-worldcover.s3.eu-central-1.amazonaws.com"]
+    }
+  },
+  "scope": {
+    "geography": "All 36 States and Union Territories of India (BharatMaps BM_DISTRICT_CURRENT union bbox lon 68.18..97.41 E, lat 6.75..37.09 N)",
+    "worldcover_tiles": [
+      "N06E072", "N06E075", "N06E078", "N06E093",
+      "N09E072", "N09E075", "N09E078", "N09E090", "N09E093",
+      "N12E072", "N12E075", "N12E078", "N12E090", "N12E093",
+      "N15E072", "N15E075", "N15E078", "N15E081",
+      "N18E069", "N18E072", "N18E075", "N18E078", "N18E081", "N18E084", "N18E087",
+      "N21E066", "N21E069", "N21E072", "N21E075", "N21E078", "N21E081", "N21E084", "N21E087", "N21E090", "N21E093",
+      "N24E066", "N24E069", "N24E072", "N24E075", "N24E078", "N24E081", "N24E084", "N24E087", "N24E090", "N24E093",
+      "N27E069", "N27E072", "N27E075", "N27E078", "N27E081", "N27E084", "N27E087", "N27E090", "N27E093", "N27E096",
+      "N30E072", "N30E075", "N30E078", "N30E081",
+      "N33E072", "N33E075", "N33E078",
+      "N36E072", "N36E075"
+    ]
+  },
+  "archive": {
+    "raw_dir": "data/raw/static_layers/worldcover",
+    "manifest": "data/raw/static_layers/download_manifest.jsonl",
+    "rule": "Delegates to level7c_features.static_download.fetch_file (.part -> SHA-256 -> atomic rename; existing files skipped without re-fetching)."
+  }
+}

@@ -30,7 +30,7 @@ def plan(cfg: dict, unit_types: dict, lgd_states: list, stored_districts: dict) 
     for yr, m in unit_types.items():
         for st, t in m.items():
             by_state.setdefault(st, set()).add(t)
-    out = {"lgd_lists": {}, "bm_block_states": [], "bm_district_states": []}
+    out = {"lgd_lists": {}, "bm_block_states": [], "bm_district_states": [], "bm_subdistrict_karnataka_states": []}
     for s in lgd_states:
         name = s["stateNameEnglish"].strip()
         if name in cfg["m7_states"] or name not in by_state:
@@ -38,9 +38,11 @@ def plan(cfg: dict, unit_types: dict, lgd_states: list, stored_districts: dict) 
         kinds = sorted({LIST_FOR_TYPE[t] for t in by_state[name]})
         out["lgd_lists"][name] = {"state_code": s["stateCode"], "lists": kinds,
                                   "district_list_stored": s["stateCode"] in stored_districts}
-        if "BLOCK" in by_state[name]:
-            out["bm_block_states"].append(name)
+        # Collect BM_BLOCK_2017 for all non-M7 states in the layer (needed for pending BLOCK coverage & TALUK/BLOCK states)
+        out["bm_block_states"].append(name)
         out["bm_district_states"].append(name)
+        if name == "Karnataka":
+            out["bm_subdistrict_karnataka_states"].append(name)
     return out
 
 
@@ -87,7 +89,10 @@ def run(root: Path, cfg: dict, unit_types: dict, log, max_requests: int | None =
                     return {"stopped": "max_requests", **summary}
         summary["lgd"][name] = {"districts": len(districts), "lists": p["lists"], "results": got}
         log(f"LGD {name}: {len(districts)} districts {p['lists']} {got}")
-    for lid, states_for in (("BM_BLOCK_2017", P["bm_block_states"]), ("BM_DISTRICT_CURRENT", P["bm_district_states"])):
+    bm_targets = [("BM_BLOCK_2017", P["bm_block_states"]), ("BM_DISTRICT_CURRENT", P["bm_district_states"])]
+    if "BM_SUBDISTRICT_KARNATAKA" in cfg.get("boundary_layers", {}):
+        bm_targets.append(("BM_SUBDISTRICT_KARNATAKA", P["bm_subdistrict_karnataka_states"]))
+    for lid, states_for in bm_targets:
         L = cfg["boundary_layers"][lid]
         svc, n, fld = L["service"], L["layer"], L["state_field"]
         f.fetch(f"BM:{lid}:layer_metadata", f"{svc}/{n}?f=json", None, f"bharatmaps/{lid}/layer_metadata.json")

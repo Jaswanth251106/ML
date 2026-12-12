@@ -93,11 +93,16 @@ def process(cfg: Settings, a) -> dict:
                 and (not a.resource_ids or r["resource_id"] in a.resource_ids)]
     finally:
         bulk.close()
+    gw_start_raw = getattr(a, "gw_start", None)
+    gw_start_date = date.fromisoformat(gw_start_raw) if gw_start_raw else None
     with ck.NwdpCheckpoint(cfg.p("processing_checkpoint")) as pc:
         for r in todo:
             prev = pc.con.execute("SELECT * FROM processing WHERE download_id=?", (r["download_id"],)).fetchone()
+            reprocess_pre = bool(gw_start_date and r["dataset_kind"] == "groundwater"
+                                 and (prev["rows_before_target"] or 0) > 0) if prev else False
             if prev and prev["sha256"] == r["sha256"] and prev["code_version"] == CODE_VERSION \
-                    and prev["state"] in ("NORMALIZED", "UNSUPPORTED_SCHEMA", "NO_DATA_ROWS"):
+                    and prev["state"] in ("NORMALIZED", "UNSUPPORTED_SCHEMA", "NO_DATA_ROWS") \
+                    and not reprocess_pre:
                 out["skipped_unchanged"] += 1
                 continue
             raw = cfg.root / r["raw_rel"]
@@ -117,8 +122,9 @@ def process(cfg: Settings, a) -> dict:
                 out["failed"] += 1
                 continue
             print(f"process {r['dataset_kind']} {r['resource_name']} ({n / 1e6:,.1f} MB)", flush=True)
+            t_start = gw_start_date if (gw_start_date and r["dataset_kind"] == "groundwater") else cfg.target_start
             try:
-                res = nz.normalize_file(raw, dict(r), r["sha256"], cfg.p("processed_dir"), cfg.target_start,
+                res = nz.normalize_file(raw, dict(r), r["sha256"], cfg.p("processed_dir"), t_start,
                                         today_ist(), cfg.raw["processing"]["csv_encodings"],
                                         int(cfg.raw["processing"]["max_future_days"]))
             except Exception as e:                                   # recorded, the run continues

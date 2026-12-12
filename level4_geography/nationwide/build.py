@@ -194,7 +194,8 @@ def district_refs(lgd: dict, bm_dist: dict, bm_block: dict) -> dict:
     return refs
 
 
-def unit_ref(lgd: dict, kind: str, district_codes: list, bm_block: dict | None = None) -> Reference:
+def unit_ref(lgd: dict, kind: str, district_codes: list, bm_block: dict | None = None,
+             bm_sub: dict | None = None) -> Reference:
     R = Reference()
     for dc in district_codes:
         for e in lgd[kind].get(dc) or []:
@@ -207,6 +208,12 @@ def unit_ref(lgd: dict, kind: str, district_codes: list, bm_block: dict | None =
             for r in recs:
                 if code in R.entities and r["attributes"].get("block_name"):
                     R.add_alt(code, str(r["attributes"]["block_name"]).strip(), "Bharat Maps BM_BLOCK_2017.block_name")
+    if kind == "subdistricts" and bm_sub:
+        for code, recs in bm_sub.items():
+            for r in recs:
+                if code in R.entities and r["attributes"].get("sdtname"):
+                    R.add_alt(code, str(r["attributes"]["sdtname"]).strip(),
+                              "Bharat Maps BM_SUBDISTRICT_KARNATAKA.sdtname")
     return R
 
 
@@ -220,14 +227,16 @@ def run(root: Path, cfg: dict, unit_types: dict, log) -> dict:
     convert = {tag(s) for s in st_code if s not in m7_states}
     bm_block = index_layer(root, cfg, "BM_BLOCK_2017", "block_lgd", convert, log)
     bm_dist = index_layer(root, cfg, "BM_DISTRICT_CURRENT", "dist_lgd", convert, log)
+    bm_sub = index_layer(root, cfg, "BM_SUBDISTRICT_KARNATAKA", "Subdt_LGD", convert, log)
     validity = load_validity(root, cfg)
     GUARD.check("after boundary index")
     log(f"LGD: {len(lgd['districts'])} states' district lists, {len(lgd['blocks'])} block lists, "
-        f"{len(lgd['subdistricts'])} sub-district lists; BM 2017 blocks {len(bm_block)}, BM districts {len(bm_dist)}")
+        f"{len(lgd['subdistricts'])} sub-district lists; BM 2017 blocks {len(bm_block)}, "
+        f"BM districts {len(bm_dist)}, BM KA subdistricts {len(bm_sub)}")
     drefs = district_refs(lgd, bm_dist, bm_block)
     dist_of_state = {sc: [d["districtCode"] for d in ds] for sc, ds in lgd["districts"].items()}
     block_ref = {sc: unit_ref(lgd, "blocks", dl, bm_block) for sc, dl in dist_of_state.items()}
-    sub_ref = {sc: unit_ref(lgd, "subdistricts", dl) for sc, dl in dist_of_state.items()}
+    sub_ref = {sc: unit_ref(lgd, "subdistricts", dl, bm_sub=bm_sub) for sc, dl in dist_of_state.items()}
     block_district = {e["blockCode"]: dc for dc, es in lgd["blocks"].items() for e in (es or [])}
     new_blocks_in_district = collections.defaultdict(list)
     for dc, es in lgd["blocks"].items():
@@ -293,7 +302,7 @@ def run(root: Path, cfg: dict, unit_types: dict, log) -> dict:
         if o["official_unit_id_type"] == "LGD_DISTRICT" and o["identity_status"] == "IDENTITY_VERIFIED":
             dist_units[(o["state"], o["assessment_year"], o["assessment_series"])].add(o["official_unit_id"])
     for o in rows:
-        geometry(o, bm_block, bm_dist, validity, block_district, new_blocks_in_district, dist_units, dist_of_state)
+        geometry(o, bm_block, bm_dist, validity, block_district, new_blocks_in_district, dist_units, dist_of_state, bm_sub=bm_sub)
         linkage(o, m7_states)
     GUARD.check("before writing")
     wr(pdir / "label_geography_crosswalk.csv", rows, COLS)
@@ -398,7 +407,8 @@ def _apply(o, m, kind, name_of, scope) -> dict:
     return o
 
 
-def geometry(o, bm_block, bm_dist, validity, block_district, new_blocks, dist_units, dist_of_state) -> None:
+def geometry(o, bm_block, bm_dist, validity, block_district, new_blocks, dist_units, dist_of_state,
+             bm_sub=None) -> None:
     dc = o["district_lgd_code"]
     try:
         dci = int(dc)
@@ -482,6 +492,30 @@ def geometry(o, bm_block, bm_dist, validity, block_district, new_blocks, dist_un
             o["review_reason"] = (o["review_reason"] + "; " if o["review_reason"] else "") + \
                 f"{len(covered)} district units vs {len(all_d)} current LGD districts: boundaries may have changed"
         return
+    if t == "LGD_SUBDISTRICT" and bm_sub:
+        f = bm_sub.get(uid)
+        if f:
+            a = f[0]["attributes"]
+            v = validity.get(("BM_SUBDISTRICT_KARNATAKA", str(uid)))
+            risks = []
+            if len(f) > 1:
+                risks.append(f"{len(f)} polygons carry this LGD code")
+            if a.get("Dist_LGD") != dci:
+                risks.append(f"polygon district LGD {a.get('Dist_LGD')} differs from current district {dci}")
+            if v is None:
+                risks.append("polygon validity not checked")
+            elif v["valid"] != "YES":
+                risks.append(f"polygon invalid in source ({v['reason']})")
+            if v and v.get("share_inside_district_pct") not in (None, "") and float(v["share_inside_district_pct"]) < 98:
+                risks.append(f"only {v['share_inside_district_pct']}% of the polygon inside its district polygon")
+            o.update({"geometry_source": "BM_SUBDISTRICT_KARNATAKA",
+                      "geometry_source_vintage": "BharatMaps Karnataka SubDistrict (with Subdt_LGD)",
+                      "geometry_reference": f"{f[0]['geojson_file']} Subdt_LGD={uid}",
+                      "geometry_temporal_risk": "LOW" if not risks else "MEDIUM",
+                      "geometry_status": "GEOMETRY_CERTIFIED" if not risks else "GEOMETRY_REVIEW"})
+            if risks:
+                o["review_reason"] = (o["review_reason"] + "; " if o["review_reason"] else "") + "; ".join(risks)
+            return
     o["geometry_status"] = "GEOMETRY_UNAVAILABLE_NO_OFFICIAL_SUBDISTRICT_POLYGON"
 
 

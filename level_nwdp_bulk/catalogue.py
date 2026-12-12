@@ -33,7 +33,7 @@ STATE_CODES = {"_an_": "Andaman And Nicobar Islands", "_ap_": "Andhra Pradesh", 
                "_ts_": "Telangana", "_tr_": "Tripura", "_up_": "Uttar Pradesh", "_uk_": "Uttarakhand",
                "_ut_": "Uttarakhand", "_wb_": "West Bengal"}
 
-GW_PACKAGE = re.compile(r"(ground-water-level|^gwl-|well-water-level|ground-water-telemetry|ground-water-manual)")
+GW_PACKAGE = re.compile(r"(ground-water-level|^gwl-|well-water-level|ground-water-telemetry|ground-water-manual|^andhra-pradesh-gw-sf$)")
 RAIN_PACKAGE = re.compile(r"rainfall")
 PERIOD = [re.compile(r"\((\d{4})\s*-\s*(\d{4})\)"), re.compile(r"[_ ](\d{4})[_\- ]+(\d{4})(?:\D|$)"),
           re.compile(r"\((\d{4})\)")]

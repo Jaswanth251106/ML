@@ -1,0 +1,27 @@
+{
+  "job_id": "L7B-IMD-RF25-2018-2026",
+  "milestone": "Level 7B (operator-approved 2026-12-11)",
+  "owner": "Claude Code Level 7B implementation session",
+  "authorization": "Operator, 2026-12-11: network downloads ONLY from IMD gridded daily rainfall 0.25 degree (imdpune.gov.in, or the imdlib package) for 2018-2026. Pace downloads, archive raw files with SHA-256, never overwrite.",
+  "source": {
+    "name": "IMD New High Spatial Resolution (0.25 x 0.25 degree) Daily Gridded Rainfall, yearly binary",
+    "issuing_body": "India Meteorological Department, Climate Monitoring and Prediction Group, Pune",
+    "page": "https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_Bin.html",
+    "request": "HTTP POST https://www.imdpune.gov.in/cmpg/Griddata/rainfall.php, form field rain=<year> (the page's own download form)",
+    "format": "float32 little-endian, 365/366 records per file, each record 135 (lon 66.5..100.0 E) x 129 (lat 6.5..38.5 N), longitude fastest, south to north; unit mm/day; missing -999",
+    "reference": "Pai et al. 2014, MAUSAM 65(1):1-18 (ref_paper_MAUSAM.pdf on the page)"
+  },
+  "scope": {
+    "years_authorized": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+    "years_offered_by_source_on_2026-12-11": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "geography": "whole IMD India grid (the source serves only whole-India yearly files); block aggregation later restricted to Madhya Pradesh, Odisha, Rajasthan, Tamil Nadu, Kerala",
+    "allowed_hosts": ["www.imdpune.gov.in", "imdpune.gov.in"]
+  },
+  "pacing": {"min_seconds_between_requests": 30, "max_attempts_per_year": 2, "parallel_requests": 1},
+  "archive": {
+    "raw_dir": "data/raw/imd_gridded_rainfall/rf25_binary",
+    "manifest": "data/raw/imd_gridded_rainfall/rf25_binary/download_manifest.jsonl",
+    "rule": "write to .part, validate size = 69,660 x days bytes, SHA-256, then rename; an existing final file is never overwritten (re-hash only)"
+  },
+  "separation": "NEW source 'IMD_RF25_GRIDDED'. Never merged with India-WRIS station rainfall (data/raw/rainfall, step3_mps_daily_v3)."
+}

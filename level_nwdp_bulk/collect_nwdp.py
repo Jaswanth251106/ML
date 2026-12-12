@@ -87,6 +87,7 @@ def main(argv=None, fetch=None) -> int:
     ap.add_argument("--resource-ids", nargs="+", default=None)
     ap.add_argument("--max-files", type=int, default=None)
     ap.add_argument("--max-gb", type=float, default=None)
+    ap.add_argument("--gw-start", type=str, default=None, help="Optional YYYY-MM-DD start date override for groundwater normalization")
     a = ap.parse_args(argv)
     cfg = settings.load(a.config)
     if a.status:

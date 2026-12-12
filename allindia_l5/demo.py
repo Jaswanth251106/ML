@@ -37,7 +37,10 @@ FILES = {"model/TIER_A_model.joblib": PKG / "TIER_A_model.joblib", "model/metada
          "code/model3_classification/src/predict.py": ROOT / "model3_classification/src/predict.py",
          "contract/aquaviz_model_response_v1.json": ROOT / "docs/contracts/aquaviz_model_response_v1.json",
          "reports/final_model_metrics_v3.csv": METRICS,
-         "reports/prospective_2026_manifest.json": ROOT / "reports/prospective_2026/manifest.json"}
+         "reports/prospective_2026_manifest.json": ROOT / "reports/prospective_2026/manifest.json",
+         # Level 6 v3 demo upgrade: the map and the frozen 2026 predictions (watch list), both hash-checked
+         "reports/aquaviz_units_v3.geojson": ROOT / "reports/aquaviz_units_v3.geojson",
+         "reports/predictions_2026.csv": ROOT / "reports/prospective_2026/predictions_2026.csv"}
 
 
 def sha(p: Path) -> str:
@@ -93,7 +96,9 @@ no gridded model beat it; Tier C: official history only, no evaluated model. Thi
 file `FINAL_MODEL_REPORT.md` is generated from."""),
         _md("## (a) Configuration"),
         _code("""import os
-# CONFIGURATION: where demo_bundle.zip is: a Google Drive path (Drive is mounted for you) or an https URL to the zip.
+# CONFIGURATION: where demo_bundle.zip is, either a Google Drive path (Drive is mounted for you) or an https URL.
+# The Drive path depends on YOUR Drive folders: open the Files pane, right-click the zip, "Copy path", paste it here.
+# Examples: /content/drive/MyDrive/AquaViz/demo_bundle.zip   or   /content/drive/MyDrive/MyDrive/AquaViz/demo_bundle.zip
 BUNDLE_SOURCE = os.environ.get("AQUAVIZ_DEMO_BUNDLE", "/content/drive/MyDrive/AquaViz/demo_bundle.zip")"""),
         _md("## (b) Install the pinned libraries (the model was trained with exactly these)"),
         _code(f"""import importlib.metadata as md, subprocess, sys
@@ -107,7 +112,9 @@ def _v(name):
 need = [p for p in PINS if _v(p.split("==")[0]) != p.split("==")[1]]
 if need:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *need])
-print("pins ok" if not need else f"installed {need}")"""),
+print("pins ok" if not need else f"installed {need}")
+if need:
+    print("If versions were changed, click Runtime > Restart session, then Run all again.")"""),
         _md("## (c) Load and verify `demo_bundle.zip`"),
         _code("""import hashlib, json, shutil, urllib.request, zipfile
 from pathlib import Path
@@ -132,6 +139,7 @@ print("bundle", man["model_version"], "files verified:", len(man["files"]))"""),
         _code("""import csv
 for r in csv.DictReader(open(B / "reports/final_model_metrics_v3.csv")):
     print("METRIC| " + " | ".join(r.values()) + " |")"""),
+        *visual_cells(),
         _md("## (e) Load the v3 classifier: served category = persistence; change risk reproduces the frozen 2026 file"),
         _code("""import sys
 sys.path.insert(0, str(B / "code"))
@@ -184,6 +192,110 @@ except P.InputError as e:
     return NB
 
 
+def visual_cells() -> list[dict]:
+    """Level 6 v3 demo upgrade: chart, map, watch list, each with a 'How to read this' cell. Reads bundle files only."""
+    return [
+        _md("## (d.1) Tier A, one-shot 2025 test (SEALED): macro-F1 and accuracy per method"),
+        _code("""import csv
+import matplotlib.pyplot as plt
+rows = [r for r in csv.DictReader(open(B / "reports/final_model_metrics_v3.csv")) if r["tier"] == "A" and r["group"] == "sealed"]
+names = [r["model"].replace("selected:", "") for r in rows]
+f1 = [float(r["macro_f1"]) for r in rows]
+acc = [float(r["accuracy"]) for r in rows]
+x = range(len(rows))
+fig, ax = plt.subplots(figsize=(9, 4))
+b1 = ax.bar([i - 0.2 for i in x], f1, 0.4, label="macro-F1", color="#90a4ae")
+b2 = ax.bar([i + 0.2 for i in x], acc, 0.4, label="accuracy", color="#cfd8dc")
+for i, n in enumerate(names):
+    if n == "persistence":                                  # the method v3 serves
+        for b in (b1[i], b2[i]):
+            b.set_color("#1565c0"); b.set_edgecolor("black"); b.set_linewidth(1.5)
+ax.set_xticks(list(x), [n + ("\\n(served by v3)" if n == "persistence" else "") for n in names])
+ax.set_ylim(0, 1); ax.set_ylabel("score"); ax.legend(loc="upper left")
+ax.set_title(f"Tier A, 2025 SEALED one-shot test ({rows[0]['n']} units; not blind)")
+for i, (a, b) in enumerate(zip(f1, acc)):
+    ax.text(i - 0.2, a + 0.01, f"{a:.3f}", ha="center", fontsize=8); ax.text(i + 0.2, b + 0.01, f"{b:.3f}", ha="center", fontsize=8)
+plt.tight_layout(); plt.show()
+print("CHART", "; ".join(f"{n}: macro-F1 {a:.3f}, accuracy {b:.3f}" for n, a, b in zip(names, f1, acc)))"""),
+        _md("""**How to read this.** Each pair of bars is one method scored once on the same 2025 Tier A units, which no
+method was fitted on. Macro-F1 weighs the four classes equally, so it rewards getting the rare Critical and
+Over-Exploited units right. Accuracy is dominated by the many Safe units. **Persistence** (blue: "the category stays
+what was last published") beats the random forest `rf|none` on both. That is why v3 serves persistence. The
+numbers are the same as in `FINAL_MODEL_REPORT.md`. The test was one-shot but not blind: sealed class counts were
+seen in Level 2."""),
+        _md("## (d.2) Map: every certified unit, coloured by the category v3 serves for 2026"),
+        _code("""import csv, json
+fc = json.loads((B / "reports/aquaviz_units_v3.geojson").read_text())
+assert hashlib.sha256((B / "reports/predictions_2026.csv").read_bytes()).hexdigest() == \\
+    json.loads((B / "reports/prospective_2026_manifest.json").read_text())["predictions"]["sha256"], "not the frozen file"
+pred = list(csv.DictReader(open(B / "reports/predictions_2026.csv")))
+ranked = sorted((p for p in pred if p["tier"] == "A" and p["change_risk"]), key=lambda p: -float(p["change_risk"]))
+WATCH = {p["unit_key"] or "RECORD:" + p["row_id"] for p in ranked[:20]}        # the watch list below, outlined in red
+COLOURS = {"Safe": "#2e7d32", "Semi-Critical": "#f9a825", "Critical": "#ef6c00", "Over-Exploited": "#6a1b9a", None: "#bdbdbd"}
+def colour(props):
+    return COLOURS.get(props.get("predicted_category_2026"), COLOURS[None])
+for f in fc["features"]:
+    pr = f["properties"]
+    pr["category"] = pr.get("predicted_category_2026") or "no prediction"
+    pr["change risk"] = "" if pr.get("change_risk_2026") is None else f"{pr['change_risk_2026']:.3f}"
+try:
+    import folium
+    m = folium.Map(location=[22.5, 80.0], zoom_start=5, tiles="cartodbpositron")
+    folium.GeoJson(fc, name="AquaViz v3 units",
+                   style_function=lambda f: {"fillColor": colour(f["properties"]), "fillOpacity": 0.7,
+                                             "color": "red" if f["properties"]["unit_id"] in WATCH else "#616161",
+                                             "weight": 3 if f["properties"]["unit_id"] in WATCH else 0.3},
+                   popup=folium.GeoJsonPopup(fields=["unit_name", "state", "tier", "category", "change risk"],
+                                             aliases=["Unit", "State", "Tier", "Category served 2026", "Change risk"])).add_to(m)
+    print(f"MAP folium: {len(fc['features'])} units, {len(WATCH)} watch-list units outlined in red")
+    display(m)
+except ImportError:
+    import matplotlib.pyplot as plt
+    try:
+        import geopandas as gpd
+        gdf = gpd.GeoDataFrame.from_features(fc["features"], crs="EPSG:4326")
+        ax = gdf.plot(color=[colour(p) for p in gdf.to_dict("records")], edgecolor="#616161", linewidth=0.1, figsize=(9, 9))
+        gdf[gdf["unit_id"].isin(WATCH)].boundary.plot(ax=ax, color="red", linewidth=1.5)
+        how = "geopandas"
+    except ImportError:                                     # no folium, no geopandas: draw the rings with matplotlib
+        from matplotlib.collections import PolyCollection
+        polys, face, edge = [], [], []
+        for f in fc["features"]:
+            g = f["geometry"]
+            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                polys.append(poly[0]); face.append(colour(f["properties"]))
+                edge.append("red" if f["properties"]["unit_id"] in WATCH else "#616161")
+        fig, ax = plt.subplots(figsize=(9, 9))
+        ax.add_collection(PolyCollection(polys, facecolors=face, edgecolors=edge, linewidths=[1.5 if e == "red" else 0.1 for e in edge]))
+        ax.autoscale(); ax.set_aspect("equal")
+        how = "matplotlib"
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=c, label=k or "no prediction") for k, c in COLOURS.items()] +
+              [Patch(facecolor="none", edgecolor="red", label="watch list (top-20 change risk)")], loc="lower left", fontsize=8)
+    ax.set_title("AquaViz v3: category served for 2026 (static map; install folium for the interactive one)")
+    ax.set_axis_off(); plt.show()
+    print(f"MAP {how} (static): {len(fc['features'])} units, {len(WATCH)} watch-list units outlined in red")"""),
+        _md("""**How to read this.** Each shape is one official assessment unit with a certified polygon: Tier A and Tier B.
+Tier C units have no certified polygon and are not drawn. The fill is the category v3 serves for 2026, which is the
+last category published by 31 March 2025 (persistence). Grey units have none: no assessment, or a Saline one. **Red
+outlines** mark the 20 watch-list units below. In the interactive map (folium, preinstalled in Colab), click a unit
+for its name, state, tier, category and change risk. This is a screening view, not an official CGWB/GEC map."""),
+        _md("## (d.3) Watch list: the 20 Tier A units with the highest 2026 change risk"),
+        _code("""print(f"{'#':>2}  {'unit':<26} {'state':<16} {'category served 2026':<21} {'2025 assessment':<16} change risk")
+for i, p in enumerate(ranked[:20], 1):
+    print(f"{i:>2}  {p['unit_name'][:26]:<26} {p['state'][:16]:<16} {p['prior_published_category']:<21} "
+          f"{p['last_category']:<16} {float(p['change_risk']):.3f}")
+print(f"WATCH {len(ranked[:20])} units (of {len(ranked)} Tier A units with a change risk)")
+print("Note: the change risk is uncalibrated: a screening hint for where to look first, not a probability.")"""),
+        _md("""**How to read this.** The change risk is 1 − P(last published category). It comes from the `rf|none` model,
+which lost to persistence on the 2025 test but ranks changes better than chance: change PR-AUC 0.376 vs 0.071 in
+development and 0.173 vs 0.080 on 2025. It is **uncalibrated**: 0.78 does not mean a 78 % chance. Use it only to
+order units for a closer look. "Category served 2026" is what v3 returns (published by 31 March 2025). "2025
+assessment" was published after that cutoff, so v3 does not use it for 2026. Where the two differ, the unit has
+already moved once."""),
+    ]
+
+
 def cmd_check() -> dict:
     env = dict(os.environ, AQUAVIZ_DEMO_BUNDLE=str(ZIP))
     try:
@@ -198,11 +310,15 @@ def cmd_check() -> dict:
     report = FINAL.read_text(encoding="utf-8")
     missing = [l for l in shown if "| " + l not in report]
     gold = re.search(r"GOLDEN (\d+)/(\d+)", text)
+    watch = re.search(r"WATCH (\d+) units", text)
     res = {"cells_with_errors": len(errs), "metric_rows_shown": len(shown), "metric_rows_not_in_report": missing,
            "golden": gold.group(0) if gold else None, "refusal_shown": "REFUSED:" in text,
-           "contract_validated": "contract validated" in text}
+           "contract_validated": "contract validated" in text,
+           "chart_shown": "CHART " in text and any(o.get("output_type") == "display_data" for c in nb["cells"] for o in c.get("outputs", [])),
+           "map_shown": next((l for l in text.splitlines() if l.startswith("MAP ")), None),
+           "watch_list_rows": int(watch.group(1)) if watch else 0}
     ok = not errs and shown and not missing and gold and gold.group(1) == gold.group(2) and res["refusal_shown"] \
-        and res["contract_validated"]
+        and res["contract_validated"] and res["chart_shown"] and res["map_shown"] and res["watch_list_rows"] == 20
     print(json.dumps(res, indent=1))
     if not ok:
         raise SystemExit("notebook check FAILED")

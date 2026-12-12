@@ -1,5 +1,26 @@
 # Handoff Report — ALL-INDIA Level 5: package, integrate, and test on the future
 
+## 0c. Level 6 v3 demo upgrade, 2026-12-12 (operator approved; same session as 0 and 0b)
+
+No retraining, no model or prediction change, no network request from project code. `reports/prospective_2026/` is byte-identical to the freeze `e6d596e` (`git diff e6d596e -- reports/prospective_2026` is empty).
+
+- `demo_bundle.zip` now also carries `reports/aquaviz_units_v3.geojson` and `reports/predictions_2026.csv` (a copy of the frozen file), each with its SHA-256 in the bundle manifest. The notebook checks the predictions hash against the frozen manifest before using the file.
+- After section (d) the notebook adds:
+  - (d.1) a matplotlib chart of Tier A SEALED 2025 macro-F1 and accuracy per method, with persistence highlighted;
+  - (d.2) a map: folium, then geopandas, then a static matplotlib fallback. It is coloured by served category, and the top-20 change-risk units are outlined in red;
+  - (d.3) a top-20 watch list with a note that the risk is uncalibrated.
+  
+  Each visual is followed by a "How to read this" cell.
+- The BUNDLE_SOURCE comment explains that the Drive path varies. The pip cell prints the restart hint when it changed versions.
+- Executed locally with nbconvert (`allindia_l5/demo.py check`):
+  - 0 cell errors;
+  - 14 metric rows, all equal to FINAL_MODEL_REPORT.md;
+  - GOLDEN 40/40;
+  - refusal shown, contract validated, chart and map shown;
+  - watch list 20 rows.
+- **Not tested:** the folium branch. folium is not installed in any local venv, so the executed copy shows the static matplotlib fallback. The interactive map runs only in Colab, and Colab itself is still untested.
+- Tag `v3.0.2` is on this commit.
+
 ## 0b. Follow-up, 2026-12-12 20:20–20:40 IST (second set of operator decisions; same session as section 0)
 
 - **Tags:**

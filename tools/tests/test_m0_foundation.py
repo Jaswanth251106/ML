@@ -375,6 +375,27 @@ class StructureTests(TempRootMixin, unittest.TestCase):
         self.assertEqual(v.model_package_problems(root),
                          ["models/model3_h12_v1/model.joblib: SHA-256 differs from metadata.json"])
 
+    def test_v3_package_and_identical_copies_only(self):
+        root, _ = self._training_fixture()
+        (root / "models/model3_h12_v1/extra.pkl").unlink()
+        model = b"v3-model"
+        pkg = root / v.V3_PACKAGE_DIR
+        pkg.mkdir(parents=True)
+        (pkg / "TIER_A_model.joblib").write_bytes(model)
+        (pkg / "metadata.json").write_text(json.dumps({"tiers": {"A": {
+            "model_file": "TIER_A_model.joblib", "model_sha256": hashlib.sha256(model).hexdigest()}}}), encoding="utf-8")
+        copy_ = root / v.V3_MODEL_COPIES[0]
+        copy_.parent.mkdir(parents=True)
+        copy_.write_bytes(model)
+        args = ((set(), False), False, False)
+        self.assertEqual(v.find_unexpected_data_files(root, *args, post_collection=True, training=True),
+                         ["models/other/rf.joblib", "reports/big.parquet"])
+        copy_.write_bytes(b"other model")                       # a different estimator under data/ is reported
+        (pkg / "TIER_A_model.joblib").write_bytes(b"changed")
+        got = v.find_unexpected_data_files(root, *args, post_collection=True, training=True)
+        self.assertIn(v.V3_MODEL_COPIES[0], got)
+        self.assertIn(f"{v.V3_PACKAGE_DIR}/TIER_A_model.joblib: SHA-256 differs from metadata.json", got)
+
     def test_training_allowance_follows_config(self):
         root = self.make_temp_root()
         self.assertFalse(v.training_started(root))              # no config: strict

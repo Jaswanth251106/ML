@@ -83,3 +83,24 @@ No R². No invented accuracy thresholds.
 2. **Numeric priors weaken ADR-0019 D1**, which allowed the category only. The three SoE inputs are closer to "the values that define the class" (CLAUDE.md), but from an earlier assessment published before C(T). Approving §3 is an explicit operator decision.
 3. **Label availability decisions** in ALLINDIA_L1_RULES §4 decide how many rows have any prior. Above all: the 2017 date, and whether the 2023 national release (1 Dec 2023) counts.
 4. **Unit-type changes between years** (for example Sikkim: 6 units in 2023, 38 in 2024; J&K: 20 in 2023, 149 in 2024) give no prior under the exact same-unit rule. This is intended.
+
+## Note — 2026-12-12: operator rulings after the ALL-INDIA final audit
+
+Recorded by the session that carried out the decisions. Evidence: `docs/milestone_reports/ALLINDIA_FINAL_AUDIT.md`, `docs/handoffs/ALLINDIA_L5_DELIVERY.md` §0.
+
+1. **The 2025 result is labelled "one-shot, not blind".** Sealed class counts were seen in Level 2.
+2. **Kerala 2025 = SEEN_ONCE** (resolves §8.1). The Level 4 SEALED figures already include Kerala's rows. The selected model's per-row 2025 predictions were not saved, so the result cannot be re-split. Kerala's own block (SEALED, n = 104): macro-F1 rf|none 0.564 vs persistence 0.974 (`reports/allindia_l4_test_results.json`).
+3. **Near-boundary margin: 10 points is primary; 5 points is a sensitivity** (amends §7, which said 5). `allindia_l2.rules.NEAR_POINTS = 10` stays. Reports give both margins.
+4. **A Saline prior is no four-class prior (`MISSING`)** (amends §3).
+   - It is applied where results are produced from now on: v3 serving (`predict.prior_at`), where Tiers A/B then abstain, and the v3 map.
+   - The Level 2 release `level2_20261212`, the Level 4 results and the frozen 2026 predictions were built with Saline as a level. They are **not rebuilt**: they are pinned or frozen, and a rebuild needs a new release.
+   - A future Level 2 release must apply the ruling in `rules.prior_features`.
+5. **Package decision (POST HOC, after the 2025 result).** v3 returns the last published four-class category (persistence) in every tier.
+   - Tier A adds the rf|none change-risk score 1 − P(prior class), raw. Evidence: change PR-AUC 0.376 vs 0.071 (development) and 0.173 vs 0.080 (2025 SEALED).
+   - The pre-committed Level 4 rule had selected rf|none for Tier A. This deviation is recorded, not hidden.
+   - The frozen 2026 file keeps rf|none's category as `predicted_category` and persistence as `baseline_persistence`. The one-shot 2026 score reports both.
+6. `.venv_graphify` is exempt from `verify_m0` and the source scans, exactly like `.venv_ml`.
+7. The Level 1 open decisions keep their conservative defaults:
+   - 2017 availability stays UNKNOWN;
+   - the 2023 national release date is not applied;
+   - Kerala/Sikkim 2023 keep the posting rule.

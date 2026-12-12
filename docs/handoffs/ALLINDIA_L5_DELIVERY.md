@@ -1,5 +1,114 @@
 # Handoff Report — ALL-INDIA Level 5: package, integrate, and test on the future
 
+## 0. Addendum, 2026-12-12 19:00–20:20 IST: operator decisions after the final audit
+
+**Who:** the session that wrote `docs/milestone_reports/ALLINDIA_FINAL_AUDIT.md`. The operator gave it the
+decisions below. Before writing, it checked that the first Level 5 session was idle: no Python process, and no
+project file changed after 18:26. That session's files were then edited by this session alone. **This session is no
+longer independent of Level 5.** A third session must verify. Sections 1–10 below are the first session's
+original record. Where they disagree with this section, this section is current.
+
+**1. Freeze: already done before the decisions arrived.**
+- Commit `e6d596ed07e2102371d98ec1af740c9011d02c46`, 2026-12-12 **18:13:02 IST = 12:43:02 UTC**, pushed 18:13:05 IST.
+- It contains only the three files.
+- `predictions_2026.csv` SHA-256 `30539510…f3` equals its manifest.
+- No later commit touches `reports/prospective_2026/`.
+
+**2. v3 package decision (POST HOC, after the 2025 result).**
+- `allindia_l5.package amend` recorded the decision in `metadata.json` (`decision`, `decision_history`,
+  `tiers.*.statement`, `tiers.A.change_risk`, `rulings`) and regenerated `MODEL_CARD.md`.
+- `TIER_A_model.joblib`, `units.csv` and `golden_requests.json` are byte-identical (SHA-256 checked before and after).
+- `predict.ClassifierV3`:
+  - Tiers A and B return the last published four-class category (`method` `persistence_plus_change_risk` /
+    `persistence`).
+  - Tier A adds `change_risk` = 1 − P(prior class) from rf|none, **raw**. Level 4 calibrated only inside CV, where
+    calibration did not help (Brier 0.0546 → 0.0552), and the 2025 PR-AUC was measured on the raw score.
+  - The model's class probabilities sit in `details.change_risk_model_probabilities`, never in
+    `prediction.probabilities`.
+  - Tier C returns official history, "no evaluated model".
+  - Every response's `warnings[0]` states its tier's method in plain words. Tier A's warning carries 0.630 vs 0.798.
+- Evidence, read from files: change PR-AUC 0.376 vs 0.071 in development (`reports/allindia_l4_metrics.csv`, fold
+  mean) and 0.173 vs 0.080 on 2025 SEALED (`reports/allindia_l4_test_results.json`).
+- The frozen 2026 file is unchanged. Its `predicted_category` stays rf|none's. The one-shot 2026 score reports it
+  next to `baseline_persistence`, and records `v3_served_prediction`.
+
+**3. Rulings.** They are recorded in ADR-0020 (note of 2026-12-12) and in `metadata.json` `rulings`.
+- **2025 label:** "one-shot, not blind".
+- **Kerala 2025:** SEEN_ONCE. The rf|none results can't be re-split; Kerala's own block shows rf|none 0.564 vs
+  persistence 0.974.
+- **Near-boundary:** 10 points, with 5 points as sensitivity. Both counts are in the report: A 2025 144 / 79.
+- **Saline prior:** treated as MISSING in `prior_at`, so Tiers A/B abstain. The Level 2 release, the L4 results and
+  the frozen file are not rebuilt.
+- **`.venv_graphify`:** exempt in `tools/verify_m0.py` `SKIP_DIRS` and in the level1 source scan, like `.venv_ml`.
+  `/.venv_graphify/` and `/graphify-out/` are git-ignored.
+- **Level 1 open decisions:** conservative defaults kept.
+
+**4. Level 5 finished.**
+- `verify_m0` knows the v3 package:
+  - its exact file list;
+  - the Tier A joblib must equal `metadata`;
+  - the only allowed copies are `data/processed/allindia/prospective_2026/TIER_A_model.joblib` and the demo copy,
+    both byte-identical;
+  - a new test, `test_v3_package_and_identical_copies_only`, covers it.
+- **API tests:** `ApiTests` now requires 200 `OK` for Tier A and B units that have a prior and 200
+  `OFFICIAL_HISTORY_ONLY` for Tier C, all contract-valid, and 422 for a refused input. New tests:
+  - `test_tier_a_is_persistence_plus_change_risk`;
+  - `test_every_tier_states_its_method`;
+  - `test_saline_prior_is_no_four_class_prior`;
+  - `test_geojson_map_matches_package`;
+  - `test_score_saves_per_row_results`.
+- **GeoJSON:**
+  - `predicted_category_2026` is now the served category (persistence; none for Tier C or without a four-class
+    prior). `frozen_rf_category_2026` keeps the frozen rf|none value.
+  - Coordinates are snapped with `set_precision(1e-4)`. The committed export had **11 invalid (self-intersecting)
+    geometries**; now there are 0. `make_valid` is kept as a fallback; repaired units are listed in the manifest
+    (none were needed).
+  - 2,560 features = Tier A 2,289 + B 271; 5.89 MB.
+- FINAL_MODEL_REPORT, slide numbers, demo script, notebook and `demo_bundle.zip` were regenerated from files.
+  `demo check`: 0 cell errors, GOLDEN 40/40 (persistence + change risk), contract validated. It now deletes its
+  scratch `notebooks/aquaviz_demo/` itself.
+- **Per-row predictions:** `prospective score` writes `score_2026_rows.csv` (truth + every scored column), with its
+  SHA-256 in `score_2026.json`, and refuses if that file exists. It has not been run.
+
+**5. Housekeeping.**
+- Added `tests/__init__.py` to `gec_labels` and `level8b_tn_firkas`. `gec_labels/tests` holds no test file, so it
+  runs 0 tests.
+- `test_source_immutability` now accepts the post-L0 crosswalk only if it equals the Level 2 manifest pin. The note
+  is in the test.
+- The L2/L4 verification reports were already committed in `fb722ba`.
+- `MILESTONES.md` has an ALL-INDIA L0–L5 paragraph. The M-statuses are unchanged.
+- README v3 text is updated, and every relative link resolves.
+- Reverted the unclaimed one-newline change to `level8a_kerala_review/tests/__init__.py`.
+
+**6. Tests (2026-12-12 19:49–20:13 IST, each suite with its own venv).** 21 suites, **1,295 tests: 1 failure**, 0
+errors. `verify_m0`: **PASS**.
+
+| Suite | Result |
+|---|---|
+| allindia_l2 / l3 / l4 / l5 | 8 / 6 / 6 / 21 OK |
+| model3_classification | 65 OK (7 skipped: v1-era bundle/notebook tests) |
+| level7d_model / level7b / level7c | 12 / 13 / 19 OK |
+| level2_rainfall / level3_ET / level4_features / level4_geography / level4_labels | 27 / 28 / 33 (22 skipped) / 35 / 63 OK |
+| level8a / level8b / level_nwdp_bulk / offline_followup / offline_preparation | 5 / 4 / 34 / 162 / 22 OK |
+| tools | 142 OK (1 skipped) |
+| gec_labels | 0 tests |
+| **level1_groundwater** | 590, **1 failure**: `test_j_only_the_transport_module_imports_a_network_library` |
+
+The remaining failure predates Level 5. `level7b_more_data/imd_download.py` and
+`level7c_features/static_download.py` import `urllib.request` but are not in `APPROVED_OTHER_SOURCE_CLIENTS`. The
+`.venv_graphify` mismatch used to hide this. Both handoffs (LEVEL7B, LEVEL7C) describe them as authorized
+downloaders. Adding them to this security allowlist is an operator/reviewer decision, so it was **not** done.
+
+**7. Still open.**
+- The allowlist decision above.
+- The off-disk robocopy backup (not run).
+- Independent verification of L0, L1, L3 and L5.
+- The first Level 5 session also wrote the L2 and L4 verification reports (section 2 below), so those verifications
+  are not independent of the Level 5 implementation.
+- Docker is not built (not installed).
+- The Colab run is not tested in Colab.
+- The 2026 score waits for the official release.
+
 ## 1. Summary
 - **Milestone ID:** ALL-INDIA Level 5 (work recorded under M11 and M12 in `MILESTONES.md`)
 - **Responsible session:** Claude Code implementation session

@@ -45,6 +45,7 @@ PRED = OUT_DIR / "predictions_2026.csv"
 PRED_MAN = OUT_DIR / "manifest.json"
 SCORE = OUT_DIR / "score_2026.json"
 SCORE_MARK = OUT_DIR / "score_started.json"
+SCORE_ROWS = OUT_DIR / "score_2026_rows.csv"      # per-row truth + every scored prediction (L4 verification T10)
 SELECTION = ROOT / "reports/allindia_l4_selection.json"
 CODE_FILES = ("allindia_l5/prospective.py", "allindia_l2/build.py", "allindia_l2/rules.py", "allindia_l3/run.py",
               "allindia_l4/run.py", "level7c_features/checks.py", "offline_followup/step3_v3_corrections.py",
@@ -397,7 +398,7 @@ def cmd_score(labels: Path, published: str, log=print) -> dict:
     """labels: CSV with unit_key (LGD type:code) and official_category of the 2026 assessment; published: the
     official release date. Refused if the predictions were committed after that date or if scoring ever started."""
     from allindia_l3 import run as L3
-    if SCORE.exists() or SCORE_MARK.exists():
+    if SCORE.exists() or SCORE_MARK.exists() or SCORE_ROWS.exists():
         raise RuntimeError("refused: the 2026 prospective score was already started")
     man = json.loads(PRED_MAN.read_text(encoding="utf-8"))
     if B.sha256(PRED) != man["predictions"]["sha256"]:
@@ -412,7 +413,17 @@ def cmd_score(labels: Path, published: str, log=print) -> dict:
              if r["unit_key"] and r["official_category"] in FOUR}
     pred = list(csv.DictReader(open(PRED, encoding="utf-8", newline="")))
     res = {"published": published, "labels_sha256": B.sha256(labels), "predictions_sha256": man["predictions"]["sha256"],
+           "v3_served_prediction": "baseline_persistence (operator decision 2026-12-12, post hoc: the v3 package "
+                                   "serves persistence; 'model' is the frozen rf|none prediction, scored as frozen)",
            "tiers": {}}
+    keep = ("row_id", "unit_key", "state", "tier", "model", "predicted_category", "change_risk") + \
+        tuple(f"baseline_{b}" for b in L3.BASELINES)
+    rows = [{**{k: p.get(k, "") for k in keep}, "official_category_2026": truth[p["unit_key"]]}
+            for p in pred if p["unit_key"] in truth]
+    if rows:
+        s4._write_csv(SCORE_ROWS, rows, list(rows[0]))
+        res["rows_file"] = {"path": (SCORE_ROWS.relative_to(ROOT) if SCORE_ROWS.is_relative_to(ROOT) else SCORE_ROWS).as_posix(), "rows": len(rows),
+                            "sha256": B.sha256(SCORE_ROWS)}
     for tier in rules.TIERS:
         rs = [dict(p, official_category=truth[p["unit_key"]]) for p in pred if p["tier"] == tier and p["unit_key"] in truth]
         if not rs:

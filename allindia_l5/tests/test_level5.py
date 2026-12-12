@@ -41,6 +41,14 @@ def unit(tier, **kw):
     return next(u for u in clf().units.values() if u["tier"] == tier and all(u[k] == v for k, v in kw.items()))
 
 
+def prior(u, ty=2026):
+    return P.prior_at(u["history"] if u["prior_eligible"] == "True" else [], ty)
+
+
+def unit_with_prior(tier):
+    return next(u for u in clf().units.values() if u["tier"] == tier and prior(u)["category"] in clf().classes)
+
+
 def req(u, features="null", ty=2026):
     f = {k: None for k in clf().inputs} if features == "null" else features
     return {"unit": {"unit_id": u["unit_id"], "state": u["state"]}, "target_year": ty, "features": f}
@@ -68,20 +76,41 @@ class SchemaTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_LIBS and HAS_PKG, "needs .venv_ml and the v3 package")
 class V3Tests(unittest.TestCase):
-    def test_tier_a_model_response(self):
-        r = clf().classify(req(unit("A")))
+    def test_tier_a_is_persistence_plus_change_risk(self):
+        u = unit_with_prior("A")
+        r = clf().classify(req(u))
         valid(r)
-        self.assertEqual((r["status"], r["tier"], r["model"]["method"]), ("OK", "A", "random_forest"))
-        self.assertAlmostEqual(sum(r["prediction"]["probabilities"].values()), 1.0, places=4)
-        self.assertIn(r["prediction"]["value"], clf().classes)
-        self.assertTrue(any("persistence" in w for w in r["warnings"]))
+        self.assertEqual((r["status"], r["tier"], r["model"]["method"]), ("OK", "A", "persistence_plus_change_risk"))
+        self.assertEqual(r["prediction"]["value"], prior(u)["category"])          # operator decision 2026-12-12
+        self.assertIsNone(r["prediction"]["probabilities"])
+        probs = r["prediction"]["details"]["change_risk_model_probabilities"]
+        self.assertAlmostEqual(sum(probs.values()), 1.0, places=4)
+        self.assertAlmostEqual(r["prediction"]["change_risk"], 1 - probs[prior(u)["category"]], places=6)
+        self.assertTrue(any(w.startswith("Prediction = the last published official category") and "0.630" in w
+                            and "0.798" in w for w in r["warnings"]), r["warnings"])
+
+    def test_every_tier_states_its_method(self):
+        for t, text in (("A", "persistence"), ("B", "no gridded model beat it"), ("C", "no evaluated model")):
+            u = unit_with_prior(t) if t != "C" else unit("C")
+            r = clf().classify(req(u, features="null" if t == "A" else None))
+            self.assertTrue(any(text in w.lower() for w in r["warnings"]), (t, r["warnings"]))
+
+    def test_saline_prior_is_no_four_class_prior(self):
+        h = [(2022, "Safe", None, "2022-11-09"), (2024, "Saline", None, "2025-01-10")]
+        self.assertEqual(P.prior_at(h, 2026)["category"], "MISSING")
+        self.assertEqual(P.prior_at(h, 2026)["published_category"], "Saline")
+        u = dict(unit_with_prior("B"), history=h, prior_eligible="True")
+        with mock.patch.dict(clf().units, {u["unit_id"]: u}):
+            r = clf().classify(req(u, features=None))
+        valid(r)
+        self.assertEqual((r["status"], r["prediction"]), ("ABSTAIN_NO_PUBLISHED_PRIOR", None))
+        self.assertTrue(any("Saline" in w for w in r["warnings"]))
 
     def test_tier_b_is_persistence(self):
-        u = next(x for x in clf().units.values() if x["tier"] == "B"
-                 and P.prior_at(x["history"] if x["prior_eligible"] == "True" else [], 2026)["category"] in clf().classes)
+        u = unit_with_prior("B")
         r = clf().classify(req(u, features=None))
         valid(r)
-        p = P.prior_at(u["history"] if u["prior_eligible"] == "True" else [], 2026)
+        p = prior(u)
         self.assertEqual((r["status"], r["model"]["method"], r["prediction"]["value"]), ("OK", "persistence", p["category"]))
         self.assertTrue(r["confidence"]["basis"].startswith("persistence; no gridded model beat it"))
         self.assertTrue(r["prediction"]["details"]["reason"].startswith("persistence; no gridded model beat it"))
@@ -129,18 +158,43 @@ class V3Tests(unittest.TestCase):
             for ty in (2023, 2024, 2025, 2026, 2027):
                 a = rules.prior_features([tuple(h) for h in u["history"]], ty)
                 b = P.prior_at(u["history"], ty)
+                if a["prior_published_category"] == "Saline":          # 2026-12-12 ruling, applied in serving only
+                    a["prior_published_category"] = "MISSING"
                 self.assertEqual((a["prior_published_category"], a["prior_assessment_year"], a["prior_soe_change_pct"],
                                   a["prior_distance_to_boundary_pct"]), (b["category"], b["year"], b["change"], b["distance"]))
 
     def test_golden_reproduces_frozen_2026(self):
         gold = json.loads((PKG / "golden_requests.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(len(gold), 20)
+        checked = 0
         for g in gold:
             r = clf().classify(g["request"])
-            self.assertEqual(r["prediction"]["value"], g["frozen"]["predicted_category"])
-            self.assertEqual(r["prediction"]["details"]["prior_category"], g["frozen"]["prior_published_category"])
+            fp = g["frozen"]["prior_published_category"]
+            if fp not in clf().classes:                    # MISSING, or Saline (no four-class prior since 2026-12-12)
+                self.assertEqual(r["status"], "ABSTAIN_NO_PUBLISHED_PRIOR")
+                continue
+            # the served prediction is persistence; the frozen file's predicted_category stays the rf|none one
+            self.assertEqual(r["prediction"]["value"], fp)
+            self.assertAlmostEqual(r["prediction"]["change_risk"], float(g["frozen"]["change_risk"]), delta=1e-4)
+            probs = r["prediction"]["details"]["change_risk_model_probabilities"]
             for c in clf().classes:
-                self.assertAlmostEqual(r["prediction"]["probabilities"][c], float(g["frozen"][f"p_{c}"]), delta=1e-4)  # frozen file has 4 decimals
+                self.assertAlmostEqual(probs[c], float(g["frozen"][f"p_{c}"]), delta=1e-4)  # frozen file has 4 decimals
+            checked += 1
+        self.assertGreaterEqual(checked, 20)
+
+    def test_geojson_map_matches_package(self):
+        gj = ROOT / "reports/aquaviz_units_v3.geojson"
+        self.assertLess(gj.stat().st_size, 25 * 1024 * 1024)
+        fc = json.loads(gj.read_text(encoding="utf-8"))
+        meta = json.loads((PKG / "metadata.json").read_text(encoding="utf-8"))
+        self.assertEqual(fc["type"], "FeatureCollection")
+        self.assertEqual(len(fc["features"]), meta["units_by_tier"]["A"] + meta["units_by_tier"]["B"])  # certified units
+        for f in fc["features"]:
+            p = f["properties"]
+            self.assertIn(f["geometry"]["type"], ("Polygon", "MultiPolygon"))
+            u = clf().units[p["unit_id"]]
+            want = prior(u)["category"]
+            self.assertEqual(p["predicted_category_2026"], want if want in clf().classes else None, p["unit_id"])
 
     def test_pins_equal_metadata(self):
         meta = json.loads((PKG / "metadata.json").read_text(encoding="utf-8"))
@@ -194,7 +248,8 @@ def asgi(app, calls):
 class ApiTests(unittest.TestCase):
     def test_default_app_serves_all_tiers_in_the_contract(self):
         from model3_classification.api.app import create_app
-        calls = [("GET", "/health", b"")] + [("POST", "/classify", json.dumps(req(unit(t), features=None if t != "A" else "null")).encode())
+        us = {"A": unit_with_prior("A"), "B": unit_with_prior("B"), "C": unit("C")}
+        calls = [("GET", "/health", b"")] + [("POST", "/classify", json.dumps(req(us[t], features=None if t != "A" else "null")).encode())
                                              for t in "ABC"]
         bad = req(unit("A"))
         bad["features"]["soe"] = 1.0
@@ -203,8 +258,9 @@ class ApiTests(unittest.TestCase):
         self.assertEqual((hs, h["model_version"], h["contract"]), (200, "classification-allindia-v3",
                                                                   "aquaviz_model_response_v1"))
         for (s, r), t in zip(tiers, "ABC"):
-            self.assertEqual((s, r["tier"]), (200, t))
+            self.assertEqual((s, r["tier"], r["status"]), (200, t, "OFFICIAL_HISTORY_ONLY" if t == "C" else "OK"))
             valid(r)
+        self.assertEqual([r["prediction"]["value"] for _, r in tiers[:2]], [prior(us["A"])["category"], prior(us["B"])["category"]])
         self.assertEqual((bs, b["status"]), (422, "INVALID_INPUT"))
 
 
@@ -230,6 +286,27 @@ class GuardTests(unittest.TestCase):
                 PR.cmd_score(lab, "2026-01-01")
             self.assertIn("not committed before publication", str(e.exception))
             self.assertFalse((Path(d) / "m.json").exists())
+
+    def test_score_saves_per_row_results(self):
+        import csv
+        from allindia_l5 import prospective as PR
+        if not PR.PRED_MAN.exists():
+            self.skipTest("frozen predictions not built")
+        pred = [r for r in csv.DictReader(open(PR.PRED, encoding="utf-8", newline="")) if r["unit_key"]][:3]
+        with tempfile.TemporaryDirectory() as d:
+            lab = Path(d) / "labels.csv"
+            lab.write_text("unit_key,official_category\n" + "".join(f"{r['unit_key']},Safe\n" for r in pred),
+                           encoding="utf-8")
+            rows = Path(d) / "rows.csv"
+            with mock.patch.object(PR, "SCORE", Path(d) / "s.json"), mock.patch.object(PR, "SCORE_MARK", Path(d) / "m.json"), \
+                    mock.patch.object(PR, "SCORE_ROWS", rows):
+                res = PR.cmd_score(lab, "2027-01-01")             # the real freeze commit date is checked
+            got = list(csv.DictReader(open(rows, encoding="utf-8", newline="")))
+            self.assertEqual(len(got), 3)
+            self.assertEqual(res["rows_file"]["sha256"], __import__("hashlib").sha256(rows.read_bytes()).hexdigest())
+            self.assertTrue(all(r["official_category_2026"] == "Safe" and "baseline_persistence" in r for r in got))
+            with mock.patch.object(PR, "SCORE_ROWS", rows), self.assertRaises(RuntimeError):
+                PR.cmd_score(lab, "2027-01-01")                       # never twice
 
     def test_extend_years_is_runtime_only(self):
         src = (ROOT / "offline_followup/step3_v3_corrections.py").read_text(encoding="utf-8")

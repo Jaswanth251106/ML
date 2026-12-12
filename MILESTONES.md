@@ -25,6 +25,28 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 
 **Model-work update, Levels 7C–7E (2026-12-11, operator-authorized; statuses unchanged, all REVIEW PENDING):** Level 7C built the H12 feature set v2 (prior_published_category under ADR-0019, Sen's-slope trends, WorldCover/WorldPop; station counts demoted to QUALITY; IMD columns pending ADR-0019 D3), `docs/handoffs/LEVEL7C_FEATURES_V2.md`. Level 7D trained 12 v2 candidates under a rule committed before training (`f163fb3`, `e9ba3d4`): the selected model tied persistence in development and lost the 2024 backtest, `docs/handoffs/LEVEL7D_MODEL_V2.md`. Level 7E packaged `models/model3_h12_v2` = persistence + change-risk score and marked v1 SUPERSEDED, `docs/handoffs/LEVEL7E_PACKAGE_V2.md`. None of 7C–7E is independently verified yet.
 
+**ALL-INDIA programme update, 2026-12-12 (Levels 0–5, operator-authorized; M-statuses unchanged, every level REVIEW PENDING):**
+- **L0** data acquisition, 36 states/UTs in tiers A 25 / B 2 / C 9 (`docs/handoffs/ALLINDIA_L0_DATA.md`, `def1a9a`).
+- **L1** backups, two-stage fix, label availability, ADR-0020 (`2abc42a`). The off-disk robocopy backup is still NOT RUN.
+- **L2** dataset (`b3e8d0c`). Its verification is a **FAIL** on V11: sealed 2025 summaries were published.
+- **L3** baselines (`d062ca5`). No verification report exists yet.
+- **L4** nested CV and one-shot 2025 test (`91ccbd8`, `2f1515d`). Verification: CONDITIONAL PASS.
+- **L5**:
+  - prospective freeze `e6d596e`;
+  - package, API, map, demo and reports `fb722ba`;
+  - final-audit decisions (this update).
+- Independent final audit: `docs/milestone_reports/ALLINDIA_FINAL_AUDIT.md` (NOT READY at `fb95a1c`, before L5 was committed).
+- **Operator decisions, 2026-12-12:**
+  - v3 serves the last published category (persistence) in every tier. Tier A adds the `rf|none` change-risk score.
+    This decision is **post hoc**: it was taken after the 2025 result.
+  - The 2025 result is "one-shot, not blind".
+  - Kerala 2025 is SEEN_ONCE.
+  - Near-boundary: 10 points primary, 5 points as sensitivity.
+  - A Saline prior counts as no four-class prior.
+  - `.venv_graphify` is exempt like `.venv_ml`.
+  - The Level 1 open decisions keep their conservative defaults.
+- Details are in `docs/handoffs/ALLINDIA_L5_DELIVERY.md`.
+
 | ID | Milestone | Status |
 |---|---|---|
 | M0 | Project Foundation | REVIEW PENDING |
@@ -627,4 +649,4 @@ M0-era invariant; correcting it needs a verifier change and an ADR (open item in
 - **Known blockers:** Prerequisite M11 is not COMPLETED (operator-authorized out of order; see the 2026-12-11 note at the top).
 - **Work done (Level 5, 2026-12-11; operator authorized Level 5 although M11 is not COMPLETED):** `models/model3_h12_v1/` (`model.joblib`, `metadata.json`, `MODEL_CARD.md`), `model3_classification/src/predict.py`, FastAPI app `model3_classification/api/app.py`, `reports/FINAL_MODEL_REPORT.md`. The packaged file is refitted on 2022–2025, so it differs from the validated Level 4 fit; inference reproduces the Level 4 predictions when given the Level 4 fit (64/64, and 10/10 in the tests). Handoff `docs/handoffs/LEVEL5_PACKAGING.md`; independent verification pending.
 - **Work done (Level 7E, 2026-12-11):** `models/model3_h12_v2/` = persistence + change-risk score (the selected v2 model did not beat persistence in the rolling test); `predict.py` (`ClassifierV2`, `load_classifier`) and the API default to v2; v1 kept unchanged and marked SUPERSEDED in its card; `reports/FINAL_MODEL_REPORT.md` and `reports/sih_slide_numbers.md` regenerated from result files. Handoff `docs/handoffs/LEVEL7E_PACKAGE_V2.md`; independent verification pending.
-- **Work done (ALL-INDIA Level 5, 2026-12-12; operator approved Level 5):** `models/model3_allindia_v3/` (Tier A random forest, Tier B persistence — "persistence; no gridded model beat it", Tier C official history only), shared response contract `docs/contracts/aquaviz_model_response_v1.json`, `predict.py`/API serve v3 by default and refuse target-year SoE or category inputs, Dockerfile + `requirements-api.txt` (not deployed), `reports/aquaviz_units_v3.geojson`, Colab notebook and `demo_bundle.zip` on v3, reports regenerated from result files. v2 marked SUPERSEDED. Handoff `docs/handoffs/ALLINDIA_L5_DELIVERY.md`; independent verification pending.
+- **Work done (ALL-INDIA Level 5, 2026-12-12; operator approved Level 5):** `models/model3_allindia_v3/`. Every tier serves the last published category (persistence). Tier A adds the `rf|none` change-risk score; this was an operator decision, post hoc, of 2026-12-12. Tier B: "persistence; no gridded model beat it". Tier C: official history only, no evaluated model, shared response contract `docs/contracts/aquaviz_model_response_v1.json`, `predict.py`/API serve v3 by default and refuse target-year SoE or category inputs, Dockerfile + `requirements-api.txt` (not deployed), `reports/aquaviz_units_v3.geojson`, Colab notebook and `demo_bundle.zip` on v3, reports regenerated from result files. v2 marked SUPERSEDED. Handoff `docs/handoffs/ALLINDIA_L5_DELIVERY.md`; independent verification pending.

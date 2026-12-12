@@ -4,8 +4,8 @@
 
 POST /classify  v3 body: {"unit": {"unit_id": "LGD_BLOCK:1234", "state": "..."}, "target_year": T,
                 "features": {environmental input: number | null} | null}. Every 200 response, for every package,
-                follows docs/contracts/aquaviz_model_response_v1.json (predict.respond). Tier A: model; Tier B:
-                persistence; Tier C: official history only. Target-year SoE / category inputs are refused (422).
+                follows docs/contracts/aquaviz_model_response_v1.json (predict.respond). Tiers A and B: the last published
+                category (persistence), Tier A plus the rf|none change risk; Tier C: official history only. Target-year SoE / category inputs are refused (422).
                 Legacy v2 body: {"geography": {...}, "target_year": T, "prior": {category, assessment_year, available_date}
                 | null, "features": {name: number | null, ...}}  (v1 body: no "prior")
                 200: the contract response (v3 status OK / OFFICIAL_HISTORY_ONLY / ABSTAIN_UNKNOWN_UNIT /

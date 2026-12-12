@@ -1,10 +1,12 @@
 """ALL-INDIA Level 5, item 2: package models/model3_allindia_v3 (one method per tier) from result files only.
 
     .venv_ml\\Scripts\\python.exe -B -m allindia_l5.package build    # after `prospective predict`
+    .venv_ml\\Scripts\\python.exe -B -m allindia_l5.package amend    # record the 2026-12-12 decision (once)
     .venv_ml\\Scripts\\python.exe -B -m allindia_l5.package card     # MODEL_CARD.md from metadata.json + result files
 
-Tier A = the exact estimator that produced reports/prospective_2026/predictions_2026.csv (SHA-checked copy).
-Tier B = persistence; Tier C = official history only (Level 4 selection / ADR-0020 section 5).
+Every tier predicts the last published category (persistence; operator decision 2026-12-12, post hoc). Tier A adds
+the change risk of the exact estimator that produced reports/prospective_2026/predictions_2026.csv (SHA-checked copy).
+Tier C = official history only, no evaluated model (ADR-0020 section 5).
 Every number in metadata.json and the card is copied from a result file; nothing is retyped.
 v1 and v2 files are not touched, except the SUPERSEDED banner on v2's MODEL_CARD.md (as Level 7E did for v1).
 """
@@ -43,6 +45,87 @@ def test_warning() -> str:
             f"(macro-F1 {m['macro_f1']:.3f} vs {p['macro_f1']:.3f}; Critical recall {m['recall_Critical']:.3f} vs "
             f"{p['recall_Critical']:.3f}). Compare with the published category.")
 GOLDEN_N = 40
+L4_METRICS = ROOT / "reports/allindia_l4_metrics.csv"
+DECISION_DATE = "2026-12-12"
+
+
+def _cv_mean(model: str, metric: str) -> float:
+    v = [float(r["value"]) for r in csv.DictReader(open(L4_METRICS, encoding="utf-8", newline=""))
+         if (r["tier"], r["stage"], r["model"], r["scope"], r["metric"]) == ("A", "cv", model, "fold", metric)]
+    return sum(v) / len(v)
+
+
+def decision() -> dict:
+    """Operator decision of 2026-12-12 (after the final audit), POST HOC: taken after the 2025 test result was known.
+    Every number is read from a result file. Returns the metadata fields it sets."""
+    g = _read(L4_TEST)["tiers"]["A"]["sealed"]["models"]
+    m, p = g["selected:rf|none"], g["persistence"]
+    ev = {"development_change_pr_auc": {"rf|none": _cv_mean("rf|none", "change_pr_auc"),
+                                        "persistence": _cv_mean("persistence", "change_pr_auc")},
+          "test_2025_sealed_change_pr_auc": {"rf|none": m["change_pr_auc"], "persistence": p["change_pr_auc"]},
+          "test_2025_sealed_macro_f1": {"rf|none": m["macro_f1"], "persistence": p["macro_f1"]},
+          "sources": [L4_METRICS.relative_to(ROOT).as_posix(), L4_TEST.relative_to(ROOT).as_posix()],
+          "note": "persistence never predicts a change, so its PR-AUC equals the change rate"}
+    loss = (f"the Level 4 rf|none model lost to persistence on the one-shot 2025 test (SEALED Tier A, macro-F1 "
+            f"{m['macro_f1']:.3f} vs {p['macro_f1']:.3f}; one-shot, not blind: sealed class counts were seen in Level 2)")
+    risk = (f"change PR-AUC {ev['development_change_pr_auc']['rf|none']:.3f} vs "
+            f"{ev['development_change_pr_auc']['persistence']:.3f} (persistence) in development and "
+            f"{m['change_pr_auc']:.3f} vs {p['change_pr_auc']:.3f} on 2025")
+    return {
+        "decision": (f"Operator decision {DECISION_DATE}, POST HOC (taken after the 2025 test result): every tier "
+                     "returns the last published four-class category (persistence). Tier A adds the rf|none change-"
+                     "risk score. Tier B: persistence; no gridded model beat it. Tier C: official history only; no "
+                     "evaluated model. The Level 4 rule had selected rf|none for Tier A; " + loss + "."),
+        "decision_history": [
+            {"date": DECISION_DATE, "by": "operator", "post_hoc": False,
+             "decision": "Level 4 selection by the pre-committed rule: Tier A rf|none, Tier B persistence, Tier C none"},
+            {"date": DECISION_DATE, "by": "operator", "post_hoc": True,
+             "decision": "Tier A prediction = persistence; rf|none kept for the change-risk score only", "why": loss}],
+        "tier_fields": {
+            "A": {"method": "persistence_plus_change_risk",
+                  "reason": "persistence (last published category); " + loss,
+                  "statement": ("Prediction = the last published official category (persistence), because " + loss +
+                                ". The change risk comes from that rf|none model: " + risk + "."),
+                  "change_risk": {"model": "rf|none (Level 4 selection, refit on labels published by 2025-03-31)",
+                                  "basis": "1 - P(prior class), raw (uncalibrated): Level 4 calibrated only inside CV, "
+                                           "where isotonic calibration did not improve the Brier score, and the 2025 "
+                                           "PR-AUC was measured on the raw score",
+                                  "evidence": ev}},
+            "B": {"statement": "Prediction = the last published official category: persistence; no gridded model beat it."},
+            "C": {"reason": "ADR-0020 Tier C: no certified assessment-unit polygons, so no model input can be attached "
+                            "to the unit; no evaluated model; only the official CGWB/GEC history is returned",
+                  "statement": "No evaluated model for Tier C: official history only."}},
+        "rulings": {
+            "date": DECISION_DATE, "by": "operator",
+            "test_2025_label": "one-shot, not blind (sealed class counts were seen in Level 2)",
+            "kerala_2025": "SEEN_ONCE (Level 7D scored it once). The Level 4 SEALED figures include Kerala's rows; "
+                           "rf|none per-row 2025 predictions were not saved, so they cannot be re-split",
+            "near_boundary": "10 points primary, 5 points as sensitivity",
+            "saline_prior": "no four-class prior (MISSING): applied in v3 serving (Tiers A/B abstain). The Level 2 "
+                            "release, the Level 4 results and the frozen 2026 file were built with Saline as a level "
+                            "and are not rebuilt",
+            "level1_open_decisions": "conservative defaults kept (2017 UNKNOWN; 2023 national date not applied)"}}
+
+
+def apply_decision(meta: dict) -> dict:
+    d = decision()
+    for tier, f in d.pop("tier_fields").items():
+        meta["tiers"][tier].update(f)
+    meta["tiers"]["A"].pop("test_warning", None)
+    meta.update(d)
+    return meta
+
+
+def cmd_amend() -> dict:
+    """Record the 2026-12-12 decision in an existing package. Model, units and golden files are not touched."""
+    meta = _read(PKG / "metadata.json")
+    if meta["tiers"]["A"]["method"] == "persistence_plus_change_risk":
+        raise RuntimeError("the 2026-12-12 decision is already recorded")
+    meta = apply_decision(meta)
+    meta["amended_utc"] = PR.now()
+    (PKG / "metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    write_card()
+    return meta
 
 
 def _read(p: Path):
@@ -151,6 +234,7 @@ def cmd_build() -> dict:
         "response_contract": "docs/contracts/aquaviz_model_response_v1.json",
         "disclaimer": "Screening estimate, not an official CGWB/GEC groundwater assessment, and must not be used in "
                       "place of one."}
+    meta = apply_decision(meta)
     (tmp / "metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     shutil.move(str(tmp), str(PKG))
     write_card()
@@ -193,11 +277,16 @@ def write_card() -> None:
              "assessment unit for 31 March of target year T, using only data observed or published by "
              "C(T) = 31 March T-1 (ADR-0020).",
              "- One method per ADR-0020 data tier:",
-             f"  - **Tier A** ({m['units_by_tier'].get('A', 0)} units): random forest (Level 4 `rf|none`). Inputs: "
-             "GWL depths/trends, IMD rainfall, land cover, population, state, and the published prior category/SoE "
-             "(looked up by the server).",
-             f"  - **Tier B** ({m['units_by_tier'].get('B', 0)} units): {m['tiers']['B']['reason']}.",
-             f"  - **Tier C** ({m['units_by_tier'].get('C', 0)} units): official history only. {m['tiers']['C']['reason']}.",
+             f"  - **Tier A** ({m['units_by_tier'].get('A', 0)} units): **{m['tiers']['A']['statement']}**",
+             f"  - **Tier B** ({m['units_by_tier'].get('B', 0)} units): **{m['tiers']['B']['statement']}** "
+             f"({m['tiers']['B']['reason']}).",
+             f"  - **Tier C** ({m['units_by_tier'].get('C', 0)} units): **{m['tiers']['C']['statement']}** "
+             f"{m['tiers']['C']['reason']}.",
+             "- A unit whose latest published category by the cutoff is not one of the four classes (none, or "
+             "Saline) gets no prediction (`ABSTAIN_NO_PUBLISHED_PRIOR`).", "",
+             "## Decision (post hoc)", "", m["decision"], ""] + decision_table(m) + [
+             "", "## Rulings (operator, " + m["rulings"]["date"] + ")", ""] + [
+             f"- **{k.replace('_', ' ')}:** {v}" for k, v in m["rulings"].items() if k not in ("date", "by")] + [
              "", "## Selection (Level 4 nested CV, district-grouped, 2022–2024)", "",
              "| tier | selected | best candidate | its CV macro-F1 | persistence | SoE-trend rule |", "|---|---|---|---|---|---|"]
     for tier, s in L["selection"].items():
@@ -233,9 +322,13 @@ def write_card() -> None:
               f"- Hyperparameters (3 inner district-grouped folds, 30 settings): `{m['tiers']['A']['best_params']}`.",
               f"- Library versions: {m['library_versions']}.", "",
               "## Limits",
-              "- **Persistence beat this model on the 2025 test.** Use the published category first; the model and its "
-              "change risk are an unvalidated second opinion.",
-              "- Change risk (1 − P(prior class)) is uncalibrated; isotonic calibration did not improve the Brier score.",
+              "- **The prediction is the last published category.** It cannot foresee a change of category; the "
+              "change-risk score only ranks units by how likely a change is, and is uncalibrated.",
+              "- The Tier A package decision was taken after the 2025 result was known (post hoc). Only the frozen "
+              "2026 prospective test can check it.",
+              "- Change risk (1 − P(prior class)) is raw; isotonic calibration did not improve the Brier score.",
+              "- Tier B carries almost no four-class information (2025: 270 Safe + 1 Semi-Critical).",
+              "- Tier C: no evaluated model of any kind.",
               "- Tier A GWL coverage is thin: many Tier A units have no groundwater feature in a given year.",
               "- NWDP manual groundwater semantics are provisional (M8 ruling); telemetry outside MP/OD/RJ/KL is excluded.",
               "- Aquifer type and Minor Irrigation Census wells are missing for every unit (no source acquired).",
@@ -243,6 +336,16 @@ def write_card() -> None:
               "- Units are each state's own official units of its latest assessment; a unit re-cut in 2026 has no "
               "prediction.", ""]
     (PKG / "MODEL_CARD.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def decision_table(m: dict) -> list[str]:
+    e = m["tiers"]["A"]["change_risk"]["evidence"]
+    d, t, f = e["development_change_pr_auc"], e["test_2025_sealed_change_pr_auc"], e["test_2025_sealed_macro_f1"]
+    return ["| Tier A evidence | rf\\|none | persistence | source |", "|---|---|---|---|",
+            f"| macro-F1, 2025 SEALED (one-shot, not blind) | {_f(f['rf|none'])} | {_f(f['persistence'])} | `{e['sources'][1]}` |",
+            f"| change PR-AUC, development (fold mean) | {_f(d['rf|none'])} | {_f(d['persistence'])} | `{e['sources'][0]}` |",
+            f"| change PR-AUC, 2025 SEALED | {_f(t['rf|none'])} | {_f(t['persistence'])} | `{e['sources'][1]}` |",
+            "", f"_{e['note']}._"]
 
 
 def mark_v2_superseded() -> None:
@@ -258,11 +361,13 @@ def mark_v2_superseded() -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=("build", "card"))
+    ap.add_argument("command", choices=("build", "amend", "card"))
     a = ap.parse_args(argv)
     if a.command == "build":
         m = cmd_build()
         print(json.dumps({k: m[k] for k in ("model_version", "units_by_tier", "model_sha256")}, indent=1))
+    elif a.command == "amend":
+        print(cmd_amend()["decision"])
     else:
         write_card()
     return 0

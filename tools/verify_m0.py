@@ -110,7 +110,10 @@ GEO_VENV = ".venv_geo"
 # .venv_ml is the isolated ML environment (scikit-learn, FastAPI, nbconvert; git-ignored third-party packages,
 # operator-approved in Levels 3, 5 and 6). Exempt like .venv and .venv_geo (ADR-0018 amendment, Level 7A).
 ML_VENV = ".venv_ml"
-SKIP_DIRS = {".venv", GEO_VENV, ML_VENV, ".git", "__pycache__", LOCAL_PYTHON}
+# .venv_graphify is the git-ignored environment of the graphify tool (third-party packages, not project code).
+# Exempt exactly like .venv_ml (operator ruling, ALL-INDIA final audit decisions, 2026-12-12).
+GRAPHIFY_VENV = ".venv_graphify"
+SKIP_DIRS = {".venv", GEO_VENV, ML_VENV, GRAPHIFY_VENV, ".git", "__pycache__", LOCAL_PYTHON}
 # ADR-0018 (Level 1 remediation): once collection has started (collection_status not NOT STARTED and M3 started),
 # collected data may live anywhere under the git-ignored data/ and logs/ trees and in the git-ignored top-level
 # data_backup/ (validated checkpoint backups) and Manual/ (manual portal downloads). check_gitignore proves these
@@ -130,6 +133,12 @@ MODEL_PACKAGE_DIR = "models/model3_h12_v1"
 # Level 7E: the v2 package (persistence + change-risk score) follows the same three-file rule.
 MODEL_PACKAGE_DIRS = ("models/model3_h12_v1", "models/model3_h12_v2")
 MODEL_PACKAGE_FILES = ("model.joblib", "metadata.json", "MODEL_CARD.md")
+# ALL-INDIA Level 5: the tiered v3 package. Its exact files; TIER_A_model.joblib must match metadata tiers.A. The
+# only other copies allowed are the estimator that wrote the frozen 2026 predictions (git-ignored data/) and the
+# git-ignored Colab demo copy, both byte-identical to the packaged model.
+V3_PACKAGE_DIR = "models/model3_allindia_v3"
+V3_PACKAGE_FILES = ("TIER_A_model.joblib", "metadata.json", "MODEL_CARD.md", "units.csv", "golden_requests.json")
+V3_MODEL_COPIES = ("data/processed/allindia/prospective_2026/TIER_A_model.joblib", "demo_bundle/model/TIER_A_model.joblib")
 DEMO_BUNDLE_ROOT = "demo_bundle"
 REPORT_TABLE_SUFFIXES = {".csv"}
 M0_VERIFICATION_REPORT = "docs/milestone_reports/M0_verification_report.md"
@@ -503,7 +512,23 @@ def model_package_problems(root: Path) -> list[str]:
                 problems.append(f"{pkg}/model.joblib: SHA-256 differs from metadata.json")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             problems.append(f"{pkg}: metadata/model unreadable ({type(exc).__name__}: {exc})")
+    base = root / V3_PACKAGE_DIR
+    if base.is_dir():
+        extra = sorted(p.name for p in base.iterdir() if p.is_file() and p.name not in V3_PACKAGE_FILES + tuple(PLACEHOLDERS))
+        if extra:
+            problems.append(f"{V3_PACKAGE_DIR}: unexpected files {extra}")
+        try:
+            a = json.loads((base / "metadata.json").read_text(encoding="utf-8"))["tiers"]["A"]
+            if a["model_file"] != "TIER_A_model.joblib" or \
+                    hashlib.sha256((base / a["model_file"]).read_bytes()).hexdigest() != a["model_sha256"]:
+                problems.append(f"{V3_PACKAGE_DIR}/TIER_A_model.joblib: SHA-256 differs from metadata.json")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            problems.append(f"{V3_PACKAGE_DIR}: metadata/model unreadable ({type(exc).__name__}: {exc})")
     return problems
+
+
+def is_v3_model_copy(root: Path, rel: str, path: Path) -> bool:
+    return rel in V3_MODEL_COPIES and same_bytes_hash(path, root / V3_PACKAGE_DIR / "TIER_A_model.joblib")
 
 
 def post_collection_allowed(root: Path) -> bool:
@@ -621,6 +646,9 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
                 continue
             if train_ok and "/".join(parts[:-1]) in MODEL_PACKAGE_DIRS and parts[-1] in MODEL_PACKAGE_FILES:
                 continue                                    # integrity checked by model_package_problems
+            if train_ok and ("/".join(parts[:-1]) == V3_PACKAGE_DIR and parts[-1] in V3_PACKAGE_FILES
+                             or is_v3_model_copy(root, rel, path)):
+                continue                                    # v3 package (checked below) or an identical copy
             found.append(rel)
     if m2_total > M2_SAMPLE_MAX_TOTAL_BYTES:
         found.append(f"M2 sample outputs total {m2_total} bytes > cap {M2_SAMPLE_MAX_TOTAL_BYTES}")
@@ -637,6 +665,8 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
                     suffix not in MODEL_ARTIFACT_SUFFIXES or rel.as_posix() == f"{DEMO_BUNDLE_ROOT}/model.joblib"
                     and same_bytes_hash(path, root / MODEL_PACKAGE_DIR / "model.joblib")):
                 pass                                        # Level 6 demo copy (git-ignored), model identical
+            elif train_ok and git_ignored(root, rel.as_posix()) and is_v3_model_copy(root, rel.as_posix(), path):
+                pass                                        # ALL-INDIA v3 demo copy (git-ignored), model identical
             elif train_ok and rel.parts[0] == "reports" and suffix in REPORT_TABLE_SUFFIXES and small:
                 pass                                        # generated report tables (e.g. level3_metrics.csv)
             else:

@@ -17,6 +17,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from shapely.geometry import mapping, shape
+from shapely.ops import unary_union
+from shapely import set_precision
+from shapely.validation import make_valid
 
 ROOT = Path(__file__).resolve().parents[1]
 PRED = ROOT / "reports/prospective_2026/predictions_2026.csv"
@@ -26,6 +29,7 @@ MAN = ROOT / "reports/aquaviz_units_v3.manifest.json"
 CODE_KEY = {"LGD_BLOCK": "block_lgd", "LGD_SUBDISTRICT": "Subdt_LGD", "LGD_DISTRICT": "dist_lgd"}
 LIMIT = 25 * 1024 * 1024
 TOLERANCES = (0.002, 0.004, 0.008, 0.016)
+GRID = 1e-4                                       # coordinates are written with 4 decimals (_round)
 DISCLAIMER = "Screening estimate, not an official CGWB/GEC groundwater assessment."
 
 
@@ -60,23 +64,48 @@ def polygons(keys: set[str]) -> dict:
     return out
 
 
+FOUR = ("Safe", "Semi-Critical", "Critical", "Over-Exploited")
+# What the v3 package serves (operator decision 2026-12-12): persistence in Tiers A/B (Tier A adds the change risk),
+# official history only in Tier C. The frozen rf|none category is kept apart, as frozen_rf_category_2026.
+SERVED_METHOD = {"A": "persistence_plus_change_risk", "B": "persistence", "C": "official_history"}
+
+
+def served(r: dict) -> str | None:
+    """The last published four-class category by C(2026); None for Tier C or without one (Saline counts as none)."""
+    return r["prior_published_category"] if r["tier"] in ("A", "B") and r["prior_published_category"] in FOUR else None
+
+
+def polygonal(g):
+    """The polygon parts of a make_valid result (it can add stray lines or points)."""
+    if g.geom_type in ("Polygon", "MultiPolygon"):
+        return g
+    parts = [p for p in getattr(g, "geoms", []) if p.geom_type in ("Polygon", "MultiPolygon")]
+    return unary_union(parts)
+
+
 def main() -> int:
     rows = list(csv.DictReader(open(PRED, encoding="utf-8", newline="")))
     drawn = [r for r in rows if r["poly_key"]]
     geoms = polygons({r["poly_key"] for r in drawn})
     for tol in TOLERANCES:
-        feats = []
+        feats, repaired = [], []
         for r in drawn:
-            g = geoms[r["poly_key"]].simplify(tol, preserve_topology=True)
+            g = set_precision(geoms[r["poly_key"]].simplify(tol, preserve_topology=True), GRID)  # = the 4-decimal output
+            if not g.is_valid:                   # source rings self-intersect in a few units; repair the map copy only
+                g = set_precision(polygonal(make_valid(g)), GRID)
+                repaired.append(r["unit_key"] or r["row_id"])
+            if not g.is_valid or g.is_empty:
+                raise RuntimeError(f"{r['unit_key'] or r['row_id']}: geometry still invalid after repair")
             feats.append({"type": "Feature", "geometry": {"type": g.geom_type, "coordinates": _round(mapping(g)["coordinates"])},
                           "properties": {"unit_id": r["unit_key"] or f"RECORD:{r['row_id']}", "state": r["state"],
                                          "district_lgd_code": r["district_lgd_code"], "unit_name": r["unit_name"],
                                          "unit_type": r["official_unit_type"], "tier": r["tier"],
                                          "category": r["last_category"],
                                          "last_assessment_year": int(r["last_assessment_year"]),
-                                         "predicted_category_2026": r["predicted_category"] or None,
+                                         "predicted_category_2026": served(r),
                                          "change_risk_2026": float(r["change_risk"]) if r["change_risk"] else None,
-                                         "method_2026": r["model"]}})
+                                         "method_2026": SERVED_METHOD[r["tier"]],
+                                         "frozen_rf_category_2026": r["predicted_category"] if r["tier"] == "A" else None}})
         fc = {"type": "FeatureCollection", "name": "aquaviz_units_v3", "disclaimer": DISCLAIMER, "features": feats}
         text = json.dumps(fc, separators=(",", ":"))
         if len(text.encode()) < LIMIT:
@@ -88,6 +117,7 @@ def main() -> int:
            "bytes": OUT.stat().st_size, "sha256": sha256(OUT), "simplify_tolerance_deg": tol,
            "features": len(feats), "units_total": len(rows), "units_without_certified_polygon": len(rows) - len(drawn),
            "units_without_polygon_by_tier": {t: sum(1 for r in rows if not r["poly_key"] and r["tier"] == t) for t in "ABC"},
+           "geometries_repaired_with_make_valid": sorted(repaired),
            "source_predictions_sha256": sha256(PRED), "source_zonal_sha256": sha256(ZONAL), "disclaimer": DISCLAIMER}
     MAN.write_text(json.dumps(man, indent=1), encoding="utf-8")
     print(json.dumps(man, indent=1))

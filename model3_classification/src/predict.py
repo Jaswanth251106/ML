@@ -1,7 +1,7 @@
 """AquaViz Model 3 — inference for the packaged H12 packages (Level 5 v1; Level 7E v2; ALL-INDIA Level 5 v3).
 
-Default package (ALL-INDIA Level 5): models/model3_allindia_v3 (``ClassifierV3``: Tier A model, Tier B persistence,
-Tier C official history). ``respond(clf, payload)`` returns any package's result in the shared contract
+Default package (ALL-INDIA Level 5): models/model3_allindia_v3 (``ClassifierV3``: persistence in Tiers A and B, Tier A
+plus the rf|none change-risk score; Tier C official history only). ``respond(clf, payload)`` returns any package's result in the shared contract
 docs/contracts/aquaviz_model_response_v1.json. v2 is SUPERSEDED but still loads.
 
 Level 7E package (SUPERSEDED by v3): models/model3_h12_v2 = persistence + change-risk score (``ClassifierV2``). The v1
@@ -349,6 +349,7 @@ class ClassifierV2:
 
 
 CONTRACT = "aquaviz_model_response_v1"            # docs/contracts/aquaviz_model_response_v1.json
+FOUR_CLASSES = ("Safe", "Semi-Critical", "Critical", "Over-Exploited")
 FORBIDDEN_INPUT = re.compile(r"soe|stage|categor|official|extraction|recharge|resource|draft|label|future|prior",
                              re.I)
 NOT_OFFICIAL_V3 = ("Screening estimate, not an official CGWB/GEC groundwater assessment, and must not be used in "
@@ -396,15 +397,20 @@ def to_response(out: dict, clf) -> dict:
 
 def prior_at(history: list, ty: int) -> dict:
     """ADR-0020 section 3 priors at C(T), from [(year, category, soe | None, availability ISO | None)].
-    Same rule as allindia_l2.rules.prior_features (tested equal): A* = latest year < T available <= C(T)."""
+    Same rule as allindia_l2.rules.prior_features (tested equal), except the 2026-12-12 operator ruling: a prior
+    published as Saline (or any non-four-class value) is no four-class prior, so its category is MISSING.
+    A* = latest year < T available <= C(T)."""
     c = date(ty - 1, 3, 31)
     ok = sorted((h for h in history if h[0] < ty and h[3] and date.fromisoformat(h[3]) <= c), key=lambda h: h[0])
     if not ok:
-        return {"category": "MISSING", "soe": None, "distance": None, "change": None, "year": None, "available": None}
+        return {"category": "MISSING", "soe": None, "distance": None, "change": None, "year": None, "available": None,
+                "published_category": None}
     a, b = ok[-1], (ok[-2] if len(ok) > 1 else None)
     dist = None if a[2] is None else a[2] - min((70.0, 90.0, 100.0), key=lambda x: (abs(a[2] - x), x))
     ch = a[2] - b[2] if b and a[2] is not None and b[2] is not None else None
-    return {"category": a[1], "soe": a[2], "distance": dist, "change": ch, "year": a[0], "available": a[3]}
+    cat = a[1] if a[1] in FOUR_CLASSES else "MISSING"
+    return {"category": cat, "soe": a[2], "distance": dist, "change": ch, "year": a[0], "available": a[3],
+            "published_category": a[1]}
 
 
 class ClassifierV3:
@@ -412,9 +418,12 @@ class ClassifierV3:
 
     Request: {"unit": {"unit_id": "LGD_BLOCK:1234" (as in units.csv), "state": "..."}, "target_year": T,
               "features": {environmental input: number | null}}   (features required for Tier A only)
-    - Tier A: the Level 4 selected model (random forest). The published priors are looked up by the server at C(T).
-    - Tier B: persistence (the published category available by C(T)), the Level 4 selection for Tier B.
-    - Tier C: official history only (no certified unit polygons, ADR-0020 section 5).
+    - Tier A: persistence (the last four-class category published by C(T)) plus the change-risk score
+      1 - P(prior class) of the Level 4 rf|none model, which lost to persistence on the 2025 test (operator
+      decision 2026-12-12, post hoc). The published priors are looked up by the server at C(T).
+    - Tier B: persistence; no gridded model beat it (Level 4 selection for Tier B).
+    - Tier C: official history only; no evaluated model (no certified unit polygons, ADR-0020 section 5).
+    A Saline prior is no four-class prior (operator ruling 2026-12-12): Tiers A/B then abstain.
     Any input named like a target-year figure (SoE, stage, category, extraction, recharge, resource, official, prior)
     is refused: the published priors come from the server's official history, never from the caller.
     """
@@ -520,31 +529,45 @@ class ClassifierV3:
         if u["tier"] == "C":
             out["status"] = "OFFICIAL_HISTORY_ONLY"
             out["model"]["method"] = "official_history"
-            out["confidence"]["basis"] = "no model: ADR-0020 Tier C (no certified assessment-unit polygons)"
+            out["confidence"]["basis"] = "no evaluated model: ADR-0020 Tier C (no certified assessment-unit polygons)"
+            warnings.append(self.meta["tiers"]["C"]["statement"])
             out["prediction"] = {"kind": "category", "value": None, "classes": self.classes,
                                  "details": {"reason": self.meta["tiers"]["C"]["reason"],
                                              "official_history": [{"assessment_year": h[0], "category": h[1],
                                                                    "available_date": h[3]} for h in u["history"]],
                                              "published_by_cutoff": p["category"] if p["year"] else None}}
             return out
-        if u["tier"] == "B":
-            out["model"]["method"] = "persistence"
-            if p["category"] not in self.classes:
-                out["status"] = "ABSTAIN_NO_PUBLISHED_PRIOR"
-                out["confidence"]["basis"] = ("persistence; no gridded model beat it. Persistence needs a four-class "
-                                              "category published by the cutoff")
-                warnings.append(f"no four-class category was published by {date(ty - 1, 3, 31)} (prior: "
-                                f"{p['category']})")
-                return out
-            out["prediction"] = {"kind": "category", "value": p["category"], "classes": self.classes,
-                                 "probabilities": None, "change_risk": None,
-                                 "details": {"prior_assessment_year": p["year"], "prior_available_date": p["available"],
-                                             "reason": self.meta["tiers"]["B"]["reason"]}}
-            out["confidence"] = _confidence(None, "persistence; no gridded model beat it (no probability)")
+        # Tiers A and B: the prediction is the last published four-class category (persistence). Tier A adds the
+        # rf|none change-risk score (operator decision 2026-12-12, post hoc, after the 2025 test; metadata.json).
+        t = self.meta["tiers"][u["tier"]]
+        out["model"]["method"] = t["method"]
+        warnings.append(t["statement"])
+        if p["category"] not in self.classes:
+            out["status"] = "ABSTAIN_NO_PUBLISHED_PRIOR"
+            out["confidence"]["basis"] = "persistence needs a four-class category published by the cutoff"
+            warnings.append(f"no four-class category was published by {date(ty - 1, 3, 31)} (published prior: "
+                            f"{p['published_category'] or 'none'}); a Saline prior is no four-class prior")
             return out
+        details = {"prior_category": p["category"], "prior_assessment_year": p["year"],
+                   "prior_available_date": p["available"], "reason": t["reason"]}
+        risk = None
+        if u["tier"] == "A":
+            probs = self._model_probabilities(u, p, feats or {})
+            risk = round(1 - probs[p["category"]], 6)
+            cr = t["change_risk"]
+            details.update({"change_risk_model": cr["model"], "change_risk_basis": cr["basis"],
+                            "change_risk_evidence": cr["evidence"], "change_risk_model_probabilities": probs})
+            if not any((feats or {}).get(k) is not None for k in self.inputs):
+                warnings.append("no environmental input supplied: the change risk rests on the published prior and state")
+        out["prediction"] = {"kind": "category", "value": p["category"], "classes": self.classes,
+                             "probabilities": None, "change_risk": risk, "details": details}
+        out["confidence"] = _confidence(None, t["reason"])
+        return out
+
+    def _model_probabilities(self, u: dict, p: dict, feats: dict) -> dict:
+        """Tier A rf|none class probabilities (used only for the change risk 1 - P(prior class))."""
         import numpy as np
         import pandas as pd
-        feats = feats or {}
         row = {c: np.nan for c in self.features}
         row.update({k: (np.nan if feats.get(k) is None else float(feats[k])) for k in self.inputs})
         row.update({"prior_published_category": p["category"], "state_categorical": u["state"],
@@ -557,22 +580,7 @@ class ClassifierV3:
                 x[c] = x[c].astype(float)
         pr = self.model.predict_proba(x)[0]
         cls = [str(c) for c in self.model.classes_]
-        probs = {c: round(float(pr[cls.index(c)]), 6) if c in cls else 0.0 for c in self.classes}
-        value = max(probs, key=probs.get)
-        out["model"]["method"] = self.meta["tiers"]["A"]["method"]
-        out["prediction"] = {"kind": "category", "value": value, "classes": self.classes, "probabilities": probs,
-                             "change_risk": round(1 - probs[p["category"]], 6) if p["category"] in self.classes else None,
-                             "details": {"prior_category": p["category"], "prior_assessment_year": p["year"],
-                                         "prior_available_date": p["available"],
-                                         "persistence_category": p["category"] if p["category"] in self.classes else None}}
-        out["confidence"] = _confidence(max(probs.values()), "maximum class probability (uncalibrated random forest)")
-        present = [k for k in self.inputs if feats.get(k) is not None]
-        if not present:
-            warnings.append("no environmental input supplied: the prediction rests on the published prior and state")
-        if p["category"] == "MISSING":
-            warnings.append("no category was published by the cutoff: the model predicts without a prior")
-        warnings.append(self.meta["tiers"]["A"]["test_warning"])
-        return out
+        return {c: round(float(pr[cls.index(c)]), 6) if c in cls else 0.0 for c in self.classes}
 
 
 def load_classifier(model_dir: Path = MODEL_DIR):

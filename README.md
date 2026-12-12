@@ -55,7 +55,7 @@ flowchart LR
 
 - **Forecast Horizon:** **H12** (12-month-ahead forecast).
 - **Target Years:** `2022, 2023, 2024, 2025` (`2020` excluded due to `2020-01-01` collection start; `2021` absent in CGWB national series).
-- **Pilot Geography (Tier A):** Certified `BLOCK` assessment units in **Madhya Pradesh**, **Odisha**, and **Rajasthan** grounded to Bharat Maps `BM_BLOCK_2017` polygons (`2017` polygon-vintage caveat tracked explicitly).
+- **Pilot Geography (H12 pilot, Levels 1–7E; not the ALL-INDIA tiers of ADR-0020, which cover all 36 states/UTs as A 25 / B 2 / C 9; see the v3 package below). Pilot Tier A:** Certified `BLOCK` assessment units in **Madhya Pradesh**, **Odisha**, and **Rajasthan** grounded to Bharat Maps `BM_BLOCK_2017` polygons (`2017` polygon-vintage caveat tracked explicitly).
   - **Tier Separation:** **Tier A** (strict point-in-polygon unit matches) and **Tier B** (`DISTRICT_ONLY` approximations) are **never pooled** in training or evaluation.
   - **Extended Audits (Unapproved for Main Modeling):** **Kerala** (`416` certified `BLOCK` rows audited in [`LEVEL8A_KERALA_REVIEW.md`](docs/handoffs/LEVEL8A_KERALA_REVIEW.md)) is reported separately; **Tamil Nadu** (`4,509` Firka/Taluk rows) is **BLOCKED** at Requirement 1 because no legally downloadable official village/firka polygon layer is available ([`LEVEL8B_TAMIL_NADU_FIRKAS.md`](docs/handoffs/LEVEL8B_TAMIL_NADU_FIRKAS.md)).
 - **Publication-Gated Priors (`ADR-0019`):** `prior_published_category` is permitted in `v2` only when its approved public availability date satisfies $\text{availability}(u, A^*) \le C(T)$ ([`config/label_availability_approved.json`](config/label_availability_approved.json)):
@@ -147,7 +147,7 @@ All evaluation tables follow the scientific evaluation policy ([`AGENTS.md`](AGE
 
 | Package | Version ID | Role & Decision | Scope & Inputs | Status |
 |---|---|---|---|---|
-| **v3 (Default)** | [`classification-allindia-v3`](models/model3_allindia_v3/MODEL_CARD.md) | One method per ADR-0020 tier: **Tier A** random forest (`rf\|none`, Level 4 selection), **Tier B** persistence (no gridded model beat it), **Tier C** official history only. Persistence beat the Tier A model on the one-shot 2025 test ([`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md)) | Every official unit of every state's latest assessment ([`units.csv`](models/model3_allindia_v3/units.csv)); fit on labels published by `2025-03-31`; frozen 2026 predictions in [`reports/prospective_2026/`](reports/prospective_2026/) | Active Default (`REVIEW PENDING`) |
+| **v3 (Default)** | [`classification-allindia-v3`](models/model3_allindia_v3/MODEL_CARD.md) | Returns the **last published official category (persistence) in every tier**. **Tier A** adds the change-risk score of `rf\|none`; that model lost to persistence on the one-shot (not blind) 2025 test: macro-F1 0.630 vs 0.798. Its change PR-AUC is 0.376 vs 0.071 in development and 0.173 vs 0.080 on 2025. This was an operator decision of 2026-12-12, taken **post hoc**. **Tier B**: persistence, no gridded model beat it. **Tier C**: official history only, no evaluated model ([`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md)) | Every official unit of every state's latest assessment ([`units.csv`](models/model3_allindia_v3/units.csv)); fit on labels published by `2025-03-31`; frozen 2026 predictions in [`reports/prospective_2026/`](reports/prospective_2026/) | Active Default (`REVIEW PENDING`) |
 | **v2 (Audit)** | [`classification-h12-v2-persistence-changerisk`](models/model3_h12_v2/MODEL_CARD.md) | Returns **last published official category (persistence)** + unvalidated **change-risk** score (`stage 1` of `random_forest\|two_stage\|none`) | MP, OD, RJ `BLOCK` units; refit on `802` rows (`2022–2024` as of `2025-03-31`); requires `prior` + `26` v2 numeric features | **SUPERSEDED** by v3 (kept byte-identical) |
 | **v1 (Audit)** | [`classification-h12-v1`](models/model3_h12_v1/MODEL_CARD.md) | Ordinal (`Frank & Hall`) `HistGradientBoostingClassifier` trained on `MANUAL_GE2` environmental features only (`367` rows, `2022–2025`) | MP, OD, RJ `BLOCK` units; `16` v1 environmental features (no prior) | **SUPERSEDED** (kept byte-identical for audit) |
 
@@ -182,7 +182,7 @@ Launch the local inference server using the isolated `.venv_ml` environment (def
 .venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
 ```
 
-- **v3 request** (`POST /classify`): `{"unit": {"unit_id": "LGD_BLOCK:1234", "state": "Bihar"}, "target_year": 2026, "features": {<30 environmental inputs: number | null>} | null}`. Tier A needs `features`; Tier B answers with persistence; Tier C returns `OFFICIAL_HISTORY_ONLY` with the reason. The published prior is looked up by the server at C(T); any input named like a target-year SoE, stage, category, extraction, recharge or prior figure is refused with `422`. Legacy v1/v2 bodies (below) still work with `AQUAVIZ_MODEL3_DIR` and are wrapped into the same contract.
+- **v3 request** (`POST /classify`): `{"unit": {"unit_id": "LGD_BLOCK:1234", "state": "Bihar"}, "target_year": 2026, "features": {<30 environmental inputs: number | null>} | null}`. Tier A needs `features` (send `null` for each unknown value) and answers with persistence plus `change_risk`. Tier B answers with persistence. Tier C returns `OFFICIAL_HISTORY_ONLY` with the reason. With no four-class prior by C(T), including a Saline prior, Tiers A/B return `ABSTAIN_NO_PUBLISHED_PRIOR`. The published prior is looked up by the server at C(T); any input named like a target-year SoE, stage, category, extraction, recharge or prior figure is refused with `422`. Legacy v1/v2 bodies (below) still work with `AQUAVIZ_MODEL3_DIR` and are wrapped into the same contract.
 - **`GET /health`** — returns active `model_version`, `model_sha256`, `features` count (`26` for v2; `16` for v1), `classes`, and pilot `states` (`503` if model loading fails).
 - **`POST /classify`** — strictly validates JSON payloads without Pydantic type coercion (string numbers like `"1.5"`, booleans, `NaN`/`Inf`, unknown keys, or a prior with `available_date > C(T)` are rejected with **HTTP `422`** `INVALID_INPUT`):
 
@@ -235,7 +235,8 @@ docker run -p 7860:7860 aquaviz-model3:v3        # then GET http://127.0.0.1:786
 .venv_ml\Scripts\python.exe -B -m allindia_l5.prospective features   # 2026 inputs; T=2025 rebuilt and checked vs Level 2
 .venv_ml\Scripts\python.exe -B -m allindia_l5.prospective predict    # frozen reports/prospective_2026/ (never overwritten)
 .venv_ml\Scripts\python.exe -B -m allindia_l5.prospective score --labels <2026 labels CSV> --published <date>   # once
-.venv_ml\Scripts\python.exe -B -m allindia_l5.package build
+.venv_ml\Scripts\python.exe -B -m allindia_l5.package build    # refuses if the package exists
+.venv_ml\Scripts\python.exe -B -m allindia_l5.package amend    # done once: records the 2026-12-12 persistence decision
 .venv_geo\Scripts\python.exe -B -m allindia_l5.export_geojson
 .venv_ml\Scripts\python.exe -B -m allindia_l5.report
 .venv_ml\Scripts\python.exe -B -m allindia_l5.demo bundle; .venv_ml\Scripts\python.exe -B -m allindia_l5.demo notebook; .venv_ml\Scripts\python.exe -B -m allindia_l5.demo check
@@ -251,7 +252,7 @@ docker run -p 7860:7860 aquaviz-model3:v3        # then GET http://127.0.0.1:786
 
 ### Interactive Colab Demo (ALL-INDIA Level 5 — demonstrates `v3`)
 
-[`notebooks/aquaviz_model3_demo.ipynb`](notebooks/aquaviz_model3_demo.ipynb) (pre-executed copy: [`aquaviz_model3_demo.executed.ipynb`](notebooks/aquaviz_model3_demo.executed.ipynb)) runs offline or in Google Colab against [`demo_bundle.zip`](demo_bundle.zip): the v3 package (SHA-256 verified), `predict.py`, the response contract and the metric table. It contains no raw data. It reproduces the frozen 2026 predictions for 40 golden units and shows one contract response per tier. `allindia_l5.demo check` executes it and requires its printed metrics to equal `reports/FINAL_MODEL_REPORT.md`.
+[`notebooks/aquaviz_model3_demo.ipynb`](notebooks/aquaviz_model3_demo.ipynb) (pre-executed copy: [`aquaviz_model3_demo.executed.ipynb`](notebooks/aquaviz_model3_demo.executed.ipynb)) runs offline or in Google Colab against [`demo_bundle.zip`](demo_bundle.zip): the v3 package (SHA-256 verified), `predict.py`, the response contract and the metric table. It contains no raw data. For 40 golden units it shows the served category (persistence) and reproduces the frozen 2026 change risk. It shows one contract response per tier. `allindia_l5.demo check` executes it and requires its printed metrics to equal `reports/FINAL_MODEL_REPORT.md`.
 
 ---
 

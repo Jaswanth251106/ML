@@ -112,6 +112,9 @@ desktop.ini
 /.venv_geo/
 # isolated ML training environment (scikit-learn, pandas, numpy, matplotlib, joblib); Level 3, operator-approved 2026-12-11
 /.venv_ml/
+# graphify tool: its environment and its generated knowledge-graph output (not project code; operator ruling 2026-12-12)
+/.venv_graphify/
+/graphify-out/
 
 # Level 5 packaged model (operator brief 2026-12-11: commit the small model files, < 50 MB). Must stay after
 # the /models/** and *.joblib rules above.

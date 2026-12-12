@@ -86,9 +86,11 @@ def cmd_notebook() -> Path:
 
 > **Not an official assessment.** {meta['disclaimer']}
 
-One method per ADR-0020 tier: **A** random forest, **B** persistence, **C** official history only. On the one-shot
-2025 test, persistence beat the Tier A model; the numbers below come from `reports/final_model_metrics_v3.csv`
-in the bundle, the same file `FINAL_MODEL_REPORT.md` is generated from."""),
+**Every tier returns the last published official category (persistence).** Tier A adds the change-risk score of
+the Level 4 `rf|none` model, which lost to persistence on the one-shot 2025 test (not blind); Tier B: persistence,
+no gridded model beat it; Tier C: official history only, no evaluated model. This package choice was made after the
+2025 result (post hoc). The numbers below come from `reports/final_model_metrics_v3.csv` in the bundle, the same
+file `FINAL_MODEL_REPORT.md` is generated from."""),
         _md("## (a) Configuration"),
         _code("""import os
 # CONFIGURATION: where demo_bundle.zip is: a Google Drive path (Drive is mounted for you) or an https URL to the zip.
@@ -130,19 +132,24 @@ print("bundle", man["model_version"], "files verified:", len(man["files"]))"""),
         _code("""import csv
 for r in csv.DictReader(open(B / "reports/final_model_metrics_v3.csv")):
     print("METRIC| " + " | ".join(r.values()) + " |")"""),
-        _md("## (e) Load the v3 classifier and reproduce the frozen 2026 predictions"),
+        _md("## (e) Load the v3 classifier: served category = persistence; change risk reproduces the frozen 2026 file"),
         _code("""import sys
 sys.path.insert(0, str(B / "code"))
 from model3_classification.src import predict as P
 clf = P.ClassifierV3(B / "model")
 gold = json.loads((B / "model/golden_requests.json").read_text())
 ok = 0
+FOUR = clf.classes
 for g in gold:
     r = clf.classify(g["request"])
-    same = r["prediction"]["value"] == g["frozen"]["predicted_category"] and all(
-        abs(r["prediction"]["probabilities"][c] - float(g["frozen"]["p_" + c])) < 1e-4 for c in clf.classes)
-    ok += same
-print(f"GOLDEN {ok}/{len(gold)} reproduce predictions_2026.csv")"""),
+    fp = g["frozen"]["prior_published_category"]
+    if fp not in FOUR:                       # no four-class prior (or Saline): the package abstains
+        ok += r["status"] == "ABSTAIN_NO_PUBLISHED_PRIOR"
+        continue
+    p = r["prediction"]["details"]["change_risk_model_probabilities"]
+    ok += (r["prediction"]["value"] == fp and abs(r["prediction"]["change_risk"] - float(g["frozen"]["change_risk"])) < 1e-4
+           and all(abs(p[c] - float(g["frozen"]["p_" + c])) < 1e-4 for c in FOUR))
+print(f"GOLDEN {ok}/{len(gold)} reproduce predictions_2026.csv (persistence + change risk)")"""),
         _md("## (f) One response per tier, in the shared contract"),
         _code("""import csv
 units = list(csv.DictReader(open(B / "model/units.csv")))
@@ -151,15 +158,18 @@ try:
     import jsonschema
 except ImportError:
     jsonschema = None
+def has_prior(x):
+    return P.prior_at([tuple(h) for h in json.loads(x["history"])] if x["prior_eligible"] == "True" else [], 2026)["category"] in clf.classes
 for tier in "ABC":
-    u = next(x for x in units if x["tier"] == tier)
+    u = next(x for x in units if x["tier"] == tier and (tier == "C" or has_prior(x)))
     req = {"unit": {"unit_id": u["unit_id"], "state": u["state"]}, "target_year": 2026,
            "features": {k: None for k in clf.inputs} if tier == "A" else None}
     r = clf.classify(req)
     if jsonschema:
         jsonschema.validate(r, schema)
     print(f"TIER {tier}: {u['unit_name']} ({u['state']}) -> status {r['status']}, method {r['model']['method']}, "
-          f"prediction {(r['prediction'] or {}).get('value')}")
+          f"prediction {(r['prediction'] or {}).get('value')}, change risk {(r['prediction'] or {}).get('change_risk')}")
+    print("   ", r["warnings"][0])
 print("contract validated" if jsonschema else "jsonschema not installed: contract not validated")"""),
         _md("## (g) A refused request (target-year category as input)"),
         _code("""try:
@@ -176,8 +186,11 @@ except P.InputError as e:
 
 def cmd_check() -> dict:
     env = dict(os.environ, AQUAVIZ_DEMO_BUNDLE=str(ZIP))
-    subprocess.run([sys.executable, "-m", "nbconvert", "--to", "notebook", "--execute", "--output",
-                    EXECUTED.name, str(NB)], cwd=ROOT, env=env, check=True, capture_output=True)
+    try:
+        subprocess.run([sys.executable, "-m", "nbconvert", "--to", "notebook", "--execute", "--output",
+                        EXECUTED.name, str(NB)], cwd=ROOT, env=env, check=True, capture_output=True)
+    finally:
+        shutil.rmtree(NB.parent / "aquaviz_demo", ignore_errors=True)   # the kernel unpacks the bundle there (scratch)
     nb = json.loads(EXECUTED.read_text(encoding="utf-8"))
     text = "".join("".join(o.get("text", "")) for c in nb["cells"] for o in c.get("outputs", []))
     errs = [o for c in nb["cells"] for o in c.get("outputs", []) if o.get("output_type") == "error"]

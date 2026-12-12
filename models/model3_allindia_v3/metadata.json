@@ -10,10 +10,10 @@
   "Critical",
   "Over-Exploited"
  ],
- "decision": "Level 4 selection, unchanged: Tier A rf|none (beat persistence in nested CV, lost to it on the one-shot 2025 test); Tier B persistence (every candidate tied); Tier C no model.",
+ "decision": "Operator decision 2026-12-12, POST HOC (taken after the 2025 test result): every tier returns the last published four-class category (persistence). Tier A adds the rf|none change-risk score. Tier B: persistence; no gridded model beat it. Tier C: official history only; no evaluated model. The Level 4 rule had selected rf|none for Tier A; the Level 4 rf|none model lost to persistence on the one-shot 2025 test (SEALED Tier A, macro-F1 0.630 vs 0.798; one-shot, not blind: sealed class counts were seen in Level 2).",
  "tiers": {
   "A": {
-   "method": "random_forest",
+   "method": "persistence_plus_change_risk",
    "level4_candidate": "rf|none",
    "model_file": "TIER_A_model.joblib",
    "model_sha256": "5c6d5fb7235213498d8281ab4865bc48ce1ea9d42ee499d60714a497a0b82ba8",
@@ -112,16 +112,42 @@
     "2023": 2229,
     "2024": 2205
    },
-   "test_warning": "Level 4 one-shot 2025 test (SEALED Tier A, 1694 rows): this model scored below persistence (macro-F1 0.630 vs 0.798; Critical recall 0.164 vs 0.590). Compare with the published category."
+   "reason": "persistence (last published category); the Level 4 rf|none model lost to persistence on the one-shot 2025 test (SEALED Tier A, macro-F1 0.630 vs 0.798; one-shot, not blind: sealed class counts were seen in Level 2)",
+   "statement": "Prediction = the last published official category (persistence), because the Level 4 rf|none model lost to persistence on the one-shot 2025 test (SEALED Tier A, macro-F1 0.630 vs 0.798; one-shot, not blind: sealed class counts were seen in Level 2). The change risk comes from that rf|none model: change PR-AUC 0.376 vs 0.071 (persistence) in development and 0.173 vs 0.080 on 2025.",
+   "change_risk": {
+    "model": "rf|none (Level 4 selection, refit on labels published by 2025-03-31)",
+    "basis": "1 - P(prior class), raw (uncalibrated): Level 4 calibrated only inside CV, where isotonic calibration did not improve the Brier score, and the 2025 PR-AUC was measured on the raw score",
+    "evidence": {
+     "development_change_pr_auc": {
+      "rf|none": 0.37612556173008993,
+      "persistence": 0.07074564375933158
+     },
+     "test_2025_sealed_change_pr_auc": {
+      "rf|none": 0.17285059871527803,
+      "persistence": 0.07980941036331149
+     },
+     "test_2025_sealed_macro_f1": {
+      "rf|none": 0.6301024189199645,
+      "persistence": 0.7979654006124595
+     },
+     "sources": [
+      "reports/allindia_l4_metrics.csv",
+      "reports/allindia_l4_test_results.json"
+     ],
+     "note": "persistence never predicts a change, so its PR-AUC equals the change rate"
+    }
+   }
   },
   "B": {
    "method": "persistence",
    "reason": "persistence; no gridded model beat it (Level 4 Tier B: every gridded-input candidate tied persistence in nested CV, so persistence was selected; operator-approved)",
-   "fit_rows": 559
+   "fit_rows": 559,
+   "statement": "Prediction = the last published official category: persistence; no gridded model beat it."
   },
   "C": {
    "method": "official_history",
-   "reason": "ADR-0020 Tier C: no certified assessment-unit polygons, so no model input can be attached to the unit; only the official CGWB/GEC history is returned"
+   "reason": "ADR-0020 Tier C: no certified assessment-unit polygons, so no model input can be attached to the unit; no evaluated model; only the official CGWB/GEC history is returned",
+   "statement": "No evaluated model for Tier C: official history only."
   }
  },
  "units_file": "units.csv",
@@ -517,5 +543,30 @@
   }
  },
  "response_contract": "docs/contracts/aquaviz_model_response_v1.json",
- "disclaimer": "Screening estimate, not an official CGWB/GEC groundwater assessment, and must not be used in place of one."
+ "disclaimer": "Screening estimate, not an official CGWB/GEC groundwater assessment, and must not be used in place of one.",
+ "decision_history": [
+  {
+   "date": "2026-12-12",
+   "by": "operator",
+   "post_hoc": false,
+   "decision": "Level 4 selection by the pre-committed rule: Tier A rf|none, Tier B persistence, Tier C none"
+  },
+  {
+   "date": "2026-12-12",
+   "by": "operator",
+   "post_hoc": true,
+   "decision": "Tier A prediction = persistence; rf|none kept for the change-risk score only",
+   "why": "the Level 4 rf|none model lost to persistence on the one-shot 2025 test (SEALED Tier A, macro-F1 0.630 vs 0.798; one-shot, not blind: sealed class counts were seen in Level 2)"
+  }
+ ],
+ "rulings": {
+  "date": "2026-12-12",
+  "by": "operator",
+  "test_2025_label": "one-shot, not blind (sealed class counts were seen in Level 2)",
+  "kerala_2025": "SEEN_ONCE (Level 7D scored it once). The Level 4 SEALED figures include Kerala's rows; rf|none per-row 2025 predictions were not saved, so they cannot be re-split",
+  "near_boundary": "10 points primary, 5 points as sensitivity",
+  "saline_prior": "no four-class prior (MISSING): applied in v3 serving (Tiers A/B abstain). The Level 2 release, the Level 4 results and the frozen 2026 file were built with Saline as a level and are not rebuilt",
+  "level1_open_decisions": "conservative defaults kept (2017 UNKNOWN; 2023 national date not applied)"
+ },
+ "amended_utc": "2026-12-12T13:37:11Z"
 }

@@ -377,7 +377,8 @@ class AuthorizedLivePathTests(Base):
 
 
 # ============================================================================ J: every route to the network
-SKIP_DIRS = {".venv", ".venv_geo", ".venv_ml", ".python313", "logs", "data", "__pycache__", ".git", "tests"}
+SKIP_DIRS = {".venv", ".venv_geo", ".venv_ml", ".venv_graphify", ".python313", "logs", "data", "__pycache__", ".git",
+             "tests"}  # .venv_graphify: third-party tool env, exempt like .venv_ml (operator ruling 2026-12-12)
 # ADR-0018: the clients of the other sources, each built and gated under its own milestone (M4 rainfall, M5 ET,
 # ADR-0016 NWDP bulk, M6 labels, M7 geography). Pinned by path AND by the exact network modules they import, so any
 # new network import anywhere in the project, or a new library in one of these files, still fails group Y.

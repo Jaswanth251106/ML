@@ -164,7 +164,8 @@ class TwoStageClassifier(BaseEstimator, ClassifierMixin):
     """Stage 1: CHANGE vs NO CHANGE relative to prior_published_category (fitted on rows that have a prior).
     Stage 2: the four-class model (fitted on all rows). Prediction: no prior -> stage 2; prior and predicted
     NO CHANGE -> the prior; prior and predicted CHANGE -> stage 2's most probable class other than the prior.
-    Both stages are clones of the same `estimator` (one hyperparameter setting)."""
+    Both stages are clones of the same `estimator` (one hyperparameter setting). If no fit row has a prior,
+    stage 1 is None and every prediction is stage 2's (p_change is NaN)."""
 
     def __init__(self, estimator=None, threshold: float = 0.5):
         self.estimator = estimator
@@ -175,8 +176,11 @@ class TwoStageClassifier(BaseEstimator, ClassifierMixin):
         prior = np.asarray(X[PRIOR])
         has = np.isin(prior, CLASSES)
         ch = (y[has] != prior[has]).astype(int)
-        if has.sum() == 0 or ch.min() == ch.max():
-            self.stage1_ = float(ch[0]) if has.sum() else 1.0
+        if has.sum() == 0:
+            # No prior to learn change from: stage 2 alone (ALL-INDIA L1 fix; Level 7D used "always CHANGE" here).
+            self.stage1_ = None
+        elif ch.min() == ch.max():
+            self.stage1_ = float(ch[0])
         else:
             self.stage1_ = clone(self.estimator).fit(X[has], ch)
         self.stage2_ = clone(self.estimator).fit(X, y)
@@ -185,6 +189,8 @@ class TwoStageClassifier(BaseEstimator, ClassifierMixin):
         return self
 
     def p_change(self, X):
+        if self.stage1_ is None:
+            return np.full(len(X), np.nan)                 # undefined: no change model was fitted
         if isinstance(self.stage1_, float):
             return np.full(len(X), self.stage1_)
         return self.stage1_.predict_proba(X)[:, list(self.stage1_.classes_).index(1)]
@@ -195,6 +201,8 @@ class TwoStageClassifier(BaseEstimator, ClassifierMixin):
         return np.column_stack([p[:, cols.index(c)] if c in cols else np.zeros(len(X)) for c in CLASSES])
 
     def predict_proba(self, X):
+        if self.stage1_ is None:
+            return self._p2(X)
         prior = np.asarray(X[PRIOR])
         p2, pc = self._p2(X), self.p_change(X)
         out = p2.copy()
@@ -209,6 +217,8 @@ class TwoStageClassifier(BaseEstimator, ClassifierMixin):
         return out
 
     def predict(self, X):
+        if self.stage1_ is None:
+            return np.array([CLASSES[int(i)] for i in np.argmax(self._p2(X), axis=1)])
         prior = np.asarray(X[PRIOR])
         p2, pc = self._p2(X), self.p_change(X)
         out = []

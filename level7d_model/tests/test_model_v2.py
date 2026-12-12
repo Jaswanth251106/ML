@@ -73,6 +73,20 @@ class TestTwoStage(unittest.TestCase):
         p = est.predict_proba(X)
         self.assertTrue(np.allclose(p.sum(axis=1), 1.0))
 
+    def test_no_prior_in_fit_rows_uses_stage2_alone(self):
+        # Regression (Level 7D defect 1): with no prior in the fit rows stage 1 used to be "always CHANGE",
+        # so every test row with a prior was forced away from it.
+        rows = synth()
+        fit = [dict(r, **{M.PRIOR: M.MISSING}) for r in rows]
+        Xf, y = M.matrix(fit, COLS), np.array([r[M.TARGET] for r in fit])
+        est, _ = M.build("random_forest", "two_stage", "none", COLS, M.MAIN_STATES)
+        est.fit(Xf, y)
+        self.assertIsNone(est.stage1_)
+        X = M.matrix(rows, COLS)                       # test rows do carry priors
+        np.testing.assert_array_equal(est.predict(X), est.stage2_.predict(X))
+        np.testing.assert_allclose(est.predict_proba(X), est._p2(X))
+        self.assertTrue(np.isnan(est.p_change(X)).all())
+
     def test_all_candidates_fit(self):
         rows = synth(120)
         X, y = M.matrix(rows, COLS), np.array([r[M.TARGET] for r in rows])

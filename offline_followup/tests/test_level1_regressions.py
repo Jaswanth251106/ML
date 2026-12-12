@@ -248,19 +248,21 @@ class BackupToolTests(TempDirCase):
         clean.execute("INSERT INTO u VALUES (1)")
         clean.commit()
         clean.close()
-        before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in snap.iterdir()
-                  if not p.name.endswith("-shm")}
-        out = bk.run_backup(out_root=self.tmp / "backup", checkpoints=snap)
-        after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in snap.iterdir()
-                 if not p.name.endswith("-shm")}
-        self.assertEqual(before, after)                                   # no checkpoint, no new -wal file
-        m = json.loads((out / "backup_manifest.json").read_text(encoding="utf-8"))
-        self.assertTrue(m["all_integrity_ok"] and m["all_row_counts_match"] and m["all_sources_unchanged"])
-        counts = {d["backup_file"]: d["table_row_counts_backup"] for d in m["databases"]}
-        self.assertEqual(counts, {"a.sqlite": {"t": 300}, "b.sqlite": {"u": 1}})
-        self.assertEqual(bk.verify_backup(out), [])
-        (out / "checkpoints" / "a.sqlite").write_bytes(b"corrupt")
-        self.assertTrue(bk.verify_backup(out))
+        for method in ("backup", "vacuum"):                               # online-backup API and VACUUM INTO
+            with self.subTest(method=method):
+                before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in snap.iterdir()
+                          if not p.name.endswith("-shm")}
+                out = bk.run_backup(out_root=self.tmp / f"backup_{method}", checkpoints=snap, method=method)
+                after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in snap.iterdir()
+                         if not p.name.endswith("-shm")}
+                self.assertEqual(before, after)                           # no checkpoint, no new -wal file
+                m = json.loads((out / "backup_manifest.json").read_text(encoding="utf-8"))
+                self.assertTrue(m["all_integrity_ok"] and m["all_row_counts_match"] and m["all_sources_unchanged"])
+                counts = {d["backup_file"]: d["table_row_counts_backup"] for d in m["databases"]}
+                self.assertEqual(counts, {"a.sqlite": {"t": 300}, "b.sqlite": {"u": 1}})
+                self.assertEqual(bk.verify_backup(out), [])
+                (out / "checkpoints" / "a.sqlite").write_bytes(b"corrupt")
+                self.assertTrue(bk.verify_backup(out))
 
 
 class Run477GuardTests(unittest.TestCase):

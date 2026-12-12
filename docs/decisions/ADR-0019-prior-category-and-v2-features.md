@@ -112,3 +112,10 @@ Leakage means a feature carries information that would not be available at predi
 4. **Evaluation:** v2 model selection uses a rolling-origin backtest on target years 2023 and 2024. 2025 may be reported only as "previously seen once". The next untouched test is the next official assessment.
 
 The open-question table under "Consequences and risks" was written before these decisions. The decisions above supersede it.
+
+## Note — 2026-12-12 (operator ruling, ALL-INDIA Level 1): IMD gridded rainfall is judged by observation date
+
+- **Ruling:** IMD 0.25° gridded daily rainfall is an **environmental observation**, not a D3 covariate. It is gated like groundwater levels: a value may be used for target year T only if its **observation date is ≤ C(T)** (31 March T-1). Its file or publication date is not tested.
+- **Effect:** this closes the open D3 question recorded in Level 7B §7.1, Level 7C §7.1 and Level 7D §8.4 (`imd_publication_date_status = UNKNOWN_REQUIRES_OPERATOR_RULING_ADR0019_D3`). The water-year IMD columns (1 April T-2 .. 31 March T-1) satisfy the rule.
+- **Still in force:** D3 continues to apply to demand-proxy and static covariates (population, land use, well counts and the like). They stay gated on their own publication date.
+- **Not done by this note:** no feature table, dictionary or package was rebuilt. The Level 7C dictionary still carries `FEATURE_PENDING_AVAILABILITY` on the IMD columns. Promoting them is a rebuild that needs its own authorization.

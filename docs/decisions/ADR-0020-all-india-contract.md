@@ -1,6 +1,6 @@
 # ADR-0020 — ALL-INDIA prediction contract (H12)
 
-- **Status:** PROPOSED (drafted 2026-12-12, ALL-INDIA Level 1). Not approved. Nothing below is implemented in model code.
+- **Status:** APPROVED 2026-12-12 by the operator (ALL-INDIA Level 2 brief: "ADR-0020 (APPROVED)"). Drafted 2026-12-12 in ALL-INDIA Level 1. Implemented for the dataset in `allindia_l2/` (Level 2); no model code uses it yet.
 - **Supersedes on approval:** ADR-0017 §1 decision 3 (MP/OD/RJ pilot scope) and ADR-0019 D1 (one label-derived input only), for the all-India work. Every other ADR-0017 and ADR-0019 rule stays in force, including the 2026-12-12 ADR-0019 note (IMD gridded rainfall is judged by observation date).
 - **Depends on:** `config/label_availability_approved.json` (with its `allindia` block), `docs/handoffs/ALLINDIA_L0_DATA.md` (tiers), `docs/handoffs/ALLINDIA_L1_RULES.md`.
 

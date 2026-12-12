@@ -1,0 +1,109 @@
+tier,candidate,scope,true,pred_Safe,pred_Semi-Critical,pred_Critical,pred_Over-Exploited
+A,rf|none,tier,Safe,4705,89,3,44
+A,rf|none,tier,Semi-Critical,379,408,34,21
+A,rf|none,tier,Critical,79,17,83,35
+A,rf|none,tier,Over-Exploited,133,4,13,618
+A,rf|none,Bihar,Safe,915,14,0,2
+A,rf|none,Bihar,Semi-Critical,67,24,5,2
+A,rf|none,Bihar,Critical,10,1,1,4
+A,rf|none,Bihar,Over-Exploited,12,0,1,4
+A,rf|none,Chandigarh,Safe,0,1,0,0
+A,rf|none,Chandigarh,Semi-Critical,1,1,0,0
+A,rf|none,Chandigarh,Critical,0,0,0,0
+A,rf|none,Chandigarh,Over-Exploited,0,0,0,0
+A,rf|none,Chhattisgarh,Safe,242,6,0,0
+A,rf|none,Chhattisgarh,Semi-Critical,21,26,3,0
+A,rf|none,Chhattisgarh,Critical,5,0,8,0
+A,rf|none,Chhattisgarh,Over-Exploited,0,0,0,0
+A,rf|none,Haryana,Safe,54,6,1,29
+A,rf|none,Haryana,Semi-Critical,3,8,3,7
+A,rf|none,Haryana,Critical,3,2,11,11
+A,rf|none,Haryana,Over-Exploited,12,0,3,197
+A,rf|none,Jharkhand,Safe,419,3,0,1
+A,rf|none,Jharkhand,Semi-Critical,10,8,0,0
+A,rf|none,Jharkhand,Critical,4,1,4,0
+A,rf|none,Jharkhand,Over-Exploited,2,1,0,3
+A,rf|none,Karnataka,Safe,183,7,0,0
+A,rf|none,Karnataka,Semi-Critical,25,27,3,0
+A,rf|none,Karnataka,Critical,9,0,3,4
+A,rf|none,Karnataka,Over-Exploited,35,0,1,22
+A,rf|none,Kerala,Safe,257,0,0,0
+A,rf|none,Kerala,Semi-Critical,17,32,0,0
+A,rf|none,Kerala,Critical,2,0,4,0
+A,rf|none,Kerala,Over-Exploited,0,0,0,0
+A,rf|none,Madhya Pradesh,Safe,537,1,0,0
+A,rf|none,Madhya Pradesh,Semi-Critical,57,71,1,0
+A,rf|none,Madhya Pradesh,Critical,4,0,8,0
+A,rf|none,Madhya Pradesh,Over-Exploited,25,0,1,40
+A,rf|none,Odisha,Safe,613,0,0,0
+A,rf|none,Odisha,Semi-Critical,7,7,0,0
+A,rf|none,Odisha,Critical,0,0,0,0
+A,rf|none,Odisha,Over-Exploited,0,0,0,0
+A,rf|none,Punjab,Safe,16,5,2,8
+A,rf|none,Punjab,Semi-Critical,9,3,0,7
+A,rf|none,Punjab,Critical,1,0,1,4
+A,rf|none,Punjab,Over-Exploited,7,3,4,80
+A,rf|none,Rajasthan,Safe,9,0,0,4
+A,rf|none,Rajasthan,Semi-Critical,2,7,2,5
+A,rf|none,Rajasthan,Critical,1,4,9,8
+A,rf|none,Rajasthan,Over-Exploited,6,0,3,205
+A,rf|none,Uttar Pradesh,Safe,985,32,0,0
+A,rf|none,Uttar Pradesh,Semi-Critical,128,178,12,0
+A,rf|none,Uttar Pradesh,Critical,28,8,30,4
+A,rf|none,Uttar Pradesh,Over-Exploited,34,0,0,67
+A,rf|none,Uttarakhand,Safe,31,0,0,0
+A,rf|none,Uttarakhand,Semi-Critical,4,8,0,0
+A,rf|none,Uttarakhand,Critical,0,0,0,0
+A,rf|none,Uttarakhand,Over-Exploited,0,0,0,0
+A,rf|none,West Bengal,Safe,444,14,0,0
+A,rf|none,West Bengal,Semi-Critical,28,8,5,0
+A,rf|none,West Bengal,Critical,12,1,4,0
+A,rf|none,West Bengal,Over-Exploited,0,0,0,0
+B,rf|none,tier,Safe,557,0,0,0
+B,rf|none,tier,Semi-Critical,2,0,0,0
+B,rf|none,tier,Critical,0,0,0,0
+B,rf|none,tier,Over-Exploited,0,0,0,0
+B,rf|none,Andaman And Nicobar Islands,Safe,2,0,0,0
+B,rf|none,Andaman And Nicobar Islands,Semi-Critical,0,0,0,0
+B,rf|none,Andaman And Nicobar Islands,Critical,0,0,0,0
+B,rf|none,Andaman And Nicobar Islands,Over-Exploited,0,0,0,0
+B,rf|none,Arunachal Pradesh,Safe,16,0,0,0
+B,rf|none,Arunachal Pradesh,Semi-Critical,0,0,0,0
+B,rf|none,Arunachal Pradesh,Critical,0,0,0,0
+B,rf|none,Arunachal Pradesh,Over-Exploited,0,0,0,0
+B,rf|none,Assam,Safe,194,0,0,0
+B,rf|none,Assam,Semi-Critical,0,0,0,0
+B,rf|none,Assam,Critical,0,0,0,0
+B,rf|none,Assam,Over-Exploited,0,0,0,0
+B,rf|none,Jammu And Kashmir,Safe,56,0,0,0
+B,rf|none,Jammu And Kashmir,Semi-Critical,0,0,0,0
+B,rf|none,Jammu And Kashmir,Critical,0,0,0,0
+B,rf|none,Jammu And Kashmir,Over-Exploited,0,0,0,0
+B,rf|none,Lakshadweep,Safe,6,0,0,0
+B,rf|none,Lakshadweep,Semi-Critical,2,0,0,0
+B,rf|none,Lakshadweep,Critical,0,0,0,0
+B,rf|none,Lakshadweep,Over-Exploited,0,0,0,0
+B,rf|none,Manipur,Safe,6,0,0,0
+B,rf|none,Manipur,Semi-Critical,0,0,0,0
+B,rf|none,Manipur,Critical,0,0,0,0
+B,rf|none,Manipur,Over-Exploited,0,0,0,0
+B,rf|none,Meghalaya,Safe,10,0,0,0
+B,rf|none,Meghalaya,Semi-Critical,0,0,0,0
+B,rf|none,Meghalaya,Critical,0,0,0,0
+B,rf|none,Meghalaya,Over-Exploited,0,0,0,0
+B,rf|none,Mizoram,Safe,42,0,0,0
+B,rf|none,Mizoram,Semi-Critical,0,0,0,0
+B,rf|none,Mizoram,Critical,0,0,0,0
+B,rf|none,Mizoram,Over-Exploited,0,0,0,0
+B,rf|none,Nagaland,Safe,70,0,0,0
+B,rf|none,Nagaland,Semi-Critical,0,0,0,0
+B,rf|none,Nagaland,Critical,0,0,0,0
+B,rf|none,Nagaland,Over-Exploited,0,0,0,0
+B,rf|none,Sikkim,Safe,14,0,0,0
+B,rf|none,Sikkim,Semi-Critical,0,0,0,0
+B,rf|none,Sikkim,Critical,0,0,0,0
+B,rf|none,Sikkim,Over-Exploited,0,0,0,0
+B,rf|none,Tripura,Safe,141,0,0,0
+B,rf|none,Tripura,Semi-Critical,0,0,0,0
+B,rf|none,Tripura,Critical,0,0,0,0
+B,rf|none,Tripura,Over-Exploited,0,0,0,0

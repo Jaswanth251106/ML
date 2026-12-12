@@ -1,5 +1,7 @@
 # Handoff Report — ALL-INDIA Level 5: package, integrate, and test on the future
 
+## 0e. 2026-12-12, operator request: folium map uses `tiles=None` on a white background (OpenStreetMap removed; this supersedes the tile choice in 0d). Notebook rerun. Tag `v3.0.4`.
+
 ## 0d. Colab map fix, 2026-12-12 (operator approved; same session as 0c)
 
 No model or prediction change, no download. New `allindia_l5/export_outlines.py` (run with `.venv_geo`) writes `reports/aquaviz_state_outlines.geojson` (36 States/UTs, merged from district boundaries, because the named `state_boundaries` file holds 4 states only) and `reports/aquaviz_districts_tier_c.geojson` (606 districts, 4,176 of 4,194 Tier C units; 18 unplaced, listed in the file). Sources: the nationwide BM_DISTRICT_CURRENT folder plus the 4-state file. Districts are matched by LGD code, then by name, then by the crosswalk's published spellings, then by a hand-reviewed `ALIAS` table (display only; please review it). A district's colour is its Tier C units' most common last official category, tie to the more stressed.

@@ -253,7 +253,8 @@ try:
 except ImportError:
     folium = None
 if folium:
-    m = folium.Map(location=[22.5, 80.0], zoom_start=5, tiles="OpenStreetMap")
+    m = folium.Map(location=[22.5, 80.0], zoom_start=5, tiles=None)   # no basemap: nothing fetched, only our boundaries
+    m.get_root().html.add_child(folium.Element("<style>.leaflet-container{background:#ffffff !important}</style>"))
     folium.GeoJson(states, name="States",                       # white = not assessed; drawn first, under everything
                    style_function=lambda f: {"fillColor": "#ffffff", "fillOpacity": 0.85, "color": "#9e9e9e", "weight": 1.2}
                    ).add_to(m)

@@ -543,10 +543,17 @@ class ClassifierV3:
         out["model"]["method"] = t["method"]
         warnings.append(t["statement"])
         if p["category"] not in self.classes:
-            out["status"] = "ABSTAIN_NO_PUBLISHED_PRIOR"
-            out["confidence"]["basis"] = "persistence needs a four-class category published by the cutoff"
-            warnings.append(f"no four-class category was published by {date(ty - 1, 3, 31)} (published prior: "
-                            f"{p['published_category'] or 'none'}); a Saline prior is no four-class prior")
+            cut = date(ty - 1, 3, 31)
+            if p["published_category"]:          # a prior exists but is not four-class: Saline (operator ruling)
+                out["status"] = "ABSTAIN_SALINE_PRIOR"
+                out["confidence"]["basis"] = "no prediction: the last published assessment is Saline, not a four-class category"
+                warnings.append(f"ABSTAIN_SALINE_PRIOR: the last assessment published by {cut} ({p['year']}) is "
+                                f"'{p['published_category']}'. Saline is not one of the four GEC classes, so there is "
+                                "no category to carry forward (operator ruling 2026-12-12); no prediction is made")
+            else:
+                out["status"] = "ABSTAIN_NO_PUBLISHED_PRIOR"
+                out["confidence"]["basis"] = "persistence needs a four-class category published by the cutoff"
+                warnings.append(f"no category was published by {cut}, so there is nothing to carry forward")
             return out
         details = {"prior_category": p["category"], "prior_assessment_year": p["year"],
                    "prior_available_date": p["available"], "reason": t["reason"]}

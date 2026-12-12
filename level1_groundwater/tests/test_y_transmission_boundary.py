@@ -390,6 +390,12 @@ APPROVED_OTHER_SOURCE_CLIENTS = {
     "level4_labels/nationwide/download.py": {"urllib.request"},
     "level4_labels/src/official_sources.py": {"urllib.request"},
     "level_nwdp_bulk/download.py": {"http.client", "urllib.request", "ssl"},
+    # Level 7B operator approval 2026-12-11: IMD 0.25 deg gridded daily rainfall only (docs/handoffs/LEVEL7B_MORE_DATA.md);
+    # allowlisted here by operator decision 2026-12-12.
+    "level7b_more_data/imd_download.py": {"urllib.request"},
+    # Level 7C operator approval (as stated by the operator 2026-12-12): ESA WorldCover and WorldPop static layers,
+    # plan config/level7c_static_layers_plan.json (docs/handoffs/LEVEL7C_FEATURES_V2.md section 3); allowlisted 2026-12-12.
+    "level7c_features/static_download.py": {"urllib.request"},
 }
 NETWORK_MODULES = {"urllib.request", "http.client", "socket", "ssl", "requests", "httpx", "urllib3", "aiohttp",
                    "http", "ftplib", "smtplib", "asyncio"}

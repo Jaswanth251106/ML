@@ -145,6 +145,8 @@ All evaluation tables follow the scientific evaluation policy ([`AGENTS.md`](AGE
 
 ### Packaged Artifacts
 
+> **Use v3.0.1; v3.0 (fb722ba) predates the persistence decision.**
+
 | Package | Version ID | Role & Decision | Scope & Inputs | Status |
 |---|---|---|---|---|
 | **v3 (Default)** | [`classification-allindia-v3`](models/model3_allindia_v3/MODEL_CARD.md) | Returns the **last published official category (persistence) in every tier**. **Tier A** adds the change-risk score of `rf\|none`; that model lost to persistence on the one-shot (not blind) 2025 test: macro-F1 0.630 vs 0.798. Its change PR-AUC is 0.376 vs 0.071 in development and 0.173 vs 0.080 on 2025. This was an operator decision of 2026-12-12, taken **post hoc**. **Tier B**: persistence, no gridded model beat it. **Tier C**: official history only, no evaluated model ([`FINAL_MODEL_REPORT.md`](reports/FINAL_MODEL_REPORT.md)) | Every official unit of every state's latest assessment ([`units.csv`](models/model3_allindia_v3/units.csv)); fit on labels published by `2025-03-31`; frozen 2026 predictions in [`reports/prospective_2026/`](reports/prospective_2026/) | Active Default (`REVIEW PENDING`) |
@@ -182,7 +184,7 @@ Launch the local inference server using the isolated `.venv_ml` environment (def
 .venv_ml\Scripts\python.exe -m uvicorn model3_classification.api.app:app --host 127.0.0.1 --port 8000
 ```
 
-- **v3 request** (`POST /classify`): `{"unit": {"unit_id": "LGD_BLOCK:1234", "state": "Bihar"}, "target_year": 2026, "features": {<30 environmental inputs: number | null>} | null}`. Tier A needs `features` (send `null` for each unknown value) and answers with persistence plus `change_risk`. Tier B answers with persistence. Tier C returns `OFFICIAL_HISTORY_ONLY` with the reason. With no four-class prior by C(T), including a Saline prior, Tiers A/B return `ABSTAIN_NO_PUBLISHED_PRIOR`. The published prior is looked up by the server at C(T); any input named like a target-year SoE, stage, category, extraction, recharge or prior figure is refused with `422`. Legacy v1/v2 bodies (below) still work with `AQUAVIZ_MODEL3_DIR` and are wrapped into the same contract.
+- **v3 request** (`POST /classify`): `{"unit": {"unit_id": "LGD_BLOCK:1234", "state": "Bihar"}, "target_year": 2026, "features": {<30 environmental inputs: number | null>} | null}`. Tier A needs `features` (send `null` for each unknown value) and answers with persistence plus `change_risk`. Tier B answers with persistence. Tier C returns `OFFICIAL_HISTORY_ONLY` with the reason. Tiers A/B make no prediction without a four-class prior by C(T). They return `ABSTAIN_SALINE_PRIOR`, with the reason, when the last published assessment is Saline, and `ABSTAIN_NO_PUBLISHED_PRIOR` when none was published. The published prior is looked up by the server at C(T); any input named like a target-year SoE, stage, category, extraction, recharge or prior figure is refused with `422`. Legacy v1/v2 bodies (below) still work with `AQUAVIZ_MODEL3_DIR` and are wrapped into the same contract.
 - **`GET /health`** — returns active `model_version`, `model_sha256`, `features` count (`26` for v2; `16` for v1), `classes`, and pilot `states` (`503` if model loading fails).
 - **`POST /classify`** — strictly validates JSON payloads without Pydantic type coercion (string numbers like `"1.5"`, booleans, `NaN`/`Inf`, unknown keys, or a prior with `available_date > C(T)` are rejected with **HTTP `422`** `INVALID_INPUT`):
 

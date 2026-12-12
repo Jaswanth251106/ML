@@ -99,12 +99,31 @@ class V3Tests(unittest.TestCase):
         h = [(2022, "Safe", None, "2022-11-09"), (2024, "Saline", None, "2025-01-10")]
         self.assertEqual(P.prior_at(h, 2026)["category"], "MISSING")
         self.assertEqual(P.prior_at(h, 2026)["published_category"], "Saline")
-        u = dict(unit_with_prior("B"), history=h, prior_eligible="True")
-        with mock.patch.dict(clf().units, {u["unit_id"]: u}):
+        for tier, feats in (("B", None), ("A", "null")):
+            u = dict(unit_with_prior(tier), history=h, prior_eligible="True")
+            with mock.patch.dict(clf().units, {u["unit_id"]: u}):
+                r = clf().classify(req(u, features=feats))
+            valid(r)
+            self.assertEqual((r["status"], r["prediction"]), ("ABSTAIN_SALINE_PRIOR", None), tier)
+            self.assertTrue(any(w.startswith("ABSTAIN_SALINE_PRIOR:") and "'Saline'" in w and "2024" in w
+                                for w in r["warnings"]), r["warnings"])
+            self.assertIn("Saline", r["confidence"]["basis"])
+        u = dict(unit_with_prior("B"), history=[(2025, "Safe", None, "2025-11-07")], prior_eligible="True")
+        with mock.patch.dict(clf().units, {u["unit_id"]: u}):                 # published after C(2026): no prior
             r = clf().classify(req(u, features=None))
+        self.assertEqual(r["status"], "ABSTAIN_NO_PUBLISHED_PRIOR")
+
+    def test_api_returns_saline_status_not_an_empty_answer(self):
+        from model3_classification.api.app import create_app
+        h = [(2024, "Saline", None, "2025-01-10")]
+        u = dict(unit_with_prior("B"), history=h, prior_eligible="True")
+        app = create_app()
+        with mock.patch.object(P.ClassifierV3, "__init__", lambda self, *a, **k: self.__dict__.update(clf().__dict__)), \
+                mock.patch.dict(clf().units, {u["unit_id"]: u}):
+            (s, r), = asgi(app, [("POST", "/classify", json.dumps(req(u, features=None)).encode())])
+        self.assertEqual((s, r["status"], r["prediction"]), (200, "ABSTAIN_SALINE_PRIOR", None))
         valid(r)
-        self.assertEqual((r["status"], r["prediction"]), ("ABSTAIN_NO_PUBLISHED_PRIOR", None))
-        self.assertTrue(any("Saline" in w for w in r["warnings"]))
+        self.assertTrue(r["warnings"] and "Saline" in r["confidence"]["basis"])
 
     def test_tier_b_is_persistence(self):
         u = unit_with_prior("B")
@@ -171,7 +190,7 @@ class V3Tests(unittest.TestCase):
             r = clf().classify(g["request"])
             fp = g["frozen"]["prior_published_category"]
             if fp not in clf().classes:                    # MISSING, or Saline (no four-class prior since 2026-12-12)
-                self.assertEqual(r["status"], "ABSTAIN_NO_PUBLISHED_PRIOR")
+                self.assertEqual(r["status"], "ABSTAIN_SALINE_PRIOR" if fp == "Saline" else "ABSTAIN_NO_PUBLISHED_PRIOR")
                 continue
             # the served prediction is persistence; the frozen file's predicted_category stays the rf|none one
             self.assertEqual(r["prediction"]["value"], fp)

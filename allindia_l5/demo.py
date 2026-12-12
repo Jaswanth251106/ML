@@ -144,7 +144,7 @@ for g in gold:
     r = clf.classify(g["request"])
     fp = g["frozen"]["prior_published_category"]
     if fp not in FOUR:                       # no four-class prior (or Saline): the package abstains
-        ok += r["status"] == "ABSTAIN_NO_PUBLISHED_PRIOR"
+        ok += r["status"] == ("ABSTAIN_SALINE_PRIOR" if fp == "Saline" else "ABSTAIN_NO_PUBLISHED_PRIOR")
         continue
     p = r["prediction"]["details"]["change_risk_model_probabilities"]
     ok += (r["prediction"]["value"] == fp and abs(r["prediction"]["change_risk"] - float(g["frozen"]["change_risk"])) < 1e-4

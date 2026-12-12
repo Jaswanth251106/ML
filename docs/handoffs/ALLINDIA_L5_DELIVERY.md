@@ -1,5 +1,33 @@
 # Handoff Report — ALL-INDIA Level 5: package, integrate, and test on the future
 
+## 0b. Follow-up, 2026-12-12 20:20–20:40 IST (second set of operator decisions; same session as section 0)
+
+- **Tags:**
+  - `v3.0` is unchanged: annotated tag `7898afa` → `fb722ba`. The first session made it at 18:25:31 IST, before the
+    persistence decision.
+  - New annotated tag **`v3.0.1` → `45c7820`**, pushed, message "v3 corrected: persistence served in all tiers, Tier
+    A change-risk score (post hoc after 2025 result)".
+  - README and the v3 model card say: "Use v3.0.1; v3.0 (fb722ba) predates the persistence decision."
+  - The tag points to `45c7820`, as the operator specified. The commit made after it adds this line and the
+    Saline status below.
+- **Network allowlist (operator-approved):** `level7b_more_data/imd_download.py` and
+  `level7c_features/static_download.py` are added to `APPROVED_OTHER_SOURCE_CLIENTS`. A comment beside each cites
+  its approval: IMD gridded rainfall (Level 7B); ESA WorldCover and WorldPop (Level 7C, as stated by the operator).
+  `level1_groundwater` now: Ran 590, OK.
+- **Saline prior:**
+  - Still no prediction, but the API now returns status **`ABSTAIN_SALINE_PRIOR`**. The status is contract-valid,
+    `confidence.basis` names Saline, and `warnings[0]` gives the year and the reason.
+  - `ABSTAIN_NO_PUBLISHED_PRIOR` is now used only when nothing was published by C(T).
+  - For T = 2026 this affects 48 Tier A units (Saline); another 10 have no prior.
+  - Tests: `test_saline_prior_is_no_four_class_prior` (Tiers A and B, plus the no-prior case) and
+    `test_api_returns_saline_status_not_an_empty_answer`. The golden test and the notebook check expect the right
+    status.
+- **Tests (20:23–20:38 IST):** 21 suites, **1,296 tests, 0 failures, 0 errors**.
+  - allindia_l5 22, level1_groundwater 590, tools 142 (1 skipped).
+  - The other counts are as in section 0.6, and gec_labels runs 0 tests.
+  - `verify_m0`: **PASS**.
+  - `demo check`: 0 cell errors, GOLDEN 40/40, contract validated.
+
 ## 0. Addendum, 2026-12-12 19:00–20:20 IST: operator decisions after the final audit
 
 **Who:** the session that wrote `docs/milestone_reports/ALLINDIA_FINAL_AUDIT.md`. The operator gave it the

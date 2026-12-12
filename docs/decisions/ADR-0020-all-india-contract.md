@@ -92,7 +92,7 @@ Recorded by the session that carried out the decisions. Evidence: `docs/mileston
 2. **Kerala 2025 = SEEN_ONCE** (resolves §8.1). The Level 4 SEALED figures already include Kerala's rows. The selected model's per-row 2025 predictions were not saved, so the result cannot be re-split. Kerala's own block (SEALED, n = 104): macro-F1 rf|none 0.564 vs persistence 0.974 (`reports/allindia_l4_test_results.json`).
 3. **Near-boundary margin: 10 points is primary; 5 points is a sensitivity** (amends §7, which said 5). `allindia_l2.rules.NEAR_POINTS = 10` stays. Reports give both margins.
 4. **A Saline prior is no four-class prior (`MISSING`)** (amends §3).
-   - It is applied where results are produced from now on: v3 serving (`predict.prior_at`), where Tiers A/B then abstain, and the v3 map.
+   - It is applied where results are produced from now on: v3 serving (`predict.prior_at`), where Tiers A/B then abstain with status `ABSTAIN_SALINE_PRIOR` and the reason (operator decision 2026-12-12, second ruling), and the v3 map.
    - The Level 2 release `level2_20261212`, the Level 4 results and the frozen 2026 predictions were built with Saline as a level. They are **not rebuilt**: they are pinned or frozen, and a rebuild needs a new release.
    - A future Level 2 release must apply the ruling in `rules.prior_features`.
 5. **Package decision (POST HOC, after the 2025 result).** v3 returns the last published four-class category (persistence) in every tier.

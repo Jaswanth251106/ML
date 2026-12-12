@@ -1,0 +1,124 @@
+{
+ "schema": "aquaviz.allindia.prospective_2026",
+ "status": "FROZEN_BEFORE_PUBLICATION",
+ "generated_utc": "2026-12-12T12:42:46Z",
+ "target_year": 2026,
+ "prediction_cutoff": "2025-03-31",
+ "operator_statement": "operator confirmed 2026-12-12 that the official 2026 assessment is not published",
+ "predictions": {
+  "path": "reports/prospective_2026/predictions_2026.csv",
+  "rows": 6754,
+  "sha256": "30539510867b918de0bb050a989a32264e243b930e291f19372c03bc90f8edf3"
+ },
+ "features": {
+  "path": "data/processed/allindia/prospective_2026/features_2026.csv.gz",
+  "sha256": "f55b7a3b4f8cb72bab9294c74e0ce783df8c24ddb6b0f20955fdd8b129a5b3e2"
+ },
+ "code_sha256": "c3b0d9b7c2d68f308d200fc0e1bafa51d157ae25e99d51b3801f7f3f2b4c132c",
+ "level4_code_sha256": "d7efde21dec9e732e3d580e2bf6d669828bac8ec6de9e2b333de11240ea7cb7e",
+ "selection": {
+  "A": "rf|none",
+  "B": "persistence"
+ },
+ "selection_sha256": "bf1aeb7bb5f97e8351fad35f428adc84bbed7d3cdeed5aad3537ec650fc5c41b",
+ "tiers": {
+  "A": {
+   "model": "rf|none",
+   "best_params": {
+    "clf__n_estimators": "100",
+    "clf__min_samples_leaf": "8",
+    "clf__max_features": "0.5",
+    "clf__max_depth": "8"
+   },
+   "inner_macro_f1": 0.7079781529558348,
+   "model_file": {
+    "path": "data/processed/allindia/prospective_2026/TIER_A_model.joblib",
+    "sha256": "5c6d5fb7235213498d8281ab4865bc48ce1ea9d42ee499d60714a497a0b82ba8"
+   },
+   "classes": [
+    "Critical",
+    "Over-Exploited",
+    "Safe",
+    "Semi-Critical"
+   ],
+   "features": [
+    "gwl_manual_pre_monsoon_depth_m",
+    "gwl_manual_pre_monsoon_depth_m_state_year_z",
+    "gwl_manual_post_monsoon_depth_m",
+    "gwl_manual_post_monsoon_depth_m_state_year_z",
+    "gwl_manual_fluctuation_m",
+    "gwl_manual_fluctuation_m_state_year_z",
+    "gwl_manual_window_median_depth_m",
+    "gwl_manual_window_median_depth_m_state_year_z",
+    "gwl_manual_march_recession_depth_m",
+    "gwl_manual_march_recession_depth_m_state_year_z",
+    "gwl_manual_pre_monsoon_trend_m_per_yr",
+    "gwl_manual_post_monsoon_trend_m_per_yr",
+    "gwl_telemetric_pre_monsoon_depth_m",
+    "gwl_telemetric_pre_monsoon_depth_m_state_year_z",
+    "gwl_telemetric_post_monsoon_depth_m",
+    "gwl_telemetric_post_monsoon_depth_m_state_year_z",
+    "gwl_telemetric_fluctuation_m",
+    "gwl_telemetric_fluctuation_m_state_year_z",
+    "gwl_telemetric_window_median_depth_m",
+    "gwl_telemetric_window_median_depth_m_state_year_z",
+    "gwl_telemetric_march_recession_depth_m",
+    "gwl_telemetric_march_recession_depth_m_state_year_z",
+    "gwl_telemetric_pre_monsoon_trend_m_per_yr",
+    "gwl_telemetric_post_monsoon_trend_m_per_yr",
+    "prior_published_category",
+    "prior_published_soe_pct",
+    "prior_distance_to_boundary_pct",
+    "prior_soe_change_pct",
+    "imd_monsoon_jjas_total_mm",
+    "imd_water_year_total_mm",
+    "imd_water_year_anomaly_pct",
+    "imd_monsoon_anomaly_pct",
+    "worldcover_cropland_share",
+    "worldpop_density_per_km2",
+    "state_categorical"
+   ],
+   "fit_rows": 6665,
+   "fit_rows_by_year": {
+    "2022": 2231,
+    "2023": 2229,
+    "2024": 2205
+   },
+   "units": 2289
+  },
+  "B": {
+   "model": "persistence",
+   "fit_rows": 559,
+   "fit_rows_by_year": {
+    "2022": 69,
+    "2023": 218,
+    "2024": 272
+   },
+   "units": 271
+  },
+  "C": {
+   "model": "NONE_TIER_C",
+   "reason": "ADR-0020 section 5: no certified polygons; official history only",
+   "fit_rows": 0,
+   "fit_rows_by_year": {},
+   "units": 4194
+  }
+ },
+ "tables_sha256": {
+  "TIER_A": "06aa94e275ae0aebde42bb3602441417774f14596bd4cfaf9140f15a7cc209ff",
+  "TIER_B": "e18aefd20261a5afdaaa98ed085f27761de51311c59c1ec73052149c17094024"
+ },
+ "library_versions": {
+  "python": "3.13.14",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2"
+ },
+ "git_head": "fb95a1c984855bcf28545cb384541dec5d841481",
+ "scoring": "python -m allindia_l5.prospective score --labels <official 2026 labels CSV> --published <date>",
+ "rows_by_tier_model": {
+  "A|rf|none": 2289,
+  "B|persistence": 271,
+  "C|NONE_TIER_C": 4194
+ }
+}

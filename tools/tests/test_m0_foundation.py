@@ -396,6 +396,22 @@ class StructureTests(TempRootMixin, unittest.TestCase):
         self.assertIn(v.V3_MODEL_COPIES[0], got)
         self.assertIn(f"{v.V3_PACKAGE_DIR}/TIER_A_model.joblib: SHA-256 differs from metadata.json", got)
 
+    def test_space_copy_must_be_identical_to_the_v3_package(self):
+        root, _ = self._training_fixture()
+        for base in (root / v.V3_PACKAGE_DIR, root / v.V3_SPACE_DIR):
+            base.mkdir(parents=True)
+            (base / "units.csv").write_bytes(b"a\r\n")
+        args = ((set(), False), False, False)
+
+        def found():
+            return [f for f in v.find_unexpected_data_files(root, *args, post_collection=True, training=True)
+                    if f.startswith("deploy/")]
+
+        self.assertEqual(found(), [])
+        (root / v.V3_SPACE_DIR / "units.csv").write_bytes(b"a\n")
+        (root / v.V3_SPACE_DIR / "other.csv").write_bytes(b"x")
+        self.assertEqual(found(), [f"{v.V3_SPACE_DIR}/other.csv", f"{v.V3_SPACE_DIR}/units.csv"])
+
     def test_training_allowance_follows_config(self):
         root = self.make_temp_root()
         self.assertFalse(v.training_started(root))              # no config: strict

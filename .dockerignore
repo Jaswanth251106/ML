@@ -7,4 +7,7 @@
 !model3_classification/api/
 !models/model3_allindia_v3/
 !docs/contracts/
+!reports/aquaviz_units_v3.geojson
+!reports/aquaviz_districts_tier_c.geojson
+!reports/aquaviz_unit_index_v3.json
 **/__pycache__

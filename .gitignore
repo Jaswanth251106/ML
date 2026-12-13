@@ -133,5 +133,8 @@ desktop.ini
 !/models/model3_allindia_v3/units.csv
 !/models/model3_allindia_v3/golden_requests.json
 
+# Hugging Face Space copy of the v3 package (deploy/build_hf_space.py)
+!/deploy/hf_space/models/model3_allindia_v3/TIER_A_model.joblib
+
 # scratch folder the notebook creates when demo check executes it locally
 /notebooks/aquaviz_demo/

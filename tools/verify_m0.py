@@ -139,6 +139,8 @@ MODEL_PACKAGE_FILES = ("model.joblib", "metadata.json", "MODEL_CARD.md")
 V3_PACKAGE_DIR = "models/model3_allindia_v3"
 V3_PACKAGE_FILES = ("TIER_A_model.joblib", "metadata.json", "MODEL_CARD.md", "units.csv", "golden_requests.json")
 V3_MODEL_COPIES = ("data/processed/allindia/prospective_2026/TIER_A_model.joblib", "demo_bundle/model/TIER_A_model.joblib")
+# API v3.1.0 (operator-approved): the Hugging Face Space folder carries the v3 package, byte-identical files only.
+V3_SPACE_DIR = "deploy/hf_space/" + V3_PACKAGE_DIR
 DEMO_BUNDLE_ROOT = "demo_bundle"
 REPORT_TABLE_SUFFIXES = {".csv"}
 M0_VERIFICATION_REPORT = "docs/milestone_reports/M0_verification_report.md"
@@ -592,6 +594,11 @@ def generated_bundle_problems(root: Path) -> list[tuple[str, str]]:
     return found
 
 
+def is_v3_space_file(root: Path, rel: str, path: Path) -> bool:
+    folder, _, name = rel.rpartition("/")
+    return folder == V3_SPACE_DIR and name in V3_PACKAGE_FILES and same_bytes_hash(path, root / V3_PACKAGE_DIR / name)
+
+
 def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] | None = None,
                                sample_allowed: bool | None = None, m3_allowed: bool | None = None,
                                post_collection: bool | None = None, training: bool | None = None) -> list[str]:
@@ -667,6 +674,8 @@ def find_unexpected_data_files(root: Path, report_areas: tuple[set[str], bool] |
                 pass                                        # Level 6 demo copy (git-ignored), model identical
             elif train_ok and git_ignored(root, rel.as_posix()) and is_v3_model_copy(root, rel.as_posix(), path):
                 pass                                        # ALL-INDIA v3 demo copy (git-ignored), model identical
+            elif train_ok and is_v3_space_file(root, rel.as_posix(), path):
+                pass                                        # Space copy of the v3 package, bytes identical
             elif train_ok and rel.parts[0] == "reports" and suffix in REPORT_TABLE_SUFFIXES and small:
                 pass                                        # generated report tables (e.g. level3_metrics.csv)
             else:

@@ -78,7 +78,7 @@ def write(path: Path, feats: list, **extra) -> None:
     print(path.name, len(feats), "features,", f"{path.stat().st_size:,} bytes", extra)
 
 
-def main() -> int:
+def load_boundaries() -> tuple[dict, dict, dict]:
     by_code, by_name, states = {}, {}, defaultdict(list)
     for f in [*sorted(SRC.glob("*.geojson")), M7]:
         for ft in json.loads(f.read_text(encoding="utf-8"))["features"]:
@@ -89,8 +89,12 @@ def main() -> int:
             by_code[code] = (p["dtname"], state, g)
             by_name[(norm(state), norm(p["dtname"]))] = code
             states[state].append(g)
-    write(STATES, [feature(fill_slivers(unary_union(gs)), 0.01, {"state": s}) for s, gs in sorted(states.items())])
+    return by_code, by_name, states
 
+
+def match_tier_c(by_code: dict, by_name: dict) -> tuple[list, dict, Counter]:
+    """Tier C units grouped by LGD district code, and the unmatched (state / district) counts."""
+    by_name = dict(by_name)
     tier_c = [r for r in csv.DictReader(open(UNITS, encoding="utf-8", newline="")) if r["tier"] == "C"]
     # published district spellings the project's crosswalk already ties to one LGD code (PURNEA, JAGTIAL, ...)
     seen = defaultdict(set)
@@ -113,6 +117,14 @@ def main() -> int:
             groups[code].append(r)
         else:
             unmatched[f"{r['state']} / {r['district_name']}"] += 1
+    return tier_c, groups, unmatched
+
+
+def main() -> int:
+    by_code, by_name, states = load_boundaries()
+    write(STATES, [feature(fill_slivers(unary_union(gs)), 0.01, {"state": s}) for s, gs in sorted(states.items())])
+
+    tier_c, groups, unmatched = match_tier_c(by_code, by_name)
     feats = []
     for code, units in sorted(groups.items()):
         name, state, g = by_code[code]

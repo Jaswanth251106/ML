@@ -1,0 +1,2 @@
+# The package is SHA-256 checked at load time: git must keep these bytes exactly (no line-ending conversion).
+models/** -text

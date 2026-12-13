@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aquaviz_model_response_v1",
+  "title": "AquaViz model response v1",
+  "description": "One response shape shared by the AquaViz forecasting, recharge and classification models. A response describes one assessment unit (or station) and one target period. Every response carries the disclaimer: AquaViz outputs are screening estimates, never official CGWB/GEC assessments.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "status", "unit", "model", "tier", "target", "prediction", "confidence",
+               "data_period", "warnings", "disclaimer"],
+  "properties": {
+    "contract_version": {"const": "aquaviz_model_response_v1"},
+    "status": {
+      "description": "OK = a prediction is given. ABSTAIN_* = no prediction, with the reason in warnings. OFFICIAL_HISTORY_ONLY = no model applies; prediction.details carries the official record.",
+      "type": "string",
+      "pattern": "^(OK|OFFICIAL_HISTORY_ONLY|ABSTAIN_[A-Z_]+)$"
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit_id", "unit_id_type", "state", "district_lgd_code", "district_name", "unit_name", "unit_type"],
+      "properties": {
+        "unit_id": {"type": ["string", "null"], "description": "Official identifier, e.g. an LGD block, sub-district or district code, or a station code"},
+        "unit_id_type": {"type": ["string", "null"], "description": "e.g. LGD_BLOCK, LGD_SUBDISTRICT, LGD_DISTRICT, STATION"},
+        "state": {"type": "string", "minLength": 1},
+        "district_lgd_code": {"type": ["string", "null"]},
+        "district_name": {"type": ["string", "null"]},
+        "unit_name": {"type": ["string", "null"]},
+        "unit_type": {"type": ["string", "null"], "description": "The unit type as published (BLOCK, TALUK, MANDAL, ...)"}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "name", "version", "method"],
+      "properties": {
+        "family": {"enum": ["classification", "forecasting", "recharge"]},
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "method": {"type": "string", "description": "e.g. random_forest, persistence, official_history"}
+      }
+    },
+    "tier": {"enum": ["A", "B", "C", null], "description": "ADR-0020 data tier of the unit; null where tiers do not apply"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": {
+        "kind": {"enum": ["assessment_year", "date", "period"]},
+        "value": {"type": ["integer", "string"]}
+      }
+    },
+    "prediction": {
+      "description": "null when status is ABSTAIN_*. With OFFICIAL_HISTORY_ONLY, value is null and details carry the official record.",
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": {"enum": ["category", "number", "series"]},
+            "value": {"description": "category: one of the class names; number: a value in `unit`; series: [{t, value}]"},
+            "unit": {"type": ["string", "null"]},
+            "classes": {"type": "array", "items": {"type": "string"}},
+            "probabilities": {"type": ["object", "null"], "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+            "change_risk": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "interval": {"type": ["object", "null"]},
+            "details": {"type": "object"}
+          }
+        }
+      ]
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "score", "basis"],
+      "properties": {
+        "level": {"enum": ["high", "medium", "low", "none"]},
+        "score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "basis": {"type": "string"}
+      }
+    },
+    "data_period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "cutoff"],
+      "properties": {
+        "start": {"type": ["string", "null"], "format": "date"},
+        "end": {"type": ["string", "null"], "format": "date"},
+        "cutoff": {"type": ["string", "null"], "format": "date", "description": "No input observed or published after this date was used"}
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "disclaimer": {"type": "string", "minLength": 20}
+  }
+}

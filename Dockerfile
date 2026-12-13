@@ -16,6 +16,7 @@ COPY model3_classification/src/__init__.py model3_classification/src/predict.py 
 COPY model3_classification/api/ model3_classification/api/
 COPY models/model3_allindia_v3/ models/model3_allindia_v3/
 COPY docs/contracts/ docs/contracts/
+COPY reports/aquaviz_units_v3.geojson reports/aquaviz_districts_tier_c.geojson reports/aquaviz_unit_index_v3.json reports/
 
 RUN useradd --create-home appuser
 USER appuser
